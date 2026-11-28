@@ -13,6 +13,7 @@
       --header-home: #1e293b;
       --header-home-text: #ffffff;
       --card-contas: #2563eb;
+      --card-new: #6d28d9;
       --card-carro: #16a34a;
       --card-adm: #4f46e5;
 
@@ -75,6 +76,7 @@
       --header-home: #090d14;
       --header-home-text: #f8fafc;
       --card-contas: #2563eb;
+      --card-new: #7c3aed;
       --card-carro: #059669;
       --card-adm: #6366f1;
 
@@ -189,28 +191,6 @@
       background: rgba(255, 255, 255, 0.12);
     }
 
-    /* Botão NEW no cabeçalho da Home */
-    .btn-new-badge {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      color: #ffffff;
-      border: none;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      text-transform: uppercase;
-      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.45);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .btn-new-badge:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
     .home-username {
       font-size: 1.12rem;
       font-weight: 700;
@@ -256,7 +236,16 @@
       padding: 0 4px;
     }
 
-    /* Cartão Principal Unificado */
+    .home-sync-pill {
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .home-sync-pill.offline {
+      color: var(--warning);
+    }
+
+    /* Cartões Principais da Home */
     .menu-card {
       position: relative;
       overflow: hidden;
@@ -309,6 +298,7 @@
     }
 
     .menu-card.card-financeiro { background: var(--card-contas); }
+    .menu-card.card-new { background: var(--card-new); }
 
     .menu-card-text {
       position: relative;
@@ -329,7 +319,7 @@
       font-size: 0.92rem;
       color: rgba(255, 255, 255, 0.92);
       line-height: 1.35;
-      max-width: 280px;
+      max-width: 300px;
     }
 
     /* Tag discreta da versão automática abaixo de MOVIMENTAÇÕES */
@@ -357,12 +347,12 @@
       opacity: 0.95;
     }
 
-    /* Rodapé discreto da Home com ADM pequeno */
+    /* Rodapé discreto da Home com ADM pequeno por último */
     .home-footer {
       max-width: 680px;
       width: 100%;
       margin: 0 auto;
-      padding: 12px 18px 22px 18px;
+      padding: 8px 18px 24px 18px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -449,7 +439,7 @@
       border-color: var(--primary);
     }
 
-    /* ================= PAINEL SUPERIOR CONGELADO (RESULTADOS + FILTROS FIXOS) ================= */
+    /* ================= PAINEL SUPERIOR CONGELADO (HOME + RESUMO LADO A LADO + FILTROS FIXOS) ================= */
     .frozen-header {
       position: fixed;
       top: 0;
@@ -474,6 +464,14 @@
       gap: 9px;
     }
 
+    /* Linha superior com Home à esquerda e Resumo ao lado dele */
+    .frozen-top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
     .frozen-nav-row {
       display: flex;
       align-items: center;
@@ -487,10 +485,10 @@
     }
 
     .btn-home-icon {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       padding: 0;
-      border-radius: 11px;
+      border-radius: 12px;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
@@ -506,25 +504,10 @@
       color: var(--primary-text);
     }
 
-    .sync-badge {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--success-bg);
-      color: var(--success);
-      font-weight: 600;
-    }
-
-    .sync-badge.offline {
-      background: var(--warning-bg);
-      color: var(--warning);
-    }
-
-    /* Resumos retráteis ("Ver menos" / "Ver mais") */
+    /* Resumos retráteis ("Ver menos" / "Ver mais") ao lado do botão Home */
     .summary-wrapper {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
+      flex: 1;
+      min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -544,6 +527,7 @@
 
     .summary-wrapper.collapsed .summary-topbar {
       border-bottom: none;
+      min-height: 40px;
     }
 
     .summary-topbar-left {
@@ -585,7 +569,7 @@
       grid-template-columns: repeat(3, 1fr);
       align-items: center;
       width: 100%;
-      padding: 8px 8px;
+      padding: 8px 6px;
     }
 
     .summary-item {
@@ -594,7 +578,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0 6px;
+      padding: 0 4px;
       min-width: 0;
     }
 
@@ -603,7 +587,7 @@
     }
 
     .summary-item span {
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -612,14 +596,14 @@
     }
 
     .summary-item strong {
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       font-weight: 700;
       line-height: 1.25;
       white-space: nowrap;
     }
 
     .summary-item small {
-      font-size: 0.69rem;
+      font-size: 0.67rem;
       color: var(--muted);
       line-height: 1.2;
       white-space: nowrap;
@@ -633,7 +617,7 @@
     .subpage-content {
       max-width: 960px;
       margin: 0 auto;
-      padding: 215px 18px 88px 18px;
+      padding: 175px 18px 88px 18px;
     }
 
     .subpage-content.adm-mode {
@@ -1353,7 +1337,7 @@
     }
 
     .new-hero {
-      background: linear-gradient(135deg, #1e293b, #2563eb);
+      background: linear-gradient(135deg, #1e293b, #6d28d9);
       color: #ffffff;
       border-radius: var(--radius);
       padding: 20px 22px;
@@ -1505,6 +1489,23 @@
 
     .form-group label { font-size: 0.84rem; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; }
+
+    /* Campo rápido para inserir nova forma de pagamento dentro do lançamento */
+    .quick-new-pay-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      align-items: center;
+      background: var(--bg);
+      padding: 7px;
+      border-radius: 10px;
+      border: 1px dashed var(--primary);
+    }
+
+    .quick-new-pay-row input {
+      flex: 1;
+      min-width: 0;
+    }
 
     /* ================= BLOCO DE PARCELAMENTO NO FORMULÁRIO ================= */
     .installment-box {
@@ -1724,10 +1725,6 @@
       </div>
 
       <div class="home-right">
-        <button type="button" class="btn-new-badge" onclick="switchPage('new')" title="Novidades, Versões e Tutorial do Sistema">
-          ✨ NEW
-        </button>
-
         <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
 
         <button type="button" class="icon-btn-header" onclick="openRemindersModal()" title="Lembretes e Vencimentos" aria-label="Lembretes">
@@ -1743,18 +1740,30 @@
   <main class="home-container">
     <div class="home-status-bar">
       <span id="homeReminderHint">Verificando vencimentos próximos...</span>
-      <span id="syncStatusHome">Conectando...</span>
+      <span id="syncStatusHome" class="home-sync-pill offline">Conectando...</span>
     </div>
 
     <button type="button" class="menu-card card-financeiro" onclick="switchPage('financeiro')">
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar, carro, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">Versão: 271120260001</span>
+        <span class="app-version-tag" id="homeVersionBadge">Versão: 281120260001</span>
       </div>
       <div class="menu-card-icon">
         <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor">
           <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+        </svg>
+      </div>
+    </button>
+
+    <button type="button" class="menu-card card-new" onclick="switchPage('new')">
+      <div class="menu-card-text">
+        <span class="menu-card-title">NEW • NOVIDADES</span>
+        <span class="menu-card-desc">Histórico de <strong>atualizações do sistema e tutorial rápido</strong> de uso</span>
+      </div>
+      <div class="menu-card-icon">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/>
         </svg>
       </div>
     </button>
@@ -1773,48 +1782,51 @@
 <!-- ==================== TELAS INTERNAS (MOVIMENTAÇÕES, ADM & NEW) ==================== -->
 <div id="appScreens" class="hidden">
 
-  <!-- PAINEL CONGELADO NO TOPO (RESULTADOS + FILTROS FIXOS AO ROLAR) -->
+  <!-- PAINEL CONGELADO NO TOPO (HOME + RESUMO LADO A LADO + FILTROS FIXOS AO ROLAR) -->
   <header class="frozen-header" id="frozenHeader">
     <div class="frozen-header-inner">
-      <div class="frozen-nav-row">
+      <!-- Linha principal: Botão Home à esquerda + Resumo ao lado dele -->
+      <div class="frozen-top-bar" id="frozenTopBar">
         <button type="button" class="btn-home-icon" onclick="goHome()" aria-label="Início" title="Voltar ao início">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
             <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
           </svg>
         </button>
-        <h1 id="pageTitle" class="hidden"></h1>
-        <span id="syncStatus" class="sync-badge offline">Conectando...</span>
-      </div>
 
-      <!-- Resumo Retrátil ("Ver menos" / "Ver mais") -->
-      <section class="summary-wrapper" id="frozenSummary">
-        <div class="summary-topbar">
-          <div class="summary-topbar-left">
-            <span>Resumo do Período</span>
-            <span id="summaryCompactBalance" class="summary-compact-balance hidden">Saldo: R$ 0,00</span>
-          </div>
-          <button type="button" class="btn-summary-toggle" id="btnToggleSummary" onclick="toggleSummaryCollapse()">
-            Ver menos ▲
-          </button>
+        <div class="frozen-nav-row hidden" id="specialNavTitle">
+          <h1 id="pageTitle"></h1>
         </div>
-        <div class="summary" id="summaryGridBody">
-          <div class="summary-item">
-            <span id="card1Label">Créditos (Entradas)</span>
-            <strong id="card1Value" class="text-credit">R$ 0,00</strong>
-            <small id="card1Sub">&nbsp;</small>
+
+        <!-- Resumo Retrátil ("Ver menos" / "Ver mais") ao lado do botão Home -->
+        <section class="summary-wrapper" id="frozenSummary">
+          <div class="summary-topbar">
+            <div class="summary-topbar-left">
+              <span>Resumo</span>
+              <span id="summaryCompactBalance" class="summary-compact-balance hidden">Saldo: R$ 0,00</span>
+            </div>
+            <button type="button" class="btn-summary-toggle" id="btnToggleSummary" onclick="toggleSummaryCollapse()">
+              Ver menos ▲
+            </button>
           </div>
-          <div class="summary-item">
-            <span id="card2Label">Débitos (Saídas)</span>
-            <strong id="card2Value" class="text-danger">R$ 0,00</strong>
-            <small id="card2Sub">&nbsp;</small>
+          <div class="summary" id="summaryGridBody">
+            <div class="summary-item">
+              <span id="card1Label">Créditos</span>
+              <strong id="card1Value" class="text-credit">R$ 0,00</strong>
+              <small id="card1Sub">&nbsp;</small>
+            </div>
+            <div class="summary-item">
+              <span id="card2Label">Débitos</span>
+              <strong id="card2Value" class="text-danger">R$ 0,00</strong>
+              <small id="card2Sub">&nbsp;</small>
+            </div>
+            <div class="summary-item">
+              <span id="card3Label">Saldo</span>
+              <strong id="card3Value" class="text-success">R$ 0,00</strong>
+              <small id="card3Sub">&nbsp;</small>
+            </div>
           </div>
-          <div class="summary-item">
-            <span id="card3Label">Saldo do Período</span>
-            <strong id="card3Value" class="text-success">R$ 0,00</strong>
-            <small id="card3Sub">&nbsp;</small>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <!-- Caixa de Filtros Expansível / Retrátil CONGELADA junto com os resultados -->
       <details class="filters-accordion" id="filtersAccordion" ontoggle="adjustFrozenPadding()">
@@ -1949,26 +1961,25 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>Atualização Atual</strong>
-            <span class="version-pill">Versão: 271120260001 • 27/11/2026</span>
+            <span class="version-pill">Versão: 281120260001 • 28/11/2026</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Controle de Versão Automático:</strong> Exibição do código <code>ddmmaaaannnn</code> logo abaixo de <em>MOVIMENTAÇÕES</em> na tela inicial.</li>
-            <li><strong>Formas de Pagamento:</strong> Novo campo em todos os lançamentos (Pix, Cartão de Crédito, Débito, Dinheiro, Boleto, etc.), com cadastro livre na tela <strong>ADM</strong> e filtro dedicado. Registros anteriores sem forma definida aparecem automaticamente como <em>"Não informado"</em>.</li>
-            <li><strong>Resumo Retrátil ("Ver menos"):</strong> Botão no painel superior para recolher os 3 blocos de resumo e ganhar mais espaço de leitura na lista.</li>
-            <li><strong>Confirmação ao Reabrir Pagamento:</strong> Ao clicar no botão de reabrir um lançamento já pago/recebido, o sistema agora pede confirmação antes de alterar o status.</li>
-            <li><strong>Aba NEW:</strong> Nova central com histórico de alterações e tutorial passo a passo de uso.</li>
+            <li><strong>Nova Forma de Pagamento no Lançamento:</strong> Ao abrir a lista de <em>Forma de Pagamento</em> no cadastro/edição, agora há a opção <code>+ Inserir nova forma de pagamento...</code> para criar e salvar na hora sem precisar ir até a tela ADM.</li>
+            <li><strong>Cabeçalho Otimizado:</strong> O botão <strong>Home</strong> agora fica posicionado à esquerda ao lado do bloco de <em>Resumo</em>, e o status <em>Sincronizado</em> fica centralizado na tela inicial.</li>
+            <li><strong>Cartão NEW na Tela Inicial:</strong> Acesso às novidades e tutorial em formato de cartão logo abaixo de <em>MOVIMENTAÇÕES</em>, mantendo o botão <strong>ADM</strong> por último.</li>
           </ul>
         </div>
 
         <div class="changelog-item" style="border-left-color: var(--muted);">
           <div class="changelog-header">
-            <strong>Versões Anteriores</strong>
-            <span class="version-pill">Base Unificada</span>
+            <strong>Versão Anterior</strong>
+            <span class="version-pill">Versão: 271120260001 • 27/11/2026</span>
           </div>
           <ul class="changelog-list">
-            <li>Comprovante digital em imagem vertical otimizado para envio direto no WhatsApp.</li>
-            <li>Parcelamento automático mensal com divisão exata de centavos.</li>
-            <li>Painel superior congelado com filtros rápidos (Ontem, Hoje, Amanhã, Mês, Semana e Período Livre).</li>
+            <li><strong>Controle de Versão Automático:</strong> Exibição do código <code>ddmmaaaannnn</code> logo abaixo de <em>MOVIMENTAÇÕES</em> na tela inicial.</li>
+            <li><strong>Formas de Pagamento:</strong> Novo campo em todos os lançamentos (Pix, Cartão de Crédito, Débito, Dinheiro, Boleto, etc.), com cadastro livre na tela <strong>ADM</strong> e filtro dedicado. Registros anteriores sem forma definida aparecem como <em>"Não informado"</em>.</li>
+            <li><strong>Resumo Retrátil ("Ver menos"):</strong> Botão no painel superior para recolher os 3 blocos de resumo e ganhar mais espaço de leitura na lista.</li>
+            <li><strong>Confirmação ao Reabrir Pagamento:</strong> Ao clicar no botão de reabrir um lançamento já pago/recebido, o sistema pede confirmação antes de alterar o status.</li>
           </ul>
         </div>
 
@@ -2196,7 +2207,12 @@
 
       <div class="form-group">
         <label for="paymentMethod">Forma de Pagamento *</label>
-        <select id="paymentMethod"></select>
+        <select id="paymentMethod" onchange="onPaymentMethodSelectChange()"></select>
+        <div id="quickNewPaymentRow" class="quick-new-pay-row hidden">
+          <input type="text" id="quickNewPaymentInput" placeholder="Digite a nova forma de pagamento..." onkeydown="if(event.key==='Enter'){event.preventDefault(); confirmQuickNewPaymentMethod();}" />
+          <button type="button" class="btn-primary btn-sm" onclick="confirmQuickNewPaymentMethod()">Salvar</button>
+          <button type="button" class="btn-outline btn-sm" onclick="cancelQuickNewPaymentMethod()">✕</button>
+        </div>
       </div>
 
       <div class="form-row-2">
@@ -2268,9 +2284,9 @@
 
   // =========================================================================
   // CONTROLE DE VERSÃO DO SISTEMA (Formato: ddmmaaaannnn)
-  // Incremente o sequencial final (0001 -> 0002...) a cada nova alteração.
   // =========================================================================
-  const APP_VERSION = "271120260001";
+  const APP_VERSION = "281120260001";
+  const ADD_NEW_PAYMENT_OPTION = "__ADD_NEW_PAYMENT__";
 
   const versionBadgeEl = document.getElementById('homeVersionBadge');
   if (versionBadgeEl) {
@@ -2279,7 +2295,7 @@
 
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
 
-  // Ajuste dinâmico do espaçamento abaixo do cabeçalho congelado (Resultados + Filtros)
+  // Ajuste dinâmico do espaçamento abaixo do cabeçalho congelado
   window.adjustFrozenPadding = function() {
     requestAnimationFrame(() => {
       const headerEl = document.getElementById('frozenHeader');
@@ -2403,6 +2419,7 @@
   let currentPage = 'home';
   let periodMode = 'month';
   let lastPaidBill = null;
+  let lastSelectedPaymentMethod = DEFAULT_PAYMENT_METHOD;
 
   // Conjuntos de filtros múltiplos selecionados
   let selectedDescs = new Set();
@@ -2412,7 +2429,6 @@
 
   const WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const monthFilter = document.getElementById('monthFilter');
-  const syncStatus = document.getElementById('syncStatus');
   const syncStatusHome = document.getElementById('syncStatusHome');
 
   function getTodayLocalStr() {
@@ -2512,7 +2528,7 @@
     if (currentPage === 'financeiro') render();
   });
 
-  // Escuta configurações de Categorias na ADM (sempre em ordem alfabética)
+  // Escuta configurações de Categorias na ADM
   onValue(refs.configCategories, (snapshot) => {
     const val = snapshot.val();
     let loaded = [];
@@ -2539,7 +2555,6 @@
     } else {
       loaded = [...DEFAULT_PAYMENT_METHODS];
     }
-    // Garante "Não informado" sempre presente
     if (!loaded.some(p => p.toLowerCase() === DEFAULT_PAYMENT_METHOD.toLowerCase())) {
       loaded.unshift(DEFAULT_PAYMENT_METHOD);
     }
@@ -2553,15 +2568,13 @@
   onValue(refs.lancamentos, (snapshot) => {
     const data = snapshot.val();
     rawBuckets.lancamentos = data ? Object.values(data) : [];
-    syncStatus.textContent = "Sincronizado";
-    syncStatus.classList.remove("offline");
-    syncStatusHome.textContent = "● Nuvem ativa";
+    syncStatusHome.textContent = "● Sincronizado";
+    syncStatusHome.classList.remove("offline");
     onDataUpdated();
   }, (error) => {
     console.error(error);
-    syncStatus.textContent = "Erro de conexão";
-    syncStatus.classList.add("offline");
-    syncStatusHome.textContent = "Offline";
+    syncStatusHome.textContent = "● Offline";
+    syncStatusHome.classList.add("offline");
   });
 
   // Escuta registros antigos de contas
@@ -2758,6 +2771,56 @@
     if (!confirm(`Remover a forma de pagamento "${payName}"?`)) return;
     const updated = customPaymentMethods.filter(p => p !== payName);
     await set(refs.configPaymentMethods, updated);
+  };
+
+  // ================= INSERIR NOVA FORMA DE PAGAMENTO DIRETO NO FORMULÁRIO =================
+  window.onPaymentMethodSelectChange = function() {
+    const selectEl = document.getElementById('paymentMethod');
+    const quickRow = document.getElementById('quickNewPaymentRow');
+    const quickInput = document.getElementById('quickNewPaymentInput');
+
+    if (selectEl.value === ADD_NEW_PAYMENT_OPTION) {
+      quickRow.classList.remove('hidden');
+      quickInput.value = '';
+      quickInput.focus();
+    } else {
+      lastSelectedPaymentMethod = selectEl.value;
+      quickRow.classList.add('hidden');
+    }
+  };
+
+  window.confirmQuickNewPaymentMethod = async function() {
+    const quickInput = document.getElementById('quickNewPaymentInput');
+    const newName = quickInput.value.trim();
+    if (!newName) {
+      quickInput.focus();
+      return;
+    }
+
+    const existing = customPaymentMethods.find(p => p.toLowerCase() === newName.toLowerCase());
+    const finalName = existing || newName;
+
+    if (!existing) {
+      const updated = [...customPaymentMethods, finalName];
+      customPaymentMethods = updated;
+      await set(refs.configPaymentMethods, updated);
+    }
+
+    lastSelectedPaymentMethod = finalName;
+    populateFormSelects(
+      document.getElementById('launchType').value,
+      document.getElementById('category').value,
+      finalName
+    );
+    document.getElementById('quickNewPaymentRow').classList.add('hidden');
+    quickInput.value = '';
+  };
+
+  window.cancelQuickNewPaymentMethod = function() {
+    const selectEl = document.getElementById('paymentMethod');
+    document.getElementById('quickNewPaymentRow').classList.add('hidden');
+    document.getElementById('quickNewPaymentInput').value = '';
+    selectEl.value = lastSelectedPaymentMethod || DEFAULT_PAYMENT_METHOD;
   };
 
   // ================= RESUMO DOS FILTROS NO CABEÇALHO RETRÁTIL =================
@@ -3336,6 +3399,7 @@
     const isSpecialPage = isAdm || isNew;
 
     const titleEl = document.getElementById('pageTitle');
+    const specialNavTitle = document.getElementById('specialNavTitle');
     const frozenSummary = document.getElementById('frozenSummary');
     const filtersAccordion = document.getElementById('filtersAccordion');
     const subpageContent = document.getElementById('subpageContent');
@@ -3347,7 +3411,7 @@
 
     if (isSpecialPage) {
       titleEl.textContent = isAdm ? 'ADM' : 'NEW • Novidades & Tutorial';
-      titleEl.classList.remove('hidden');
+      specialNavTitle.classList.remove('hidden');
       frozenSummary.classList.add('hidden');
       filtersAccordion.classList.add('hidden');
       subpageContent.classList.add('adm-mode');
@@ -3357,7 +3421,7 @@
     }
 
     titleEl.textContent = '';
-    titleEl.classList.add('hidden');
+    specialNavTitle.classList.add('hidden');
     frozenSummary.classList.remove('hidden');
     filtersAccordion.classList.remove('hidden');
     subpageContent.classList.remove('adm-mode');
@@ -3650,9 +3714,12 @@
 
     paySelect.innerHTML = payOptions.map(p => `
       <option value="${escapeHTML(p)}">${escapeHTML(p)}</option>
-    `).join('');
+    `).join('') + `<option value="${ADD_NEW_PAYMENT_OPTION}">+ Inserir nova forma de pagamento...</option>`;
 
     paySelect.value = normalizedPay;
+    lastSelectedPaymentMethod = normalizedPay;
+    document.getElementById('quickNewPaymentRow').classList.add('hidden');
+    document.getElementById('quickNewPaymentInput').value = '';
   }
 
   window.openNewModal = function() {
@@ -3726,7 +3793,24 @@
     const launchType = document.getElementById('launchType').value;
     const nature = getNatureByTypeName(launchType);
     const category = document.getElementById('category').value;
-    const paymentMethod = normalizePaymentMethod(document.getElementById('paymentMethod').value);
+
+    let selectedPayValue = document.getElementById('paymentMethod').value;
+    if (selectedPayValue === ADD_NEW_PAYMENT_OPTION) {
+      const typedNewPay = document.getElementById('quickNewPaymentInput').value.trim();
+      if (typedNewPay) {
+        const existing = customPaymentMethods.find(p => p.toLowerCase() === typedNewPay.toLowerCase());
+        selectedPayValue = existing || typedNewPay;
+        if (!existing) {
+          const updatedPays = [...customPaymentMethods, selectedPayValue];
+          customPaymentMethods = updatedPays;
+          await set(refs.configPaymentMethods, updatedPays);
+        }
+      } else {
+        selectedPayValue = lastSelectedPaymentMethod || DEFAULT_PAYMENT_METHOD;
+      }
+    }
+
+    const paymentMethod = normalizePaymentMethod(selectedPayValue);
     const rawAmount = parseFloat(document.getElementById('amount').value);
     const amount = isNaN(rawAmount) ? 0 : rawAmount;
     const dueDate = document.getElementById('dueDate').value;
@@ -3808,7 +3892,6 @@
     const bill = getAllRecords().find(b => b.id === id && b._source === source);
     if (!bill) return;
 
-    // Confirmação obrigatória ao reabrir um lançamento já pago/recebido
     if (bill.paid) {
       const isCredit = bill.nature === 'credit';
       const msg = isCredit
