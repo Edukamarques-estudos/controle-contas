@@ -6,7 +6,6 @@
   <title>Eduardo • Controle Financeiro Unificado</title>
   <style>
     :root {
-      /* Tema Claro (Paleta: Cartões por Status com Barra Lateral + Badge Sólido) */
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-paid: #c5f3da;
@@ -17,23 +16,18 @@
       --card-carro: #16a34a;
       --card-adm: #4f46e5;
 
-      /* Cores dos 4 Estados dos Cartões */
-      /* 1. Lançamento Pago (Verde Menta) */
       --card-paid-bg: #c6f3dc;
       --card-paid-accent: #1ea866;
       --card-paid-text: #15803d;
 
-      /* 2. Lançamento em Aberto (Amarelo Creme) */
       --card-open-bg: #fde9a2;
       --card-open-accent: #d9a31e;
       --card-open-text: #a16207;
 
-      /* 3. Lançamento Vencido (Salmão / Vermelho Suave) */
       --card-overdue-bg: #f7c3c0;
       --card-overdue-accent: #d62828;
       --card-overdue-text: #b91c1c;
 
-      /* 4. Crédito / Recebido / A Receber (Azul Celeste) */
       --card-credit-bg: #c8e7fc;
       --card-credit-accent: #2188dd;
       --card-credit-text: #1d4ed8;
@@ -68,7 +62,6 @@
       --radius: 11px;
     }
 
-    /* Tema Escuro (Modern Obsidian & Neon Jewel Accents) */
     body.dark {
       --bg: #0b0f17;
       --surface: #131a26;
@@ -80,7 +73,6 @@
       --card-carro: #059669;
       --card-adm: #6366f1;
 
-      /* Cores dos 4 Estados dos Cartões no Modo Escuro */
       --card-paid-bg: #0f2922;
       --card-paid-accent: #10b981;
       --card-paid-text: #34d399;
@@ -123,7 +115,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #1e293b;
-      --shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -136,11 +128,12 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* ================= TELA INICIAL (HOME COM CABEÇALHO CONGELADO) ================= */
+    /* ================= TELA INICIAL (HOME) COM CABEÇALHO CONGELADO ================= */
     #homeScreen {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      padding-top: 66px;
     }
 
     .home-header {
@@ -151,9 +144,9 @@
       z-index: 50;
       background: var(--header-home);
       color: var(--header-home-text);
-      padding: 13px 18px 15px 18px;
-      border-bottom-left-radius: 18px;
-      border-bottom-right-radius: 18px;
+      padding: 12px 18px;
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
 
@@ -174,15 +167,15 @@
     .home-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .icon-btn-header {
       background: transparent;
       color: var(--header-home-text);
       border: none;
-      padding: 6px 8px;
-      border-radius: 10px;
+      padding: 5px 7px;
+      border-radius: 9px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -197,7 +190,7 @@
     }
 
     .home-username {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -205,11 +198,11 @@
 
     .bell-badge {
       position: absolute;
-      top: 1px;
-      right: 1px;
+      top: 0px;
+      right: 0px;
       background: #e06d7a;
       color: #ffffff;
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       min-width: 17px;
       height: 17px;
@@ -225,7 +218,7 @@
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      padding: 78px 16px 20px 16px;
+      padding: 14px 16px 18px 16px;
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -254,8 +247,8 @@
     .menu-card {
       position: relative;
       overflow: hidden;
-      border-radius: 14px;
-      padding: 15px 18px;
+      border-radius: 13px;
+      padding: 14px 18px;
       color: #ffffff;
       cursor: pointer;
       display: flex;
@@ -282,23 +275,23 @@
       content: "";
       position: absolute;
       right: -30px;
-      top: -40px;
+      top: -45px;
       width: 145px;
       height: 165px;
       border-radius: 50%;
-      border: 16px solid rgba(255, 255, 255, 0.11);
+      border: 16px solid rgba(255, 255, 255, 0.1);
       pointer-events: none;
     }
 
     .menu-card::after {
       content: "";
       position: absolute;
-      right: 28px;
+      right: 25px;
       bottom: -65px;
-      width: 130px;
-      height: 130px;
+      width: 125px;
+      height: 125px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.06);
       pointer-events: none;
     }
 
@@ -323,16 +316,15 @@
     .menu-card-desc {
       font-size: 0.83rem;
       color: rgba(255, 255, 255, 0.92);
-      line-height: 1.3;
+      line-height: 1.28;
       max-width: 340px;
     }
 
-    /* Tag discreta da versão automática abaixo de MOVIMENTAÇÕES */
     .app-version-tag {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      margin-top: 3px;
+      gap: 5px;
+      margin-top: 2px;
       padding: 2px 8px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.22);
@@ -349,12 +341,9 @@
       position: relative;
       z-index: 2;
       flex-shrink: 0;
-      opacity: 0.95;
-      display: flex;
-      align-items: center;
+      opacity: 0.92;
     }
 
-    /* Rodapé discreto da Home com ADM pequeno por último */
     .home-footer {
       max-width: 680px;
       width: 100%;
@@ -369,11 +358,11 @@
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      opacity: 0.78;
+      opacity: 0.8;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -404,7 +393,7 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 285px;
+      width: 280px;
       max-width: 84vw;
       background: var(--surface);
       border-right: 1px solid var(--border);
@@ -446,7 +435,7 @@
       border-color: var(--primary);
     }
 
-    /* ================= PAINEL SUPERIOR CONGELADO (HOME + RESUMO LADO A LADO + FILTROS FIXOS) ================= */
+    /* ================= PAINEL SUPERIOR CONGELADO ================= */
     .frozen-header {
       position: fixed;
       top: 0;
@@ -456,11 +445,11 @@
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-      padding: 8px 14px 8px 14px;
+      padding: 8px 14px;
     }
 
     body.dark .frozen-header {
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
     }
 
     .frozen-header-inner {
@@ -471,7 +460,6 @@
       gap: 7px;
     }
 
-    /* Linha superior com Home à esquerda e Resumo ao lado dele */
     .frozen-top-bar {
       display: flex;
       align-items: center;
@@ -486,7 +474,7 @@
     }
 
     .frozen-nav-row h1 {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text);
     }
@@ -511,13 +499,12 @@
       color: var(--primary-text);
     }
 
-    /* Resumos retráteis ("Ver menos" / "Ver mais") ao lado do botão Home */
     .summary-wrapper {
       flex: 1;
       min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -526,7 +513,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 10px;
+      padding: 4px 10px;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       gap: 8px;
@@ -559,7 +546,7 @@
       border: 1px solid var(--border);
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -576,7 +563,7 @@
       grid-template-columns: repeat(3, 1fr);
       align-items: center;
       width: 100%;
-      padding: 6px 4px;
+      padding: 5px 4px;
     }
 
     .summary-item {
@@ -594,7 +581,7 @@
     }
 
     .summary-item span {
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -603,14 +590,14 @@
     }
 
     .summary-item strong {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
       line-height: 1.2;
       white-space: nowrap;
     }
 
     .summary-item small {
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--muted);
       line-height: 1.15;
       white-space: nowrap;
@@ -620,18 +607,16 @@
     .text-success { color: var(--success); }
     .text-credit { color: var(--gain); }
 
-    /* Espaçamento dinâmico abaixo do painel congelado */
     .subpage-content {
       max-width: 960px;
       margin: 0 auto;
-      padding: 165px 14px 82px 14px;
+      padding: 155px 14px 82px 14px;
     }
 
     .subpage-content.adm-mode {
       padding-top: 66px;
     }
 
-    /* Botões Gerais */
     button {
       cursor: pointer;
       border: none;
@@ -654,7 +639,6 @@
     .btn-outline:hover { filter: brightness(0.95); }
     body.dark .btn-outline:hover { filter: brightness(1.15); }
 
-    /* Botão Flutuante Circular (+) */
     .fab-add {
       position: fixed;
       bottom: 20px;
@@ -668,19 +652,18 @@
       font-weight: 400;
       line-height: 1;
       padding: 0;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
       z-index: 40;
     }
     body.dark .fab-add {
       color: #16191e;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.45);
     }
     .fab-add:hover {
       background: var(--primary-hover);
       transform: scale(1.05);
     }
 
-    /* Botões de ação nos cartões (mais finos) */
     .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
     .btn-icon-only { padding: 4px 7px; min-width: 25px; height: 24px; }
     .btn-pay { background: var(--success-bg); color: var(--success); }
@@ -695,7 +678,6 @@
       filter: brightness(0.96);
     }
 
-    /* Botão Excluir (X) no canto superior direito do card */
     .btn-del-corner {
       position: absolute;
       top: 7px;
@@ -711,11 +693,11 @@
     }
     .btn-del-corner:hover { opacity: 1; }
 
-    /* ================= FILTROS EXPANSÍVEIS / RETRÁTEIS DENTRO DO PAINEL CONGELADO ================= */
+    /* ================= FILTROS EXPANSÍVEIS / RETRÁTEIS ================= */
     .filters-accordion {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       margin-bottom: 0;
       box-shadow: var(--shadow);
       overflow: visible;
@@ -728,12 +710,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       user-select: none;
-      border-radius: 12px;
+      border-radius: 11px;
     }
 
     .filters-accordion-header::-webkit-details-marker {
@@ -767,7 +749,7 @@
       border: 1px solid var(--border);
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
       line-height: 1.2;
     }
@@ -791,7 +773,7 @@
       border: 1px solid rgba(184, 93, 104, 0.25);
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
       line-height: 1.2;
     }
@@ -800,7 +782,7 @@
     }
 
     .filters-summary-badge {
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 999px;
@@ -819,7 +801,7 @@
     }
 
     .filters-accordion-body {
-      padding: 9px 11px 11px 11px;
+      padding: 8px 10px 10px 10px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -837,7 +819,7 @@
 
     .period-pills {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
     }
 
@@ -863,13 +845,12 @@
     .custom-range-inputs {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       font-size: 0.78rem;
       color: var(--muted);
     }
 
-    /* Dropdown de Seleção Múltipla */
     .multi-dropdown {
       position: relative;
       display: inline-block;
@@ -896,16 +877,16 @@
 
     .multi-panel {
       position: absolute;
-      top: calc(100% + 6px);
+      top: calc(100% + 5px);
       left: 0;
-      width: 280px;
+      width: 275px;
       max-width: 88vw;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 11px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
       padding: 9px;
-      z-index: 65;
+      z-index: 80;
       display: none;
       flex-direction: column;
       gap: 7px;
@@ -917,12 +898,12 @@
 
     .multi-panel-search {
       width: 100%;
-      padding: 6px 9px !important;
-      font-size: 0.8rem !important;
+      padding: 5px 8px !important;
+      font-size: 0.78rem !important;
     }
 
     .multi-options-list {
-      max-height: 195px;
+      max-height: 190px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -932,9 +913,9 @@
     .multi-option-item {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       padding: 4px 6px;
-      border-radius: 7px;
+      border-radius: 6px;
       font-size: 0.8rem;
       cursor: pointer;
     }
@@ -944,8 +925,8 @@
     }
 
     .multi-option-item input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       accent-color: var(--primary);
       cursor: pointer;
     }
@@ -959,11 +940,11 @@
 
     .search-input {
       flex: 1;
-      min-width: 160px;
+      min-width: 150px;
     }
 
     input[type="month"], select, input[type="text"], input[type="number"], input[type="date"], textarea {
-      padding: 6px 10px;
+      padding: 6px 9px;
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 0.82rem;
@@ -979,14 +960,13 @@
 
     textarea {
       resize: vertical;
-      min-height: 64px;
+      min-height: 62px;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--primary);
     }
 
-    /* Chips de filtros ativos */
     .active-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1003,18 +983,18 @@
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .filter-chip button {
       background: transparent;
       color: inherit;
       padding: 0;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       line-height: 1;
     }
 
-    /* ================= LISTA DE REGISTROS (CARTÕES MAIS FINOS) ================= */
+    /* ================= LISTA DE REGISTROS (CARTÕES MAIS FINOS E COMPACTOS) ================= */
     .bill-list {
       display: flex;
       flex-direction: column;
@@ -1025,9 +1005,9 @@
       position: relative;
       background: var(--surface);
       border: 1px solid rgba(0, 0, 0, 0.04);
-      border-left: 6px solid var(--primary);
+      border-left: 5px solid var(--primary);
       border-radius: var(--radius);
-      padding: 10px 36px 10px 13px;
+      padding: 9px 34px 9px 12px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -1043,7 +1023,6 @@
       border-bottom-color: rgba(255, 255, 255, 0.06);
     }
 
-    /* 4 Estados Visuais */
     .bill-item.state-paid {
       background: var(--card-paid-bg);
       border-left-color: var(--card-paid-accent);
@@ -1067,20 +1046,20 @@
     .bill-info {
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-width: 210px;
+      gap: 2px;
+      min-width: 200px;
       flex: 1;
     }
 
     .bill-title {
       font-weight: 700;
-      font-size: 0.96rem;
-      line-height: 1.25;
+      font-size: 0.94rem;
       color: var(--text);
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
+      line-height: 1.25;
     }
 
     .status-row {
@@ -1090,9 +1069,8 @@
       gap: 5px;
     }
 
-    /* Badges Sólidos estilo Pílula (Compactos) */
     .badge {
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
@@ -1100,7 +1078,6 @@
       letter-spacing: 0.35px;
       display: inline-flex;
       align-items: center;
-      line-height: 1.25;
     }
 
     .badge-paid {
@@ -1144,14 +1121,14 @@
       font-weight: 600;
       text-transform: none;
       letter-spacing: 0;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
     }
     body.dark .badge-payment {
       background: rgba(255, 255, 255, 0.08);
     }
 
     .bill-meta {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--text);
       opacity: 0.85;
       line-height: 1.25;
@@ -1163,15 +1140,14 @@
     }
 
     .bill-notes {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--notes-text);
       background: var(--notes-bg);
       padding: 4px 8px;
       border-radius: 6px;
-      margin-top: 1px;
+      margin-top: 2px;
       border-left: 3px solid rgba(15, 23, 42, 0.25);
       word-break: break-word;
-      line-height: 1.3;
     }
 
     body.dark .bill-notes {
@@ -1181,12 +1157,12 @@
     .bill-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       flex-wrap: wrap;
     }
 
     .bill-amount {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--card-open-text);
     }
@@ -1196,7 +1172,6 @@
     .bill-amount.amt-overdue { color: var(--card-overdue-text); }
     .bill-amount.amt-credit { color: var(--card-credit-text); }
 
-    /* Botões de ação nos cards */
     .bill-item .btn-pay {
       background: #ffffff;
       color: #15803d;
@@ -1256,7 +1231,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 18px;
+      padding: 26px 16px;
       background: var(--surface);
       border-radius: var(--radius);
       border: 1px dashed var(--border);
@@ -1264,7 +1239,7 @@
       font-size: 0.86rem;
     }
 
-    /* ================= SEÇÃO ADM (CARTÕES MAIS FINOS) ================= */
+    /* ================= SEÇÃO ADM ================= */
     .adm-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -1273,18 +1248,18 @@
 
     .adm-card {
       background: var(--surface);
-      padding: 15px 16px;
+      padding: 15px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
-    .adm-card h2 { font-size: 1.02rem; }
-    .adm-card p { font-size: 0.81rem; color: var(--muted); }
-    .adm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .adm-card h2 { font-size: 1rem; }
+    .adm-card p { font-size: 0.8rem; color: var(--muted); }
+    .adm-actions { display: flex; gap: 7px; flex-wrap: wrap; }
 
     .adm-inline-form {
       display: flex;
@@ -1294,7 +1269,7 @@
 
     .adm-inline-form input {
       flex: 1;
-      min-width: 140px;
+      min-width: 130px;
     }
 
     .tag-cloud {
@@ -1310,7 +1285,7 @@
       gap: 5px;
       padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -1332,7 +1307,7 @@
       background: transparent;
       color: inherit;
       padding: 0 2px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       opacity: 0.75;
     }
 
@@ -1340,7 +1315,7 @@
       opacity: 1;
     }
 
-    /* ================= SEÇÃO NEW (NOVIDADES & TUTORIAL MAIS FINOS) ================= */
+    /* ================= SEÇÃO NEW (NOVIDADES & TUTORIAL) ================= */
     .new-stack {
       display: flex;
       flex-direction: column;
@@ -1356,20 +1331,20 @@
     }
 
     .new-hero h2 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       margin-bottom: 3px;
     }
 
     .new-hero p {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       opacity: 0.92;
     }
 
     .changelog-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--primary);
+      border-left: 4px solid var(--primary);
       border-radius: var(--radius);
       padding: 13px 15px;
       box-shadow: var(--shadow);
@@ -1391,7 +1366,7 @@
     .version-pill {
       background: var(--primary-soft);
       color: var(--primary-text);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 800;
@@ -1399,41 +1374,41 @@
     }
 
     .changelog-list {
-      padding-left: 17px;
+      padding-left: 16px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.84rem;
+      gap: 4px;
+      font-size: 0.82rem;
       color: var(--text);
     }
 
     .tutorial-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 11px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
     }
 
     .tutorial-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 12px 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .tutorial-step {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       margin-bottom: 2px;
     }
@@ -1442,12 +1417,12 @@
     }
 
     .tutorial-card h3 {
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       font-weight: 700;
     }
 
     .tutorial-card p {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
@@ -1470,7 +1445,7 @@
       background: var(--surface);
       width: 100%;
       max-width: 460px;
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 20px;
       border: 1px solid var(--border);
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
@@ -1483,7 +1458,7 @@
     }
 
     .modal h2 { font-size: 1.12rem; margin-bottom: 4px; }
-    .modal p.subtitle { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .modal p.subtitle { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
 
     .form-group {
       margin-bottom: 10px;
@@ -1498,16 +1473,55 @@
       gap: 9px;
     }
 
-    .form-row-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 9px;
-    }
-
-    .form-group label { font-size: 0.81rem; font-weight: 600; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; }
 
-    /* Campo rápido para inserir nova forma de pagamento dentro do lançamento */
+    /* Seletor múltiplo de categorias dentro do modal de Relatórios */
+    .report-multi-dropdown {
+      position: relative;
+      width: 100%;
+    }
+
+    .report-multi-trigger {
+      width: 100%;
+      justify-content: space-between;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .report-multi-trigger.has-selection {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .report-multi-panel {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      padding: 8px;
+      z-index: 95;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .report-multi-panel.open {
+      display: flex;
+    }
+
     .quick-new-pay-row {
       display: flex;
       gap: 6px;
@@ -1524,7 +1538,6 @@
       min-width: 0;
     }
 
-    /* ================= BLOCO DE PARCELAMENTO NO FORMULÁRIO ================= */
     .installment-box {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -1548,8 +1561,8 @@
     .installment-toggle-label {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.83rem;
+      gap: 7px;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
@@ -1584,7 +1597,7 @@
       color: var(--primary-text);
       border-radius: 8px;
       padding: 7px 10px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       line-height: 1.35;
       font-weight: 600;
     }
@@ -1596,12 +1609,11 @@
     .modal-footer {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
-      margin-top: 15px;
+      gap: 7px;
+      margin-top: 14px;
       flex-wrap: wrap;
     }
 
-    /* Lista de Lembretes (Sino) */
     .reminder-list {
       display: flex;
       flex-direction: column;
@@ -1610,14 +1622,14 @@
     }
 
     .reminder-item {
-      padding: 8px 11px;
+      padding: 8px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .reminder-item.overdue {
@@ -1632,11 +1644,11 @@
 
     .reminder-info strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .reminder-info span {
-      font-size: 0.77rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
@@ -1646,7 +1658,6 @@
       white-space: nowrap;
     }
 
-    /* Tabela de Relatório para Impressão */
     .report-area {
       margin-top: 12px;
       border-top: 1px solid var(--border);
@@ -1658,21 +1669,21 @@
       flex-wrap: wrap;
       gap: 12px;
       background: var(--bg);
-      padding: 9px 12px;
+      padding: 8px 12px;
       border-radius: 9px;
       margin-bottom: 10px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
 
     .report-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
     }
 
     .report-table th, .report-table td {
       border-bottom: 1px solid var(--border);
-      padding: 7px 6px;
+      padding: 6px 5px;
       text-align: left;
     }
 
@@ -1683,25 +1694,23 @@
       text-transform: uppercase;
     }
 
-    /* Preview do Comprovante no Modal (caso desktop) */
     .receipt-preview-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 8px;
     }
 
     .receipt-preview-box img {
       max-width: 100%;
-      border-radius: 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
     }
 
     .hidden { display: none !important; }
 
-    /* Estilos específicos de impressão */
     @media print {
       body * {
         visibility: hidden;
@@ -1726,9 +1735,9 @@
 </head>
 <body>
 
-<!-- ==================== TELA INICIAL (APRESENTAÇÃO COM OPÇÕES CONGELADO) ==================== -->
+<!-- ==================== TELA INICIAL (CABEÇALHO "OPÇÕES" CONGELADO) ==================== -->
 <div id="homeScreen">
-  <header class="home-header">
+  <header class="home-header" id="homeHeader">
     <div class="home-header-inner">
       <div class="home-left">
         <button type="button" class="icon-btn-header" onclick="openDrawer()" title="Menu e Relatórios" aria-label="Menu">
@@ -1764,10 +1773,10 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar, carro, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">Versão: 291120260001</span>
+        <span class="app-version-tag" id="homeVersionBadge">Versão: 291120260002</span>
       </div>
       <div class="menu-card-icon">
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor">
           <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
         </svg>
       </div>
@@ -1779,7 +1788,7 @@
         <span class="menu-card-desc">Histórico de <strong>atualizações do sistema e tutorial rápido</strong> de uso</span>
       </div>
       <div class="menu-card-icon">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
           <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/>
         </svg>
       </div>
@@ -1799,10 +1808,9 @@
 <!-- ==================== TELAS INTERNAS (MOVIMENTAÇÕES, ADM & NEW) ==================== -->
 <div id="appScreens" class="hidden">
 
-  <!-- PAINEL CONGELADO NO TOPO (HOME + RESUMO LADO A LADO + FILTROS FIXOS AO ROLAR) -->
+  <!-- PAINEL CONGELADO NO TOPO -->
   <header class="frozen-header" id="frozenHeader">
     <div class="frozen-header-inner">
-      <!-- Linha principal: Botão Home à esquerda + Resumo ao lado dele -->
       <div class="frozen-top-bar" id="frozenTopBar">
         <button type="button" class="btn-home-icon" onclick="goHome()" aria-label="Início" title="Voltar ao início">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
@@ -1814,7 +1822,6 @@
           <h1 id="pageTitle"></h1>
         </div>
 
-        <!-- Resumo Retrátil ("Ver menos" / "Ver mais") ao lado do botão Home -->
         <section class="summary-wrapper" id="frozenSummary">
           <div class="summary-topbar">
             <div class="summary-topbar-left">
@@ -1845,7 +1852,6 @@
         </section>
       </div>
 
-      <!-- Caixa de Filtros Expansível / Retrátil CONGELADA junto com os resultados -->
       <details class="filters-accordion" id="filtersAccordion" ontoggle="adjustFrozenPadding()">
         <summary class="filters-accordion-header">
           <div class="filters-accordion-title">
@@ -1958,7 +1964,6 @@
   </header>
 
   <div class="subpage-content" id="subpageContent">
-    <!-- Conteúdo da Tela Unificada: Movimentações -->
     <div id="recordsView">
       <main class="bill-list" id="billList">
         <div class="empty-state">Carregando dados da nuvem...</div>
@@ -1973,17 +1978,17 @@
           <p>Acompanhe todas as atualizações do sistema e veja dicas rápidas para aproveitar todos os recursos.</p>
         </div>
 
-        <h3 style="font-size:1rem; font-weight:800; margin-top:2px;">🚀 Histórico de Atualizações (Changelog)</h3>
+        <h3 style="font-size:0.98rem; font-weight:800; margin-top:2px;">🚀 Histórico de Atualizações (Changelog)</h3>
 
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>Atualização Atual</strong>
-            <span class="version-pill">Versão: 291120260001 • 29/11/2026</span>
+            <span class="version-pill">Versão: 291120260002 • 29/11/2026</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Cabeçalho OPÇÕES Congelado na Tela Inicial:</strong> O topo escuro com o menu lateral, tema e sino de lembretes agora permanece fixo ao rolar a tela inicial.</li>
-            <li><strong>Filtro de Categorias nos Relatórios:</strong> Nos <em>Relatórios Periódicos (Impressão)</em>, agora é possível filtrar os resultados por uma categoria específica ou visualizar todas juntas.</li>
-            <li><strong>Cartões Mais Finos e Compactos:</strong> Redução da altura e do espaçamento interno dos cartões na tela inicial e na lista de movimentações para exibir mais registros na tela.</li>
+            <li><strong>Múltiplas Categorias nos Relatórios:</strong> No modal de <em>Relatórios Periódicos (Impressão)</em>, agora é possível selecionar uma ou várias categorias simultaneamente com caixas de seleção e busca rápida.</li>
+            <li><strong>Cabeçalho "OPÇÕES" Congelado na Tela Inicial:</strong> A barra superior da tela inicial agora permanece fixa no topo ao rolar.</li>
+            <li><strong>Cartões Mais Finos e Compactos:</strong> Visual mais enxuto nos cartões da tela inicial, na lista de movimentações e nas abas internas para exibir mais informações sem rolagem excessiva.</li>
           </ul>
         </div>
 
@@ -1993,13 +1998,12 @@
             <span class="version-pill">Versão: 281120260001 • 28/11/2026</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Nova Forma de Pagamento no Lançamento:</strong> Ao abrir a lista de <em>Forma de Pagamento</em> no cadastro/edição, agora há a opção <code>+ Inserir nova forma de pagamento...</code> para criar e salvar na hora sem precisar ir até a tela ADM.</li>
-            <li><strong>Cabeçalho Otimizado:</strong> O botão <strong>Home</strong> agora fica posicionado à esquerda ao lado do bloco de <em>Resumo</em>, e o status <em>Sincronizado</em> fica visível na tela inicial.</li>
-            <li><strong>Cartão NEW na Tela Inicial:</strong> Acesso às novidades e tutorial em formato de cartão logo abaixo de <em>MOVIMENTAÇÕES</em>, mantendo o botão <strong>ADM</strong> por último.</li>
+            <li><strong>Nova Forma de Pagamento no Lançamento:</strong> Opção <code>+ Inserir nova forma de pagamento...</code> direto no cadastro/edição de lançamentos.</li>
+            <li><strong>Cabeçalho Otimizado e Cartão NEW:</strong> Botão <strong>Home</strong> ao lado do <em>Resumo</em> e cartão <strong>NEW</strong> na tela inicial.</li>
           </ul>
         </div>
 
-        <h3 style="font-size:1rem; font-weight:800; margin-top:4px;">📘 Tutorial Rápido do Sistema</h3>
+        <h3 style="font-size:0.98rem; font-weight:800; margin-top:4px;">📘 Tutorial Rápido do Sistema</h3>
 
         <div class="tutorial-grid">
           <div class="tutorial-card">
@@ -2023,7 +2027,7 @@
           <div class="tutorial-card">
             <span class="tutorial-step">4</span>
             <h3>Personalização no ADM e Relatórios</h3>
-            <p>Use o botão <strong>ADM</strong> no rodapé da tela inicial para cadastrar Tipos, Categorias, Formas de Pagamento e fazer Backup. No menu lateral (☰), gere relatórios filtrados por período, natureza e categoria.</p>
+            <p>Use o botão <strong>ADM</strong> no rodapé da tela inicial para cadastrar Tipos, Categorias, Formas de Pagamento e fazer Backup. No menu lateral (☰), gere relatórios filtrando por período, natureza e múltiplas categorias.</p>
           </div>
         </div>
       </div>
@@ -2119,7 +2123,7 @@
   </aside>
 </div>
 
-<!-- ==================== MODAL: COMPROVANTE WHATSAPP (PREVIEW / DOWNLOAD) ==================== -->
+<!-- ==================== MODAL: COMPROVANTE WHATSAPP ==================== -->
 <div class="modal-backdrop" id="receiptModal">
   <div class="modal">
     <h2>Comprovante Pronto</h2>
@@ -2132,14 +2136,14 @@
   </div>
 </div>
 
-<!-- ==================== MODAL: RELATÓRIOS PERIÓDICOS ==================== -->
-<div class="modal-backdrop" id="reportModal">
-  <div class="modal modal-wide">
+<!-- ==================== MODAL: RELATÓRIOS PERIÓDICOS (COM MÚLTIPLAS CATEGORIAS) ==================== -->
+<div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeModal('reportModal')">
+  <div class="modal modal-wide" onclick="closeReportCategoryPanel()">
     <div class="no-print">
       <h2>Relatórios Periódicos para Impressão</h2>
-      <p class="subtitle">Selecione o período, natureza e categoria desejada para gerar o relatório em tela.</p>
+      <p class="subtitle">Selecione o período, a natureza e uma ou várias categorias para gerar o relatório.</p>
 
-      <div class="form-row-3">
+      <div class="form-row-2">
         <div class="form-group">
           <label for="reportPeriodPreset">Período Rápido</label>
           <select id="reportPeriodPreset" onchange="applyReportPreset()">
@@ -2158,11 +2162,23 @@
             <option value="debit">Somente Débitos (-)</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="reportCategoryFilter">Filtrar Categoria</label>
-          <select id="reportCategoryFilter" onchange="generateReport()">
-            <option value="all">Todas as Categorias</option>
-          </select>
+      </div>
+
+      <div class="form-group">
+        <label>Filtrar Categorias (Múltipla Escolha)</label>
+        <div class="report-multi-dropdown" onclick="event.stopPropagation()">
+          <button type="button" class="report-multi-trigger" id="reportCatTrigger" onclick="toggleReportCategoryPanel(event)">
+            <span>Categorias (Todas)</span>
+            <span>▾</span>
+          </button>
+          <div class="report-multi-panel" id="reportCatPanel">
+            <input type="text" class="multi-panel-search" id="searchReportCat" placeholder="Buscar categoria..." oninput="filterMultiOptions('reportCatList', this.value)" />
+            <div class="multi-options-list" id="reportCatList"></div>
+            <div class="multi-panel-footer">
+              <button type="button" class="btn-outline btn-sm" onclick="clearReportCategories()">Todas / Limpar</button>
+              <button type="button" class="btn-primary btn-sm" onclick="closeReportCategoryPanel()">OK</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -2248,7 +2264,6 @@
         </div>
       </div>
 
-      <!-- Opção de Parcelamento (visível em Novo Lançamento e Copiar) -->
       <div class="installment-box" id="installmentBox">
         <div class="installment-toggle-row" onclick="document.getElementById('isInstallment').click()">
           <span class="installment-toggle-label" onclick="event.stopPropagation()">
@@ -2304,10 +2319,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  // =========================================================================
-  // CONTROLE DE VERSÃO DO SISTEMA (Formato: ddmmaaaannnn)
-  // =========================================================================
-  const APP_VERSION = "291120260001";
+  const APP_VERSION = "291120260002";
   const ADD_NEW_PAYMENT_OPTION = "__ADD_NEW_PAYMENT__";
 
   const versionBadgeEl = document.getElementById('homeVersionBadge');
@@ -2317,7 +2329,18 @@
 
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
 
-  // Ajuste dinâmico do espaçamento abaixo do cabeçalho congelado
+  window.adjustHomeHeaderPadding = function() {
+    requestAnimationFrame(() => {
+      const homeHeader = document.getElementById('homeHeader');
+      const homeScreen = document.getElementById('homeScreen');
+      if (!homeHeader || !homeScreen || currentPage !== 'home') return;
+      const h = homeHeader.offsetHeight;
+      if (h > 0) {
+        homeScreen.style.paddingTop = `${h + 6}px`;
+      }
+    });
+  };
+
   window.adjustFrozenPadding = function() {
     requestAnimationFrame(() => {
       const headerEl = document.getElementById('frozenHeader');
@@ -2331,10 +2354,12 @@
   };
 
   window.addEventListener('resize', () => {
-    if (currentPage !== 'home') adjustFrozenPadding();
+    if (currentPage === 'home') adjustHomeHeaderPadding();
+    else adjustFrozenPadding();
   });
 
-  // Controle do Resumo Retrátil ("Ver menos" / "Ver mais")
+  adjustHomeHeaderPadding();
+
   let isSummaryCollapsed = localStorage.getItem('contas_summary_collapsed') === 'true';
 
   function applySummaryCollapseState() {
@@ -2358,7 +2383,6 @@
     adjustFrozenPadding();
   };
 
-  // Controle do Tema (Claro / Escuro)
   const themeToggleBtn = document.getElementById('themeToggle');
   function applySavedTheme() {
     const savedTheme = localStorage.getItem('contas_theme');
@@ -2381,7 +2405,6 @@
   const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
   const db = getDatabase(app);
 
-  // Referências no Firebase
   const refs = {
     lancamentos: ref(db, 'lancamentos'),
     contasLegacy: ref(db, 'contas'),
@@ -2443,11 +2466,13 @@
   let lastPaidBill = null;
   let lastSelectedPaymentMethod = DEFAULT_PAYMENT_METHOD;
 
-  // Conjuntos de filtros múltiplos selecionados
   let selectedDescs = new Set();
   let selectedTypes = new Set();
   let selectedCats = new Set();
   let selectedPays = new Set();
+
+  // Conjunto de múltiplas categorias selecionadas no modal de Relatórios
+  let selectedReportCats = new Set();
 
   const WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const monthFilter = document.getElementById('monthFilter');
@@ -2528,36 +2553,13 @@
     return 'debit';
   }
 
-  function populateReportCategorySelect() {
-    const reportCatSelect = document.getElementById('reportCategoryFilter');
-    if (!reportCatSelect) return;
-
-    const currentSelection = reportCatSelect.value || 'all';
-    const all = getAllRecords();
-    const allCats = [...new Set([
-      ...customCategories,
-      ...all.map(r => (r.category || '').trim()).filter(Boolean)
-    ])].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
-
-    reportCatSelect.innerHTML = `<option value="all">Todas as Categorias</option>` +
-      allCats.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
-
-    if (currentSelection !== 'all' && allCats.includes(currentSelection)) {
-      reportCatSelect.value = currentSelection;
-    } else {
-      reportCatSelect.value = 'all';
-    }
-  }
-
   function onDataUpdated() {
     document.getElementById('countTotalRecords').textContent = getAllRecords().length;
     updateBellReminders();
     refreshMultiFilterOptions();
-    populateReportCategorySelect();
     if (currentPage === 'financeiro') render();
   }
 
-  // Escuta configurações de Tipos na ADM
   onValue(refs.configTypes, (snapshot) => {
     const val = snapshot.val();
     if (val && Array.isArray(val) && val.length > 0) {
@@ -2572,7 +2574,6 @@
     if (currentPage === 'financeiro') render();
   });
 
-  // Escuta configurações de Categorias na ADM
   onValue(refs.configCategories, (snapshot) => {
     const val = snapshot.val();
     let loaded = [];
@@ -2586,10 +2587,8 @@
     customCategories = [...loaded].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
     renderAdmConfig();
     refreshMultiFilterOptions();
-    populateReportCategorySelect();
   });
 
-  // Escuta configurações de Formas de Pagamento na ADM
   onValue(refs.configPaymentMethods, (snapshot) => {
     const val = snapshot.val();
     let loaded = [];
@@ -2609,7 +2608,6 @@
     if (currentPage === 'financeiro') render();
   });
 
-  // Escuta base unificada
   onValue(refs.lancamentos, (snapshot) => {
     const data = snapshot.val();
     rawBuckets.lancamentos = data ? Object.values(data) : [];
@@ -2622,14 +2620,12 @@
     syncStatusHome.classList.add("offline");
   });
 
-  // Escuta registros antigos de contas
   onValue(refs.contasLegacy, (snapshot) => {
     const data = snapshot.val();
     rawBuckets.contasLegacy = data ? Object.values(data) : [];
     onDataUpdated();
   });
 
-  // Escuta registros antigos de carro
   onValue(refs.carroLegacy, (snapshot) => {
     const data = snapshot.val();
     rawBuckets.carroLegacy = data ? Object.values(data) : [];
@@ -2983,6 +2979,14 @@
     }
   };
 
+  function getAllUniqueCategories() {
+    const all = getAllRecords();
+    return [...new Set([
+      ...customCategories,
+      ...all.map(r => r.category).filter(Boolean)
+    ])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }
+
   function refreshMultiFilterOptions() {
     const all = getAllRecords();
 
@@ -2994,10 +2998,7 @@
       ...all.map(r => r.launchType).filter(Boolean)
     ])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
-    const uniqueCats = [...new Set([
-      ...customCategories,
-      ...all.map(r => r.category).filter(Boolean)
-    ])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const uniqueCats = getAllUniqueCategories();
 
     const uniquePays = [...new Set([
       ...customPaymentMethods,
@@ -3017,6 +3018,7 @@
     renderCheckboxList('listCat', uniqueCats, selectedCats, 'cat');
     renderCheckboxList('listPay', uniquePays, selectedPays, 'pay');
     updateMultiTriggersUI();
+    refreshReportCategoryOptions();
   }
 
   function renderCheckboxList(containerId, items, selectedSet, filterKey) {
@@ -3175,9 +3177,10 @@
 
   document.addEventListener('click', () => {
     closeAllMultiPanels();
+    closeReportCategoryPanel();
   });
 
-  // ================= COMPROVANTE PARA WHATSAPP (GERAÇÃO DE IMAGEM VERTICAL MOBILE) =================
+  // ================= COMPROVANTE PARA WHATSAPP =================
   function wrapCanvasText(ctx, text, maxWidth) {
     const words = String(text || '').split(/\s+/);
     const lines = [];
@@ -3432,6 +3435,7 @@
     document.getElementById('appScreens').classList.add('hidden');
     document.getElementById('btnNewItem').classList.add('hidden');
     updateBellReminders();
+    adjustHomeHeaderPadding();
   };
 
   window.switchPage = function(page) {
@@ -3510,12 +3514,86 @@
     document.getElementById('remindersModal').classList.add('active');
   };
 
+  // ================= RELATÓRIOS PERIÓDICOS (MÚLTIPLAS CATEGORIAS) =================
+  function refreshReportCategoryOptions() {
+    const listEl = document.getElementById('reportCatList');
+    if (!listEl) return;
+
+    const uniqueCats = getAllUniqueCategories();
+    listEl.innerHTML = '';
+
+    uniqueCats.forEach(cat => {
+      const label = document.createElement('label');
+      label.className = 'multi-option-item';
+      label.setAttribute('data-label', normalizeText(cat));
+
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = selectedReportCats.has(cat);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) selectedReportCats.add(cat);
+        else selectedReportCats.delete(cat);
+        updateReportCategoryTriggerUI();
+        generateReport();
+      });
+
+      const span = document.createElement('span');
+      span.textContent = cat;
+
+      label.appendChild(checkbox);
+      label.appendChild(span);
+      listEl.appendChild(label);
+    });
+
+    updateReportCategoryTriggerUI();
+  }
+
+  function updateReportCategoryTriggerUI() {
+    const triggerEl = document.getElementById('reportCatTrigger');
+    if (!triggerEl) return;
+
+    if (selectedReportCats.size === 0) {
+      triggerEl.innerHTML = `<span>Categorias (Todas)</span><span>▾</span>`;
+      triggerEl.classList.remove('has-selection');
+    } else if (selectedReportCats.size === 1) {
+      const [onlyCat] = [...selectedReportCats];
+      triggerEl.innerHTML = `<span>Categoria: ${escapeHTML(onlyCat)}</span><span>▾</span>`;
+      triggerEl.classList.add('has-selection');
+    } else {
+      triggerEl.innerHTML = `<span>Categorias (${selectedReportCats.size} selecionadas)</span><span>▾</span>`;
+      triggerEl.classList.add('has-selection');
+    }
+  }
+
+  window.toggleReportCategoryPanel = function(event) {
+    if (event) event.stopPropagation();
+    const panel = document.getElementById('reportCatPanel');
+    if (!panel) return;
+    panel.classList.toggle('open');
+  };
+
+  window.closeReportCategoryPanel = function() {
+    const panel = document.getElementById('reportCatPanel');
+    if (panel) panel.classList.remove('open');
+  };
+
+  window.clearReportCategories = function() {
+    selectedReportCats.clear();
+    const searchInput = document.getElementById('searchReportCat');
+    if (searchInput) searchInput.value = '';
+    refreshReportCategoryOptions();
+    generateReport();
+  };
+
   window.openReportModal = function() {
     closeDrawer();
-    populateReportCategorySelect();
     document.getElementById('reportPeriodPreset').value = 'thisMonth';
     document.getElementById('reportNatureFilter').value = 'all';
-    document.getElementById('reportCategoryFilter').value = 'all';
+    selectedReportCats.clear();
+    const searchInput = document.getElementById('searchReportCat');
+    if (searchInput) searchInput.value = '';
+    refreshReportCategoryOptions();
+    closeReportCategoryPanel();
     applyReportPreset();
     document.getElementById('reportModal').classList.add('active');
   };
@@ -3555,13 +3633,12 @@
     const start = document.getElementById('reportStart').value;
     const end = document.getElementById('reportEnd').value;
     const natureFilter = document.getElementById('reportNatureFilter').value;
-    const categoryFilter = document.getElementById('reportCategoryFilter').value;
     const out = document.getElementById('reportOutput');
 
     const filtered = getAllRecords()
       .filter(r => (!start || r.dueDate >= start) && (!end || r.dueDate <= end))
       .filter(r => natureFilter === 'all' || r.nature === natureFilter)
-      .filter(r => categoryFilter === 'all' || (r.category || '') === categoryFilter)
+      .filter(r => selectedReportCats.size === 0 || selectedReportCats.has(r.category || 'Outros'))
       .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
     let totalCredits = 0;
@@ -3573,18 +3650,19 @@
     });
 
     const net = totalCredits - totalDebits;
+    const catSubtitle = selectedReportCats.size === 0
+      ? 'Todas as categorias'
+      : `Categorias (${selectedReportCats.size}): ${[...selectedReportCats].join(', ')}`;
 
     if (filtered.length === 0) {
       out.innerHTML = `<div class="empty-state">Nenhum lançamento encontrado para os filtros selecionados.</div>`;
       return;
     }
 
-    const categoryBadgeText = categoryFilter !== 'all' ? ` • Categoria: <strong>${escapeHTML(categoryFilter)}</strong>` : '';
-
     out.innerHTML = `
-      <h3 style="margin-bottom:4px;">Relatório Financeiro Unificado</h3>
-      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
-        Período: ${start ? formatDatePlain(start) : 'Início'} até ${end ? formatDatePlain(end) : 'Hoje'}${categoryBadgeText} • ${filtered.length} registro(s)
+      <h3 style="margin-bottom:3px;">Relatório Financeiro Unificado</h3>
+      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">
+        Período: ${start ? formatDatePlain(start) : 'Início'} até ${end ? formatDatePlain(end) : 'Hoje'} • ${escapeHTML(catSubtitle)} • ${filtered.length} registro(s)
       </p>
       <div class="report-summary-box">
         <div><strong>Créditos:</strong> ${formatCurrency(totalCredits)}</div>
