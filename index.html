@@ -64,8 +64,8 @@
       --text: #111827;
       --muted: #4b5563;
       --border: #cbd5e1;
-      --shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
-      --radius: 14px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius: 11px;
     }
 
     /* Tema Escuro (Modern Obsidian & Neon Jewel Accents) */
@@ -123,7 +123,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #1e293b;
-      --shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
@@ -132,11 +132,11 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.4;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* ================= TELA INICIAL (HOME) ================= */
+    /* ================= TELA INICIAL (HOME COM CABEÇALHO CONGELADO) ================= */
     #homeScreen {
       min-height: 100vh;
       display: flex;
@@ -144,12 +144,17 @@
     }
 
     .home-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
       background: var(--header-home);
       color: var(--header-home-text);
-      padding: 18px 20px 22px 20px;
-      border-bottom-left-radius: 22px;
-      border-bottom-right-radius: 22px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      padding: 13px 18px 15px 18px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
     }
 
     .home-header-inner {
@@ -163,7 +168,7 @@
     .home-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .home-right {
@@ -183,7 +188,7 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       transition: background 0.15s ease, transform 0.12s ease;
     }
 
@@ -192,7 +197,7 @@
     }
 
     .home-username {
-      font-size: 1.12rem;
+      font-size: 1.05rem;
       font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -204,10 +209,10 @@
       right: 1px;
       background: #e06d7a;
       color: #ffffff;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      min-width: 18px;
-      height: 18px;
+      min-width: 17px;
+      height: 17px;
       padding: 0 4px;
       border-radius: 999px;
       display: flex;
@@ -220,10 +225,10 @@
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      padding: 22px 18px 24px 18px;
+      padding: 78px 16px 20px 16px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 11px;
       flex: 1;
     }
 
@@ -231,7 +236,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       padding: 0 4px;
     }
@@ -245,19 +250,19 @@
       color: var(--warning);
     }
 
-    /* Cartões Principais da Home */
+    /* Cartões Principais da Home (Mais Finos e Compactos) */
     .menu-card {
       position: relative;
       overflow: hidden;
-      border-radius: 18px;
-      padding: 26px 24px;
+      border-radius: 14px;
+      padding: 15px 18px;
       color: #ffffff;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 6px 16px rgba(59, 66, 76, 0.12);
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(59, 66, 76, 0.12);
       transition: transform 0.15s ease, filter 0.15s ease;
       text-align: left;
       border: none;
@@ -265,7 +270,7 @@
     }
 
     .menu-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       filter: brightness(1.03);
     }
 
@@ -276,22 +281,22 @@
     .menu-card::before {
       content: "";
       position: absolute;
-      right: -35px;
-      top: -45px;
-      width: 190px;
-      height: 220px;
+      right: -30px;
+      top: -40px;
+      width: 145px;
+      height: 165px;
       border-radius: 50%;
-      border: 22px solid rgba(255, 255, 255, 0.11);
+      border: 16px solid rgba(255, 255, 255, 0.11);
       pointer-events: none;
     }
 
     .menu-card::after {
       content: "";
       position: absolute;
-      right: 35px;
-      bottom: -75px;
-      width: 170px;
-      height: 170px;
+      right: 28px;
+      bottom: -65px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.07);
       pointer-events: none;
@@ -305,37 +310,37 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 3px;
     }
 
     .menu-card-title {
-      font-size: 1.28rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
     }
 
     .menu-card-desc {
-      font-size: 0.92rem;
+      font-size: 0.83rem;
       color: rgba(255, 255, 255, 0.92);
-      line-height: 1.35;
-      max-width: 300px;
+      line-height: 1.3;
+      max-width: 340px;
     }
 
     /* Tag discreta da versão automática abaixo de MOVIMENTAÇÕES */
     .app-version-tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      margin-top: 4px;
-      padding: 3px 10px;
+      gap: 4px;
+      margin-top: 3px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.22);
       color: rgba(255, 255, 255, 0.92);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       width: fit-content;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
@@ -345,6 +350,8 @@
       z-index: 2;
       flex-shrink: 0;
       opacity: 0.95;
+      display: flex;
+      align-items: center;
     }
 
     /* Rodapé discreto da Home com ADM pequeno por último */
@@ -352,7 +359,7 @@
       max-width: 680px;
       width: 100%;
       margin: 0 auto;
-      padding: 8px 18px 24px 18px;
+      padding: 6px 16px 20px 16px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -397,14 +404,14 @@
       top: 0;
       left: 0;
       bottom: 0;
-      width: 290px;
+      width: 285px;
       max-width: 84vw;
       background: var(--surface);
       border-right: 1px solid var(--border);
-      padding: 22px 18px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 6px 0 24px rgba(0, 0, 0, 0.2);
       z-index: 65;
     }
@@ -413,12 +420,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
 
     .drawer-header h3 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
     }
 
@@ -428,9 +435,9 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
       font-weight: 600;
       text-align: left;
     }
@@ -448,8 +455,8 @@
       z-index: 45;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      padding: 10px 16px 10px 16px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+      padding: 8px 14px 8px 14px;
     }
 
     body.dark .frozen-header {
@@ -461,34 +468,34 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 7px;
     }
 
     /* Linha superior com Home à esquerda e Resumo ao lado dele */
     .frozen-top-bar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
     }
 
     .frozen-nav-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .frozen-nav-row h1 {
-      font-size: 1.15rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .btn-home-icon {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       padding: 0;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
@@ -510,7 +517,7 @@
       min-width: 0;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -519,7 +526,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 12px;
+      padding: 5px 10px;
       background: var(--bg);
       border-bottom: 1px solid var(--border);
       gap: 8px;
@@ -527,21 +534,21 @@
 
     .summary-wrapper.collapsed .summary-topbar {
       border-bottom: none;
-      min-height: 40px;
+      min-height: 36px;
     }
 
     .summary-topbar-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--muted);
       min-width: 0;
     }
 
     .summary-compact-balance {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -550,9 +557,9 @@
       background: var(--surface);
       color: var(--primary-text);
       border: 1px solid var(--border);
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.73rem;
+      font-size: 0.71rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -569,7 +576,7 @@
       grid-template-columns: repeat(3, 1fr);
       align-items: center;
       width: 100%;
-      padding: 8px 6px;
+      padding: 6px 4px;
     }
 
     .summary-item {
@@ -587,7 +594,7 @@
     }
 
     .summary-item span {
-      font-size: 0.71rem;
+      font-size: 0.69rem;
       color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
@@ -596,16 +603,16 @@
     }
 
     .summary-item strong {
-      font-size: 0.98rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.2;
       white-space: nowrap;
     }
 
     .summary-item small {
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       color: var(--muted);
-      line-height: 1.2;
+      line-height: 1.15;
       white-space: nowrap;
     }
 
@@ -617,20 +624,20 @@
     .subpage-content {
       max-width: 960px;
       margin: 0 auto;
-      padding: 175px 18px 88px 18px;
+      padding: 165px 14px 82px 14px;
     }
 
     .subpage-content.adm-mode {
-      padding-top: 74px;
+      padding-top: 66px;
     }
 
     /* Botões Gerais */
     button {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.88rem;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
       font-weight: 600;
       transition: all 0.15s ease;
       display: inline-flex;
@@ -650,14 +657,14 @@
     /* Botão Flutuante Circular (+) */
     .fab-add {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      width: 56px;
-      height: 56px;
+      bottom: 20px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       background: var(--primary);
       color: #ffffff;
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 400;
       line-height: 1;
       padding: 0;
@@ -673,9 +680,9 @@
       transform: scale(1.05);
     }
 
-    /* Botões de ação */
-    .btn-sm { padding: 5px 9px; font-size: 0.75rem; border-radius: 7px; }
-    .btn-icon-only { padding: 5px 8px; min-width: 28px; height: 27px; }
+    /* Botões de ação nos cartões (mais finos) */
+    .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
+    .btn-icon-only { padding: 4px 7px; min-width: 25px; height: 24px; }
     .btn-pay { background: var(--success-bg); color: var(--success); }
     .btn-edit { background: var(--edit-bg); color: var(--edit); }
     .btn-copy { background: var(--primary-soft); color: var(--primary-text); }
@@ -691,13 +698,13 @@
     /* Botão Excluir (X) no canto superior direito do card */
     .btn-del-corner {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 24px;
-      height: 24px;
+      top: 7px;
+      right: 7px;
+      width: 21px;
+      height: 21px;
       padding: 0;
-      font-size: 0.75rem;
-      border-radius: 7px;
+      font-size: 0.7rem;
+      border-radius: 6px;
       background: var(--danger-bg);
       color: var(--danger);
       opacity: 0.85;
@@ -708,7 +715,7 @@
     .filters-accordion {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       margin-bottom: 0;
       box-shadow: var(--shadow);
       overflow: visible;
@@ -717,16 +724,16 @@
     .filters-accordion-header {
       list-style: none;
       cursor: pointer;
-      padding: 8px 12px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       user-select: none;
-      border-radius: 14px;
+      border-radius: 12px;
     }
 
     .filters-accordion-header::-webkit-details-marker {
@@ -740,7 +747,7 @@
     .filters-accordion-title {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       flex: 1;
       min-width: 0;
@@ -749,7 +756,7 @@
     .quick-day-pills {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
       margin-left: 2px;
     }
@@ -758,9 +765,9 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       font-weight: 600;
       line-height: 1.2;
     }
@@ -782,9 +789,9 @@
       background: var(--danger-bg);
       color: var(--danger);
       border: 1px solid rgba(184, 93, 104, 0.25);
-      padding: 4px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       font-weight: 700;
       line-height: 1.2;
     }
@@ -793,16 +800,16 @@
     }
 
     .filters-summary-badge {
-      font-size: 0.74rem;
+      font-size: 0.71rem;
       font-weight: 600;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary-text);
     }
 
     .filters-accordion-arrow {
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--muted);
       transition: transform 0.2s ease;
     }
@@ -812,11 +819,11 @@
     }
 
     .filters-accordion-body {
-      padding: 10px 12px 12px 12px;
+      padding: 9px 11px 11px 11px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       max-height: 55vh;
       overflow-y: auto;
     }
@@ -824,7 +831,7 @@
     .filter-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       align-items: center;
     }
 
@@ -838,9 +845,9 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       font-weight: 600;
     }
 
@@ -858,7 +865,7 @@
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
@@ -872,9 +879,9 @@
       background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 11px;
-      border-radius: 9px;
-      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -891,17 +898,17 @@
       position: absolute;
       top: calc(100% + 6px);
       left: 0;
-      width: 285px;
+      width: 280px;
       max-width: 88vw;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 11px;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-      padding: 10px;
+      padding: 9px;
       z-index: 65;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .multi-panel.open {
@@ -915,20 +922,20 @@
     }
 
     .multi-options-list {
-      max-height: 200px;
+      max-height: 195px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .multi-option-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 5px 6px;
+      padding: 4px 6px;
       border-radius: 7px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
 
@@ -947,7 +954,7 @@
       display: flex;
       justify-content: space-between;
       border-top: 1px solid var(--border);
-      padding-top: 7px;
+      padding-top: 6px;
     }
 
     .search-input {
@@ -956,10 +963,10 @@
     }
 
     input[type="month"], select, input[type="text"], input[type="number"], input[type="date"], textarea {
-      padding: 7px 10px;
+      padding: 6px 10px;
       border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.84rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
       background: var(--surface);
       color: var(--text);
       outline: none;
@@ -972,7 +979,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 68px;
+      min-height: 64px;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -983,16 +990,16 @@
     .active-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
     .filter-chip {
       background: var(--primary-soft);
       color: var(--primary-text);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -1003,29 +1010,29 @@
       background: transparent;
       color: inherit;
       padding: 0;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       line-height: 1;
     }
 
-    /* Lista de Registros */
+    /* ================= LISTA DE REGISTROS (CARTÕES MAIS FINOS) ================= */
     .bill-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 7px;
     }
 
     .bill-item {
       position: relative;
       background: var(--surface);
       border: 1px solid rgba(0, 0, 0, 0.04);
-      border-left: 7px solid var(--primary);
+      border-left: 6px solid var(--primary);
       border-radius: var(--radius);
-      padding: 15px 42px 15px 16px;
+      padding: 10px 36px 10px 13px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       box-shadow: var(--shadow);
       transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
@@ -1060,38 +1067,40 @@
     .bill-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      min-width: 220px;
+      gap: 3px;
+      min-width: 210px;
       flex: 1;
     }
 
     .bill-title {
       font-weight: 700;
-      font-size: 1.04rem;
+      font-size: 0.96rem;
+      line-height: 1.25;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .status-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    /* Badges Sólidos estilo Pílula */
+    .status-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    /* Badges Sólidos estilo Pílula (Compactos) */
     .badge {
-      font-size: 0.69rem;
-      padding: 3px 10px;
+      font-size: 0.64rem;
+      padding: 2px 8px;
       border-radius: 999px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.35px;
       display: inline-flex;
       align-items: center;
+      line-height: 1.25;
     }
 
     .badge-paid {
@@ -1135,16 +1144,17 @@
       font-weight: 600;
       text-transform: none;
       letter-spacing: 0;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
     }
     body.dark .badge-payment {
       background: rgba(255, 255, 255, 0.08);
     }
 
     .bill-meta {
-      font-size: 0.84rem;
+      font-size: 0.79rem;
       color: var(--text);
       opacity: 0.85;
+      line-height: 1.25;
     }
 
     .weekday-tag {
@@ -1153,14 +1163,15 @@
     }
 
     .bill-notes {
-      font-size: 0.83rem;
+      font-size: 0.78rem;
       color: var(--notes-text);
       background: var(--notes-bg);
-      padding: 6px 10px;
-      border-radius: 8px;
-      margin-top: 2px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-top: 1px;
       border-left: 3px solid rgba(15, 23, 42, 0.25);
       word-break: break-word;
+      line-height: 1.3;
     }
 
     body.dark .bill-notes {
@@ -1170,12 +1181,12 @@
     .bill-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .bill-amount {
-      font-size: 1.14rem;
+      font-size: 1.04rem;
       font-weight: 800;
       color: var(--card-open-text);
     }
@@ -1238,46 +1249,46 @@
 
     .bill-actions {
       display: flex;
-      gap: 5px;
+      gap: 4px;
       flex-wrap: wrap;
       align-items: center;
     }
 
     .empty-state {
       text-align: center;
-      padding: 36px 20px;
+      padding: 28px 18px;
       background: var(--surface);
       border-radius: var(--radius);
       border: 1px dashed var(--border);
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
     }
 
-    /* ================= SEÇÃO ADM ================= */
+    /* ================= SEÇÃO ADM (CARTÕES MAIS FINOS) ================= */
     .adm-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
     }
 
     .adm-card {
       background: var(--surface);
-      padding: 20px;
+      padding: 15px 16px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
     }
 
-    .adm-card h2 { font-size: 1.08rem; }
-    .adm-card p { font-size: 0.84rem; color: var(--muted); }
+    .adm-card h2 { font-size: 1.02rem; }
+    .adm-card p { font-size: 0.81rem; color: var(--muted); }
     .adm-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .adm-inline-form {
       display: flex;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
@@ -1289,17 +1300,17 @@
     .tag-cloud {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 4px;
+      gap: 6px;
+      margin-top: 2px;
     }
 
     .config-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
+      gap: 5px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--bg);
@@ -1321,7 +1332,7 @@
       background: transparent;
       color: inherit;
       padding: 0 2px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       opacity: 0.75;
     }
 
@@ -1329,29 +1340,29 @@
       opacity: 1;
     }
 
-    /* ================= SEÇÃO NEW (NOVIDADES & TUTORIAL) ================= */
+    /* ================= SEÇÃO NEW (NOVIDADES & TUTORIAL MAIS FINOS) ================= */
     .new-stack {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 12px;
     }
 
     .new-hero {
       background: linear-gradient(135deg, #1e293b, #6d28d9);
       color: #ffffff;
       border-radius: var(--radius);
-      padding: 20px 22px;
+      padding: 15px 18px;
       box-shadow: var(--shadow);
     }
 
     .new-hero h2 {
-      font-size: 1.25rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .new-hero p {
-      font-size: 0.88rem;
+      font-size: 0.83rem;
       opacity: 0.92;
     }
 
@@ -1360,11 +1371,11 @@
       border: 1px solid var(--border);
       border-left: 5px solid var(--primary);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 13px 15px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .changelog-header {
@@ -1372,71 +1383,71 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 8px;
+      gap: 6px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--border);
     }
 
     .version-pill {
       background: var(--primary-soft);
       color: var(--primary-text);
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 800;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .changelog-list {
-      padding-left: 18px;
+      padding-left: 17px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 0.88rem;
+      gap: 5px;
+      font-size: 0.84rem;
       color: var(--text);
     }
 
     .tutorial-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 11px;
     }
 
     .tutorial-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 13px 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .tutorial-step {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     body.dark .tutorial-step {
       color: #0b0f17;
     }
 
     .tutorial-card h3 {
-      font-size: 0.98rem;
+      font-size: 0.93rem;
       font-weight: 700;
     }
 
     .tutorial-card p {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -1449,7 +1460,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 70;
     }
 
@@ -1458,9 +1469,9 @@
     .modal {
       background: var(--surface);
       width: 100%;
-      max-width: 470px;
-      border-radius: var(--radius);
-      padding: 24px;
+      max-width: 460px;
+      border-radius: 14px;
+      padding: 20px;
       border: 1px solid var(--border);
       box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
       max-height: 92vh;
@@ -1471,34 +1482,40 @@
       max-width: 780px;
     }
 
-    .modal h2 { font-size: 1.2rem; margin-bottom: 6px; }
-    .modal p.subtitle { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .modal h2 { font-size: 1.12rem; margin-bottom: 4px; }
+    .modal p.subtitle { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .form-row-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .form-group label { font-size: 0.84rem; font-weight: 600; }
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 9px;
+    }
+
+    .form-group label { font-size: 0.81rem; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; }
 
     /* Campo rápido para inserir nova forma de pagamento dentro do lançamento */
     .quick-new-pay-row {
       display: flex;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 5px;
       align-items: center;
       background: var(--bg);
-      padding: 7px;
-      border-radius: 10px;
+      padding: 6px;
+      border-radius: 9px;
       border: 1px dashed var(--primary);
     }
 
@@ -1511,12 +1528,12 @@
     .installment-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 12px;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .installment-toggle-row {
@@ -1532,23 +1549,23 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: var(--text);
       cursor: pointer;
     }
 
     .installment-toggle-label input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       accent-color: var(--primary);
       cursor: pointer;
     }
 
     .installment-badge-hint {
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary-text);
@@ -1557,18 +1574,18 @@
     .installment-details {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-top: 8px;
+      gap: 8px;
+      padding-top: 7px;
       border-top: 1px dashed var(--border);
     }
 
     .installment-preview {
       background: var(--primary-soft);
       color: var(--primary-text);
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 0.8rem;
-      line-height: 1.4;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      line-height: 1.35;
       font-weight: 600;
     }
 
@@ -1580,7 +1597,7 @@
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 15px;
       flex-wrap: wrap;
     }
 
@@ -1588,13 +1605,13 @@
     .reminder-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 6px;
     }
 
     .reminder-item {
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 8px 11px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--bg);
       display: flex;
@@ -1615,54 +1632,54 @@
 
     .reminder-info strong {
       display: block;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
 
     .reminder-info span {
-      font-size: 0.8rem;
+      font-size: 0.77rem;
       color: var(--muted);
     }
 
     .reminder-val {
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       white-space: nowrap;
     }
 
     /* Tabela de Relatório para Impressão */
     .report-area {
-      margin-top: 14px;
+      margin-top: 12px;
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 12px;
     }
 
     .report-summary-box {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       background: var(--bg);
-      padding: 10px 14px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
+      padding: 9px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
     }
 
     .report-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84rem;
+      font-size: 0.81rem;
     }
 
     .report-table th, .report-table td {
       border-bottom: 1px solid var(--border);
-      padding: 8px 6px;
+      padding: 7px 6px;
       text-align: left;
     }
 
     .report-table th {
       font-weight: 700;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
     }
 
@@ -1709,13 +1726,13 @@
 </head>
 <body>
 
-<!-- ==================== TELA INICIAL (APRESENTAÇÃO) ==================== -->
+<!-- ==================== TELA INICIAL (APRESENTAÇÃO COM OPÇÕES CONGELADO) ==================== -->
 <div id="homeScreen">
   <header class="home-header">
     <div class="home-header-inner">
       <div class="home-left">
         <button type="button" class="icon-btn-header" onclick="openDrawer()" title="Menu e Relatórios" aria-label="Menu">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -1728,7 +1745,7 @@
         <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
 
         <button type="button" class="icon-btn-header" onclick="openRemindersModal()" title="Lembretes e Vencimentos" aria-label="Lembretes">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a2.5 2.5 0 0 0-5 0v.68C6.64 5.36 5 7.92 5 11v5l-2 2v1h18v-1l-2-2z"/>
           </svg>
           <span class="bell-badge hidden" id="bellCount">0</span>
@@ -1747,10 +1764,10 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar, carro, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">Versão: 281120260001</span>
+        <span class="app-version-tag" id="homeVersionBadge">Versão: 291120260001</span>
       </div>
       <div class="menu-card-icon">
-        <svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
           <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
         </svg>
       </div>
@@ -1762,7 +1779,7 @@
         <span class="menu-card-desc">Histórico de <strong>atualizações do sistema e tutorial rápido</strong> de uso</span>
       </div>
       <div class="menu-card-icon">
-        <svg width="54" height="54" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor">
           <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/>
         </svg>
       </div>
@@ -1788,7 +1805,7 @@
       <!-- Linha principal: Botão Home à esquerda + Resumo ao lado dele -->
       <div class="frozen-top-bar" id="frozenTopBar">
         <button type="button" class="btn-home-icon" onclick="goHome()" aria-label="Início" title="Voltar ao início">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
             <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
           </svg>
         </button>
@@ -1832,7 +1849,7 @@
       <details class="filters-accordion" id="filtersAccordion" ontoggle="adjustFrozenPadding()">
         <summary class="filters-accordion-header">
           <div class="filters-accordion-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
             </svg>
             <span>Filtros</span>
@@ -1956,34 +1973,33 @@
           <p>Acompanhe todas as atualizações do sistema e veja dicas rápidas para aproveitar todos os recursos.</p>
         </div>
 
-        <h3 style="font-size:1.05rem; font-weight:800; margin-top:4px;">🚀 Histórico de Atualizações (Changelog)</h3>
+        <h3 style="font-size:1rem; font-weight:800; margin-top:2px;">🚀 Histórico de Atualizações (Changelog)</h3>
 
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>Atualização Atual</strong>
-            <span class="version-pill">Versão: 281120260001 • 28/11/2026</span>
+            <span class="version-pill">Versão: 291120260001 • 29/11/2026</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Nova Forma de Pagamento no Lançamento:</strong> Ao abrir a lista de <em>Forma de Pagamento</em> no cadastro/edição, agora há a opção <code>+ Inserir nova forma de pagamento...</code> para criar e salvar na hora sem precisar ir até a tela ADM.</li>
-            <li><strong>Cabeçalho Otimizado:</strong> O botão <strong>Home</strong> agora fica posicionado à esquerda ao lado do bloco de <em>Resumo</em>, e o status <em>Sincronizado</em> fica centralizado na tela inicial.</li>
-            <li><strong>Cartão NEW na Tela Inicial:</strong> Acesso às novidades e tutorial em formato de cartão logo abaixo de <em>MOVIMENTAÇÕES</em>, mantendo o botão <strong>ADM</strong> por último.</li>
+            <li><strong>Cabeçalho OPÇÕES Congelado na Tela Inicial:</strong> O topo escuro com o menu lateral, tema e sino de lembretes agora permanece fixo ao rolar a tela inicial.</li>
+            <li><strong>Filtro de Categorias nos Relatórios:</strong> Nos <em>Relatórios Periódicos (Impressão)</em>, agora é possível filtrar os resultados por uma categoria específica ou visualizar todas juntas.</li>
+            <li><strong>Cartões Mais Finos e Compactos:</strong> Redução da altura e do espaçamento interno dos cartões na tela inicial e na lista de movimentações para exibir mais registros na tela.</li>
           </ul>
         </div>
 
         <div class="changelog-item" style="border-left-color: var(--muted);">
           <div class="changelog-header">
             <strong>Versão Anterior</strong>
-            <span class="version-pill">Versão: 271120260001 • 27/11/2026</span>
+            <span class="version-pill">Versão: 281120260001 • 28/11/2026</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Controle de Versão Automático:</strong> Exibição do código <code>ddmmaaaannnn</code> logo abaixo de <em>MOVIMENTAÇÕES</em> na tela inicial.</li>
-            <li><strong>Formas de Pagamento:</strong> Novo campo em todos os lançamentos (Pix, Cartão de Crédito, Débito, Dinheiro, Boleto, etc.), com cadastro livre na tela <strong>ADM</strong> e filtro dedicado. Registros anteriores sem forma definida aparecem como <em>"Não informado"</em>.</li>
-            <li><strong>Resumo Retrátil ("Ver menos"):</strong> Botão no painel superior para recolher os 3 blocos de resumo e ganhar mais espaço de leitura na lista.</li>
-            <li><strong>Confirmação ao Reabrir Pagamento:</strong> Ao clicar no botão de reabrir um lançamento já pago/recebido, o sistema pede confirmação antes de alterar o status.</li>
+            <li><strong>Nova Forma de Pagamento no Lançamento:</strong> Ao abrir a lista de <em>Forma de Pagamento</em> no cadastro/edição, agora há a opção <code>+ Inserir nova forma de pagamento...</code> para criar e salvar na hora sem precisar ir até a tela ADM.</li>
+            <li><strong>Cabeçalho Otimizado:</strong> O botão <strong>Home</strong> agora fica posicionado à esquerda ao lado do bloco de <em>Resumo</em>, e o status <em>Sincronizado</em> fica visível na tela inicial.</li>
+            <li><strong>Cartão NEW na Tela Inicial:</strong> Acesso às novidades e tutorial em formato de cartão logo abaixo de <em>MOVIMENTAÇÕES</em>, mantendo o botão <strong>ADM</strong> por último.</li>
           </ul>
         </div>
 
-        <h3 style="font-size:1.05rem; font-weight:800; margin-top:8px;">📘 Tutorial Rápido do Sistema</h3>
+        <h3 style="font-size:1rem; font-weight:800; margin-top:4px;">📘 Tutorial Rápido do Sistema</h3>
 
         <div class="tutorial-grid">
           <div class="tutorial-card">
@@ -2007,7 +2023,7 @@
           <div class="tutorial-card">
             <span class="tutorial-step">4</span>
             <h3>Personalização no ADM e Relatórios</h3>
-            <p>Use o botão <strong>ADM</strong> no rodapé da tela inicial para cadastrar Tipos, Categorias, Formas de Pagamento e fazer Backup. No menu lateral (☰), gere relatórios prontos para impressão/PDF.</p>
+            <p>Use o botão <strong>ADM</strong> no rodapé da tela inicial para cadastrar Tipos, Categorias, Formas de Pagamento e fazer Backup. No menu lateral (☰), gere relatórios filtrados por período, natureza e categoria.</p>
           </div>
         </div>
       </div>
@@ -2111,7 +2127,7 @@
     <div class="receipt-preview-box" id="receiptPreviewBox"></div>
     <div class="modal-footer">
       <button type="button" class="btn-outline" onclick="closeModal('receiptModal')">Fechar</button>
-      <a id="receiptDownloadLink" class="btn-primary" style="text-decoration:none; padding:9px 14px; border-radius:10px; font-size:0.88rem; font-weight:600;" download="comprovante.png">⬇️ Baixar Imagem</a>
+      <a id="receiptDownloadLink" class="btn-primary" style="text-decoration:none; padding:8px 13px; border-radius:9px; font-size:0.85rem; font-weight:600;" download="comprovante.png">⬇️ Baixar Imagem</a>
     </div>
   </div>
 </div>
@@ -2121,9 +2137,9 @@
   <div class="modal modal-wide">
     <div class="no-print">
       <h2>Relatórios Periódicos para Impressão</h2>
-      <p class="subtitle">Selecione o período desejado para gerar o relatório em tela.</p>
+      <p class="subtitle">Selecione o período, natureza e categoria desejada para gerar o relatório em tela.</p>
 
-      <div class="form-row-2">
+      <div class="form-row-3">
         <div class="form-group">
           <label for="reportPeriodPreset">Período Rápido</label>
           <select id="reportPeriodPreset" onchange="applyReportPreset()">
@@ -2140,6 +2156,12 @@
             <option value="all">Todos (Créditos + Débitos)</option>
             <option value="credit">Somente Créditos (+)</option>
             <option value="debit">Somente Débitos (-)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reportCategoryFilter">Filtrar Categoria</label>
+          <select id="reportCategoryFilter" onchange="generateReport()">
+            <option value="all">Todas as Categorias</option>
           </select>
         </div>
       </div>
@@ -2285,7 +2307,7 @@
   // =========================================================================
   // CONTROLE DE VERSÃO DO SISTEMA (Formato: ddmmaaaannnn)
   // =========================================================================
-  const APP_VERSION = "281120260001";
+  const APP_VERSION = "291120260001";
   const ADD_NEW_PAYMENT_OPTION = "__ADD_NEW_PAYMENT__";
 
   const versionBadgeEl = document.getElementById('homeVersionBadge');
@@ -2303,7 +2325,7 @@
       if (!headerEl || !contentEl || currentPage === 'home') return;
       const h = headerEl.offsetHeight;
       if (h > 0) {
-        contentEl.style.paddingTop = `${h + 14}px`;
+        contentEl.style.paddingTop = `${h + 10}px`;
       }
     });
   };
@@ -2506,10 +2528,32 @@
     return 'debit';
   }
 
+  function populateReportCategorySelect() {
+    const reportCatSelect = document.getElementById('reportCategoryFilter');
+    if (!reportCatSelect) return;
+
+    const currentSelection = reportCatSelect.value || 'all';
+    const all = getAllRecords();
+    const allCats = [...new Set([
+      ...customCategories,
+      ...all.map(r => (r.category || '').trim()).filter(Boolean)
+    ])].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+
+    reportCatSelect.innerHTML = `<option value="all">Todas as Categorias</option>` +
+      allCats.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
+
+    if (currentSelection !== 'all' && allCats.includes(currentSelection)) {
+      reportCatSelect.value = currentSelection;
+    } else {
+      reportCatSelect.value = 'all';
+    }
+  }
+
   function onDataUpdated() {
     document.getElementById('countTotalRecords').textContent = getAllRecords().length;
     updateBellReminders();
     refreshMultiFilterOptions();
+    populateReportCategorySelect();
     if (currentPage === 'financeiro') render();
   }
 
@@ -2542,6 +2586,7 @@
     customCategories = [...loaded].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
     renderAdmConfig();
     refreshMultiFilterOptions();
+    populateReportCategorySelect();
   });
 
   // Escuta configurações de Formas de Pagamento na ADM
@@ -3467,7 +3512,10 @@
 
   window.openReportModal = function() {
     closeDrawer();
+    populateReportCategorySelect();
     document.getElementById('reportPeriodPreset').value = 'thisMonth';
+    document.getElementById('reportNatureFilter').value = 'all';
+    document.getElementById('reportCategoryFilter').value = 'all';
     applyReportPreset();
     document.getElementById('reportModal').classList.add('active');
   };
@@ -3507,11 +3555,13 @@
     const start = document.getElementById('reportStart').value;
     const end = document.getElementById('reportEnd').value;
     const natureFilter = document.getElementById('reportNatureFilter').value;
+    const categoryFilter = document.getElementById('reportCategoryFilter').value;
     const out = document.getElementById('reportOutput');
 
     const filtered = getAllRecords()
       .filter(r => (!start || r.dueDate >= start) && (!end || r.dueDate <= end))
       .filter(r => natureFilter === 'all' || r.nature === natureFilter)
+      .filter(r => categoryFilter === 'all' || (r.category || '') === categoryFilter)
       .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
     let totalCredits = 0;
@@ -3525,14 +3575,16 @@
     const net = totalCredits - totalDebits;
 
     if (filtered.length === 0) {
-      out.innerHTML = `<div class="empty-state">Nenhum lançamento encontrado no período selecionado.</div>`;
+      out.innerHTML = `<div class="empty-state">Nenhum lançamento encontrado para os filtros selecionados.</div>`;
       return;
     }
+
+    const categoryBadgeText = categoryFilter !== 'all' ? ` • Categoria: <strong>${escapeHTML(categoryFilter)}</strong>` : '';
 
     out.innerHTML = `
       <h3 style="margin-bottom:4px;">Relatório Financeiro Unificado</h3>
       <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
-        Período: ${start ? formatDatePlain(start) : 'Início'} até ${end ? formatDatePlain(end) : 'Hoje'} • ${filtered.length} registro(s)
+        Período: ${start ? formatDatePlain(start) : 'Início'} até ${end ? formatDatePlain(end) : 'Hoje'}${categoryBadgeText} • ${filtered.length} registro(s)
       </p>
       <div class="report-summary-box">
         <div><strong>Créditos:</strong> ${formatCurrency(totalCredits)}</div>
@@ -4101,26 +4153,26 @@
     }
 
     const reopenIconSvg = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
         <path d="M3 3v5h5"></path>
       </svg>
     `;
 
     const editPencilSvg = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
       </svg>
     `;
 
     const whatsappIconSvg = `
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.16 1.41z"/>
       </svg>
     `;
 
     const copyIconSvg = `
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
       </svg>
