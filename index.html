@@ -2011,11 +2011,21 @@
   };
 
   // ================= LOGIN GOOGLE / SESSÃO =================
+  function sanitizeBrandText(text) {
+    return String(text || '').replace(/\s*•?\s*ESTUDO\s*ESM\s*/gi, '').trim();
+  }
+
   function applySessionScreen() {
-    const session = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
+    const rawSession = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
     const loginScreen = document.getElementById('loginScreen');
     const homeScreen = document.getElementById('homeScreen');
     const labelEl = document.getElementById('homeUserLabel');
+
+    if (rawSession && /estudo\s*esm/i.test(`${rawSession.name || ''} ${rawSession.email || ''}`)) {
+      localStorage.removeItem('pagmemo_session');
+    }
+
+    const session = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
 
     if (!session) {
       loginScreen.classList.remove('hidden');
@@ -2025,9 +2035,10 @@
 
     loginScreen.classList.add('hidden');
     homeScreen.classList.remove('hidden');
-    labelEl.textContent = session.role === 'admin'
+    const cleanName = sanitizeBrandText(session.name || session.email);
+    labelEl.textContent = (!cleanName || session.role === 'admin')
       ? 'PagMemo'
-      : `PagMemo • ${session.name || session.email}`;
+      : `PagMemo • ${cleanName}`;
     updateInstallBannerVisibility();
     loadLocalWeather();
   }
@@ -2041,10 +2052,10 @@
     );
     if (!email || !email.trim()) return;
     const cleanEmail = email.trim();
-    const namePart = cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').trim();
+    const namePart = sanitizeBrandText(cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').trim());
     localStorage.setItem('pagmemo_session', JSON.stringify({
       provider: 'google',
-      role: 'user',
+      role: namePart ? 'user' : 'admin',
       email: cleanEmail,
       name: namePart
     }));
@@ -2057,10 +2068,10 @@
       await showAppAlert('Informe um e-mail Google para continuar.');
       return;
     }
-    const namePart = email.split('@')[0].replace(/[._-]+/g, ' ').trim();
+    const namePart = sanitizeBrandText(email.split('@')[0].replace(/[._-]+/g, ' ').trim());
     localStorage.setItem('pagmemo_session', JSON.stringify({
       provider: 'google',
-      role: 'user',
+      role: namePart ? 'user' : 'admin',
       email,
       name: namePart
     }));
