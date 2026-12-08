@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e293b" />
-  <title>PagMemo • Controle Financeiro Unificado</title>
+  <title>PagMemo</title>
   <link id="pwaManifestLink" rel="manifest" href="" />
   <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
 
@@ -17,7 +17,6 @@
       --header-home-text: #ffffff;
       --card-contas: #2563eb;
       --card-new: #6d28d9;
-      --card-adm: #4f46e5;
 
       --card-paid-bg: #c6f3dc;
       --card-paid-accent: #1ea866;
@@ -72,7 +71,6 @@
       --header-home-text: #f8fafc;
       --card-contas: #2563eb;
       --card-new: #7c3aed;
-      --card-adm: #6366f1;
 
       --card-paid-bg: #0f2922;
       --card-paid-accent: #10b981;
@@ -175,7 +173,13 @@
     .btn-outline:hover { filter: brightness(0.95); }
 
     .btn-sm { padding: 4px 8px; font-size: 0.72rem; border-radius: 6px; }
-    .btn-icon-only { padding: 4px 7px; min-width: 26px; height: 25px; }
+    .btn-icon-only {
+      padding: 0;
+      width: 26px;
+      min-width: 26px;
+      height: 25px;
+      flex-shrink: 0;
+    }
     .btn-pay { background: var(--success-bg); color: var(--success); }
     .btn-edit { background: var(--edit-bg); color: var(--edit); }
     .btn-copy { background: var(--primary-soft); color: var(--primary-text); }
@@ -310,9 +314,9 @@
     }
 
     .home-username {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .bell-badge {
@@ -920,34 +924,6 @@
 
     .search-input { flex: 1; min-width: 165px; font-size: 0.79rem; }
 
-    .active-chips {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      padding-top: 2px;
-    }
-
-    .filter-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--primary-soft);
-      color: var(--primary-text);
-      border: 1px solid var(--primary);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.71rem;
-      font-weight: 700;
-    }
-
-    .filter-chip button {
-      background: transparent;
-      color: inherit;
-      padding: 0 2px;
-      font-size: 0.72rem;
-    }
-
     /* ================= LISTA DE LANÇAMENTOS ================= */
     .subpage-content {
       max-width: 960px;
@@ -1107,7 +1083,7 @@
     .bill-actions {
       display: flex;
       gap: 4px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
     }
 
@@ -1323,9 +1299,7 @@
       text-align: left;
     }
 
-    .reminder-item:hover {
-      border-color: var(--primary);
-    }
+    .reminder-item:hover { border-color: var(--primary); }
 
     .reminder-item.overdue {
       background: var(--danger-bg);
@@ -1423,7 +1397,7 @@
       <span id="loginBagIcon"></span>
       <h1>PagMemo</h1>
     </div>
-    <p>Acesse sua conta Google para usar o controle financeiro ou entre direto no perfil local.</p>
+    <p>Entre com sua conta Google ou acesse o perfil administrativo do PagMemo.</p>
 
     <button type="button" class="btn-google-login" onclick="loginWithGoogle()">
       <svg width="18" height="18" viewBox="0 0 24 24">
@@ -1436,8 +1410,8 @@
     </button>
 
     <div class="form-group" style="text-align:left; margin-bottom:0;">
-      <label for="googleAccountInput">Ou informe o e-mail Google do usuário:</label>
-      <input type="email" id="googleAccountInput" placeholder="nome.sobrenome@gmail.com" />
+      <label for="googleAccountInput">Ou informe o e-mail Google:</label>
+      <input type="email" id="googleAccountInput" placeholder="usuario@gmail.com" />
     </div>
     <button type="button" class="btn-outline" onclick="loginWithGoogleEmail()">Confirmar Conta Google</button>
 
@@ -1458,7 +1432,7 @@
           </svg>
         </button>
         <span id="homeBagIcon" style="display:inline-flex; align-items:center;"></span>
-        <span class="home-username" id="homeUserLabel">PAGMEMO</span>
+        <span class="home-username" id="homeUserLabel">PagMemo</span>
       </div>
 
       <div class="home-right">
@@ -1494,7 +1468,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas, recebimentos, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 071220260001</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 071220260002</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1506,7 +1480,7 @@
     <button type="button" class="menu-card card-new" onclick="switchPage('new')">
       <div class="menu-card-text">
         <span class="menu-card-title">NEW • NOVIDADES</span>
-        <span class="menu-card-desc">Histórico de <strong>atualizações e guia rápido</strong> do PagMemo</span>
+        <span class="menu-card-desc">Histórico de <strong>atualizações e informações</strong> do PagMemo</span>
       </div>
       <div class="menu-card-icon">
         <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
@@ -1688,8 +1662,6 @@
               oninput="render()"
             />
           </div>
-
-          <div id="activeChipsRow" class="active-chips hidden"></div>
         </div>
       </details>
     </div>
@@ -1710,13 +1682,13 @@
         </div>
         <div class="changelog-item">
           <div class="changelog-header">
-            <strong>Atualização PagMemo</strong>
-            <span class="version-pill">071220260001</span>
+            <strong>PagMemo</strong>
+            <span class="version-pill">071220260002</span>
           </div>
           <ul class="changelog-list">
             <li>Botão de instalar app para Android e Windows (oculta após instalado).</li>
             <li>Login com conta Google para novos usuários e sessão local.</li>
-            <li>Status final após confirmação: <strong>PAGO</strong> para pagamentos e <strong>RECEBIDO</strong> para recebimentos.</li>
+            <li>Itens confirmados exibem apenas <strong>PAGO</strong> ou <strong>RECEBIDO</strong>.</li>
             <li>Filtros rápidos no topo: <strong>Ontem</strong>, <strong>Hoje</strong>, <strong>Amanhã</strong>, <strong>Semana</strong> e <strong>Limpar filtro</strong>.</li>
             <li>Temas limitados a <strong>Claro</strong> e <strong>Escuro</strong>.</li>
             <li>Notificações no sino levam direto ao lançamento correspondente.</li>
@@ -1782,7 +1754,7 @@
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()">
   <aside class="drawer-panel" onclick="event.stopPropagation()">
     <div class="drawer-header">
-      <h3>Menu • PagMemo</h3>
+      <h3>PagMemo</h3>
       <button type="button" class="btn-outline btn-sm" onclick="closeDrawer()">✕</button>
     </div>
     <button type="button" class="drawer-item" onclick="closeDrawer(); switchPage('new');">✨ NEW • Novidades</button>
@@ -1934,7 +1906,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "071220260001";
+  const APP_VERSION = "071220260002";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
 
@@ -1963,6 +1935,36 @@
   const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
   document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifestBlob);
 
+  // ================= ÍCONES COMPACTOS DOS BOTÕES DO CARD =================
+  const ICON_RECEIPT = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+      <polyline points="14 2 14 8 20 8"></polyline>
+      <line x1="8" y1="13" x2="16" y2="13"></line>
+      <line x1="8" y1="17" x2="13" y2="17"></line>
+    </svg>
+  `;
+
+  const ICON_REOPEN = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+      <path d="M3 3v5h5"></path>
+    </svg>
+  `;
+
+  const ICON_EDIT = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+    </svg>
+  `;
+
+  const ICON_COPY = `
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+    </svg>
+  `;
+
   // ================= INSTALAÇÃO COMO APP (ANDROID / WINDOWS) =================
   let deferredInstallPrompt = null;
 
@@ -1975,11 +1977,7 @@
   function updateInstallBannerVisibility() {
     const banner = document.getElementById('installAppBanner');
     if (!banner) return;
-    if (isAppInstalled()) {
-      banner.classList.add('hidden');
-    } else {
-      banner.classList.remove('hidden');
-    }
+    banner.classList.toggle('hidden', isAppInstalled());
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -2028,8 +2026,8 @@
     loginScreen.classList.add('hidden');
     homeScreen.classList.remove('hidden');
     labelEl.textContent = session.role === 'admin'
-      ? 'PAGMEMO • ADMINISTRADOR'
-      : `PAGMEMO • ${session.name || session.email}`;
+      ? 'PagMemo'
+      : `PagMemo • ${session.name || session.email}`;
     updateInstallBannerVisibility();
     loadLocalWeather();
   }
@@ -2043,7 +2041,7 @@
     );
     if (!email || !email.trim()) return;
     const cleanEmail = email.trim();
-    const namePart = cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').toUpperCase();
+    const namePart = cleanEmail.split('@')[0].replace(/[._-]+/g, ' ').trim();
     localStorage.setItem('pagmemo_session', JSON.stringify({
       provider: 'google',
       role: 'user',
@@ -2059,7 +2057,7 @@
       await showAppAlert('Informe um e-mail Google para continuar.');
       return;
     }
-    const namePart = email.split('@')[0].replace(/[._-]+/g, ' ').toUpperCase();
+    const namePart = email.split('@')[0].replace(/[._-]+/g, ' ').trim();
     localStorage.setItem('pagmemo_session', JSON.stringify({
       provider: 'google',
       role: 'user',
@@ -3058,15 +3056,16 @@
       const isOverdue = !bill.paid && bill.dueDate < todayStr;
       const pay = normalizePaymentMethod(bill.paymentMethod);
 
-      // Após confirmação: apenas PAGO (débito) ou RECEBIDO (crédito)
       let stateClass = 'state-open';
       let amountClass = 'amt-open';
       let statusBadge = `<span class="badge badge-pending">EM ABERTO</span>`;
+      let secondaryTypeBadge = `<span class="badge ${isCredit ? 'badge-type-credit' : 'badge-type-debit'}">${escapeHTML(bill.launchType)}</span>`;
 
       if (bill.paid) {
         stateClass = 'state-paid';
         amountClass = 'amt-paid';
         statusBadge = `<span class="badge badge-paid">${isCredit ? 'RECEBIDO' : 'PAGO'}</span>`;
+        secondaryTypeBadge = '';
       } else if (isCredit) {
         stateClass = 'state-credit';
         amountClass = 'amt-credit';
@@ -3085,7 +3084,7 @@
           <div class="bill-info">
             <div class="bill-title">${escapeHTML(bill.desc)} ${statusBadge}</div>
             <div class="status-row">
-              <span class="badge ${isCredit ? 'badge-type-credit' : 'badge-type-debit'}">${escapeHTML(bill.launchType)}</span>
+              ${secondaryTypeBadge}
               <span class="badge badge-payment">💳 ${escapeHTML(pay)}</span>
             </div>
             <div class="bill-meta">${isCredit ? 'Data' : 'Vencimento'}: <strong>${formatDateWithWeekday(bill.dueDate)}</strong> • ${escapeHTML(bill.category)}</div>
@@ -3094,12 +3093,12 @@
           <div class="bill-right">
             <div class="bill-amount ${amountClass}">${isCredit ? '+ ' : ''}${formatCurrency(bill.amount)}</div>
             <div class="bill-actions">
-              ${bill.paid ? `<button type="button" class="btn-sm btn-icon-only btn-whats" onclick="sharePaidReceiptWhatsApp('${bill.id}', '${bill._source}')" title="Comprovante">📄</button>` : ''}
-              <button type="button" class="btn-sm ${bill.paid ? 'btn-icon-only btn-pay' : 'btn-pay'}" onclick="togglePaid('${bill.id}', '${bill._source}')">
-                ${bill.paid ? '↺' : (isCredit ? '✓ Receber' : '✓ Pagar')}
+              ${bill.paid ? `<button type="button" class="btn-sm btn-icon-only btn-whats" onclick="sharePaidReceiptWhatsApp('${bill.id}', '${bill._source}')" title="Comprovante" aria-label="Comprovante">${ICON_RECEIPT}</button>` : ''}
+              <button type="button" class="btn-sm ${bill.paid ? 'btn-icon-only btn-pay' : 'btn-pay'}" onclick="togglePaid('${bill.id}', '${bill._source}')" title="${bill.paid ? 'Reabrir' : (isCredit ? 'Receber' : 'Pagar')}" aria-label="${bill.paid ? 'Reabrir' : (isCredit ? 'Receber' : 'Pagar')}">
+                ${bill.paid ? ICON_REOPEN : (isCredit ? '✓ Receber' : '✓ Pagar')}
               </button>
-              <button type="button" class="btn-sm btn-icon-only btn-edit" onclick="editBill('${bill.id}', '${bill._source}')" title="Editar">✏️</button>
-              <button type="button" class="btn-sm btn-icon-only btn-copy" onclick="copyBill('${bill.id}', '${bill._source}')" title="Copiar">⧉</button>
+              <button type="button" class="btn-sm btn-icon-only btn-edit" onclick="editBill('${bill.id}', '${bill._source}')" title="Editar" aria-label="Editar">${ICON_EDIT}</button>
+              <button type="button" class="btn-sm btn-icon-only btn-copy" onclick="copyBill('${bill.id}', '${bill._source}')" title="Copiar" aria-label="Copiar">${ICON_COPY}</button>
             </div>
           </div>
         </div>
