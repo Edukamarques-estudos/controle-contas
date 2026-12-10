@@ -1397,7 +1397,7 @@
       <span id="loginBagIcon"></span>
       <h1>PagMemo</h1>
     </div>
-    <p>Entre com sua conta Google para acessar suas movimentações e contas personalizadas.</p>
+    <p>Entre com sua conta Google para acessar seu espaço individual no PagMemo.</p>
 
     <button type="button" class="btn-google-login" onclick="loginWithGoogle()">
       <svg width="18" height="18" viewBox="0 0 24 24">
@@ -1410,8 +1410,8 @@
     </button>
 
     <div class="form-group" style="text-align:left; margin-bottom:0;">
-      <label for="googleAccountInput">Ou informe o e-mail / usuário Google:</label>
-      <input type="email" id="googleAccountInput" placeholder="esm.estudos ou usuario@gmail.com" />
+      <label for="googleAccountInput">Ou informe o e-mail Google:</label>
+      <input type="email" id="googleAccountInput" placeholder="estudo.esm@gmail.com" />
     </div>
     <button type="button" class="btn-primary" onclick="loginWithGoogleEmail()">Entrar</button>
   </div>
@@ -1685,7 +1685,7 @@
           </div>
           <ul class="changelog-list">
             <li>Botão de instalar app para Android e Windows (oculta após instalado).</li>
-            <li>Login com conta Google com espaço personalizado por usuário.</li>
+            <li>Login com conta Google com espaço individual por usuário.</li>
             <li>Itens confirmados exibem apenas <strong>PAGO</strong> ou <strong>RECEBIDO</strong>.</li>
             <li>Filtros rápidos no topo: <strong>Ontem</strong>, <strong>Hoje</strong>, <strong>Amanhã</strong>, <strong>Semana</strong> e <strong>Limpar filtro</strong>.</li>
             <li>Temas limitados a <strong>Claro</strong> e <strong>Escuro</strong>.</li>
@@ -1864,8 +1864,8 @@
 
       <div class="form-row-2">
         <div class="form-group">
-          <label for="amount">Valor (R$) *</label>
-          <input type="number" id="amount" step="0.01" min="0" placeholder="0,00" required />
+          <label for="amount">Valor *</label>
+          <input type="text" id="amount" inputmode="numeric" autocomplete="off" placeholder="R$ 0,00" required />
         </div>
         <div class="form-group">
           <label for="dueDate">Data / Vencimento *</label>
@@ -1907,6 +1907,7 @@
   const APP_VERSION = "071220260002";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
+  const OWNER_EMAIL = "estudo.esm@gmail.com";
 
   // ================= ÍCONE SACO DE DINHEIRO ($) + MANIFEST PWA =================
   const bagSvgMarkup = document.getElementById('moneyBagSvgTemplate').outerHTML
@@ -1963,6 +1964,33 @@
     </svg>
   `;
 
+  // ================= MOEDA ESTILO CAIXA ELETRÔNICO (R$ 0,00) =================
+  const amountInput = document.getElementById('amount');
+
+  function formatAtmCurrencyFromNumber(num) {
+    const safe = Number.isFinite(num) && num >= 0 ? num : 0;
+    return safe.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function formatAtmInputFromDigits(digitsStr) {
+    const onlyDigits = String(digitsStr || '').replace(/\D/g, '') || '0';
+    const cents = parseInt(onlyDigits, 10) || 0;
+    return formatAtmCurrencyFromNumber(cents / 100);
+  }
+
+  function setAtmAmountValue(numberVal) {
+    amountInput.value = formatAtmCurrencyFromNumber(Number(numberVal) || 0);
+  }
+
+  function getAtmAmountNumber() {
+    const onlyDigits = String(amountInput.value || '').replace(/\D/g, '');
+    return (parseInt(onlyDigits || '0', 10) || 0) / 100;
+  }
+
+  amountInput.addEventListener('input', () => {
+    amountInput.value = formatAtmInputFromDigits(amountInput.value);
+  });
+
   // ================= INSTALAÇÃO COMO APP (ANDROID / WINDOWS) =================
   let deferredInstallPrompt = null;
 
@@ -2008,18 +2036,9 @@
     );
   };
 
-  // ================= FIREBASE (CAMINHOS ORIGINAIS DO BANCO) =================
+  // ================= FIREBASE & ISOLAMENTO POR CONTA =================
   const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
   const db = getDatabase(app);
-
-  const refs = {
-    lancamentos: ref(db, 'lancamentos'),
-    contasLegacy: ref(db, 'contas'),
-    carroLegacy: ref(db, 'carro'),
-    configTypes: ref(db, 'config/types'),
-    configCategories: ref(db, 'config/categories'),
-    configPaymentMethods: ref(db, 'config/paymentMethods')
-  };
 
   const DEFAULT_TYPES = [
     { id: 't_conta', name: 'Conta a Pagar', nature: 'debit' },
@@ -2036,18 +2055,127 @@
   let customTypes = [...DEFAULT_TYPES];
   let customCategories = [...DEFAULT_CATEGORIES];
   let customPaymentMethods = [...DEFAULT_PAYMENT_METHODS];
+  let dbListeners = [];
 
-  function sanitizeBrandText(text) {
-    return String(text || '').replace(/\s*•?\s*ESTUDO\s*ESM\s*/gi, '').trim();
+  function isOwnerAccount(emailOrInput) {
+    const clean = String(emailOrInput || '').trim().toLowerCase();
+    return clean === OWNER_EMAIL || clean === 'estudo.esm';
+  }
+
+  function buildUserKey(emailOrInput) {
+    const clean = String(emailOrInput || '').trim().toLowerCase();
+    if (isOwnerAccount(clean)) return 'owner_estudo_esm';
+    return clean.replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'usuario';
+  }
+
+  function getActiveSession() {
+    const raw = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
+    if (!raw || !raw.email) return null;
+    return {
+      ...raw,
+      isOwner: isOwnerAccount(raw.email),
+      userKey: raw.userKey || buildUserKey(raw.email)
+    };
+  }
+
+  function getDbPaths(session) {
+    if (session && session.isOwner) {
+      return {
+        lancamentosPath: 'lancamentos',
+        includeLegacy: true,
+        typesPath: 'config/types',
+        categoriesPath: 'config/categories',
+        paymentMethodsPath: 'config/paymentMethods'
+      };
+    }
+    const key = session ? session.userKey : 'guest';
+    return {
+      lancamentosPath: `users/${key}/lancamentos`,
+      includeLegacy: false,
+      typesPath: `users/${key}/config/types`,
+      categoriesPath: `users/${key}/config/categories`,
+      paymentMethodsPath: `users/${key}/config/paymentMethods`
+    };
+  }
+
+  function detachListeners() {
+    dbListeners.forEach(unsub => {
+      if (typeof unsub === 'function') unsub();
+    });
+    dbListeners = [];
+  }
+
+  function bindDatabase(session) {
+    detachListeners();
+    rawBuckets = { lancamentos: [], contasLegacy: [], carroLegacy: [] };
+    customTypes = [...DEFAULT_TYPES];
+    customCategories = [...DEFAULT_CATEGORIES];
+    customPaymentMethods = [...DEFAULT_PAYMENT_METHODS];
+    onDataUpdated();
+
+    if (!session) return;
+
+    const paths = getDbPaths(session);
+    const syncStatusHome = document.getElementById('syncStatusHome');
+
+    dbListeners.push(onValue(ref(db, paths.lancamentosPath), (snap) => {
+      const data = snap.val();
+      rawBuckets.lancamentos = data ? Object.values(data) : [];
+      syncStatusHome.textContent = "● Sincronizado";
+      syncStatusHome.classList.remove("offline");
+      onDataUpdated();
+    }, () => {
+      syncStatusHome.textContent = "● Offline";
+      syncStatusHome.classList.add("offline");
+    }));
+
+    if (paths.includeLegacy) {
+      dbListeners.push(onValue(ref(db, 'contas'), (snap) => {
+        const data = snap.val();
+        rawBuckets.contasLegacy = data ? Object.values(data) : [];
+        onDataUpdated();
+      }));
+
+      dbListeners.push(onValue(ref(db, 'carro'), (snap) => {
+        const data = snap.val();
+        rawBuckets.carroLegacy = data ? Object.values(data) : [];
+        onDataUpdated();
+      }));
+    }
+
+    dbListeners.push(onValue(ref(db, paths.typesPath), (snap) => {
+      const val = snap.val();
+      customTypes = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_TYPES]);
+      renderAdmConfig();
+      refreshMultiFilterOptions();
+      if (currentPage === 'financeiro') render();
+    }));
+
+    dbListeners.push(onValue(ref(db, paths.categoriesPath), (snap) => {
+      const val = snap.val();
+      const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_CATEGORIES]);
+      customCategories = [...loaded].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      renderAdmConfig();
+      refreshMultiFilterOptions();
+    }));
+
+    dbListeners.push(onValue(ref(db, paths.paymentMethodsPath), (snap) => {
+      const val = snap.val();
+      const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_PAYMENT_METHODS]);
+      customPaymentMethods = loaded;
+      renderAdmConfig();
+      refreshMultiFilterOptions();
+    }));
   }
 
   function applySessionScreen() {
-    const session = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
+    const session = getActiveSession();
     const loginScreen = document.getElementById('loginScreen');
     const homeScreen = document.getElementById('homeScreen');
     const labelEl = document.getElementById('homeUserLabel');
 
     if (!session) {
+      detachListeners();
       loginScreen.classList.remove('hidden');
       homeScreen.classList.add('hidden');
       document.getElementById('appScreens').classList.add('hidden');
@@ -2057,22 +2185,22 @@
 
     loginScreen.classList.add('hidden');
     homeScreen.classList.remove('hidden');
-    const cleanName = sanitizeBrandText(session.name || session.email);
-    labelEl.textContent = cleanName ? `PagMemo • ${cleanName}` : 'PagMemo';
+    labelEl.textContent = session.isOwner
+      ? 'PagMemo • estudo.esm@gmail.com'
+      : `PagMemo • ${session.email}`;
+    bindDatabase(session);
     updateInstallBannerVisibility();
     loadLocalWeather();
   }
 
   function saveUserSession(rawInput) {
-    const clean = String(rawInput || '').trim();
-    const isOwner = clean.toLowerCase() === 'esm.estudos' || clean.toLowerCase() === 'esm.estudos@gmail.com';
-    const labelName = isOwner
-      ? 'esm.estudos'
-      : sanitizeBrandText(clean.split('@')[0].replace(/[._-]+/g, ' ').trim()) || clean;
+    const clean = String(rawInput || '').trim().toLowerCase();
+    const email = clean.includes('@') ? clean : `${clean}@gmail.com`;
+    const userKey = buildUserKey(email);
     localStorage.setItem('pagmemo_session', JSON.stringify({
       provider: 'google',
-      email: clean.includes('@') ? clean : `${clean}@gmail.com`,
-      name: labelName
+      email,
+      userKey
     }));
     applySessionScreen();
   }
@@ -2091,7 +2219,7 @@
   window.loginWithGoogleEmail = async function() {
     const email = document.getElementById('googleAccountInput').value.trim();
     if (!email) {
-      await showAppAlert('Informe um e-mail ou usuário Google para continuar.');
+      await showAppAlert('Informe um e-mail Google para continuar.');
       return;
     }
     saveUserSession(email);
@@ -2238,7 +2366,6 @@
 
   const WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const monthFilter = document.getElementById('monthFilter');
-  const syncStatusHome = document.getElementById('syncStatusHome');
   document.getElementById('homeVersionBadge').textContent = `PagMemo • ${APP_VERSION}`;
 
   function getTodayLocalStr() {
@@ -2281,22 +2408,25 @@
   }
 
   function getAllRecords() {
+    const session = getActiveSession();
+    const paths = getDbPaths(session);
+
     return [
       ...rawBuckets.lancamentos.map(item => ({
         ...item,
-        _source: 'lancamentos',
+        _source: paths.lancamentosPath,
         launchType: item.launchType || 'Conta a Pagar',
         nature: item.nature || getNatureByTypeName(item.launchType || 'Conta a Pagar'),
         paymentMethod: normalizePaymentMethod(item.paymentMethod)
       })),
-      ...rawBuckets.contasLegacy.map(item => ({
+      ...(paths.includeLegacy ? rawBuckets.contasLegacy.map(item => ({
         ...item,
         _source: 'contas',
         launchType: item.launchType || 'Conta a Pagar',
         nature: 'debit',
         paymentMethod: normalizePaymentMethod(item.paymentMethod)
-      })),
-      ...rawBuckets.carroLegacy.map(item => {
+      })) : []),
+      ...(paths.includeLegacy ? rawBuckets.carroLegacy.map(item => {
         const tName = item.maintType || item.launchType || 'Man. Preventiva';
         return {
           ...item,
@@ -2305,7 +2435,7 @@
           nature: tName === 'Ganhos App' ? 'credit' : getNatureByTypeName(tName),
           paymentMethod: normalizePaymentMethod(item.paymentMethod)
         };
-      })
+      }) : [])
     ];
   }
 
@@ -2315,53 +2445,6 @@
     refreshMultiFilterOptions();
     if (currentPage === 'financeiro') render();
   }
-
-  onValue(refs.configTypes, (snap) => {
-    const val = snap.val();
-    customTypes = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_TYPES]);
-    renderAdmConfig();
-    refreshMultiFilterOptions();
-    if (currentPage === 'financeiro') render();
-  });
-
-  onValue(refs.configCategories, (snap) => {
-    const val = snap.val();
-    const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_CATEGORIES]);
-    customCategories = [...loaded].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    renderAdmConfig();
-    refreshMultiFilterOptions();
-  });
-
-  onValue(refs.configPaymentMethods, (snap) => {
-    const val = snap.val();
-    const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_PAYMENT_METHODS]);
-    customPaymentMethods = loaded;
-    renderAdmConfig();
-    refreshMultiFilterOptions();
-  });
-
-  onValue(refs.lancamentos, (snap) => {
-    const data = snap.val();
-    rawBuckets.lancamentos = data ? Object.values(data) : [];
-    syncStatusHome.textContent = "● Sincronizado";
-    syncStatusHome.classList.remove("offline");
-    onDataUpdated();
-  }, () => {
-    syncStatusHome.textContent = "● Offline";
-    syncStatusHome.classList.add("offline");
-  });
-
-  onValue(refs.contasLegacy, (snap) => {
-    const data = snap.val();
-    rawBuckets.contasLegacy = data ? Object.values(data) : [];
-    onDataUpdated();
-  });
-
-  onValue(refs.carroLegacy, (snap) => {
-    const data = snap.val();
-    rawBuckets.carroLegacy = data ? Object.values(data) : [];
-    onDataUpdated();
-  });
 
   // ================= NAVEGAÇÃO & SINO =================
   window.adjustFrozenPadding = function() {
@@ -2458,7 +2541,7 @@
       listEl.innerHTML = upcoming.map(item => {
         const isOverdue = item.dueDate < todayStr;
         return `
-          <button type="button" class="reminder-item ${isOverdue ? 'overdue' : 'soon'}" onclick="goToBillFromNotification('${item.id}', '${item._source}', '${item.dueDate}')">
+          <button type="button" class="reminder-item ${isOverdue ? 'overdue' : 'soon'}" onclick="goToBillFromNotification('${item.id}', '${encodeURIComponent(item._source)}', '${item.dueDate}')">
             <div class="reminder-info">
               <strong>${escapeHTML(item.desc)}</strong>
               <span>Venc: ${formatDatePlain(item.dueDate)} • Toque para abrir</span>
@@ -2471,7 +2554,8 @@
     document.getElementById('remindersModal').classList.add('active');
   };
 
-  window.goToBillFromNotification = function(billId, source, dueDate) {
+  window.goToBillFromNotification = function(billId, encodedSource, dueDate) {
+    const source = decodeURIComponent(encodedSource);
     closeModal('remindersModal');
     highlightedBillId = `${source}:${billId}`;
     selectedDescs.clear();
@@ -2486,7 +2570,7 @@
     }
     switchPage('financeiro');
     setTimeout(() => {
-      const targetEl = document.getElementById(`bill-${source}-${billId}`);
+      const targetEl = document.getElementById(`bill-${CSS.escape(source)}-${CSS.escape(billId)}`);
       if (targetEl) {
         targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => {
@@ -2649,46 +2733,61 @@
   }
 
   window.addLaunchType = async function() {
+    const session = getActiveSession();
+    if (!session) return;
+    const paths = getDbPaths(session);
     const input = document.getElementById('newTypeName');
     const name = input.value.trim();
     const nature = document.getElementById('newTypeNature').value;
     if (!name) return;
-    await set(refs.configTypes, [...customTypes, { id: 't_' + Date.now(), name, nature }]);
+    await set(ref(db, paths.typesPath), [...customTypes, { id: 't_' + Date.now(), name, nature }]);
     input.value = '';
   };
 
   window.removeLaunchType = async function(idx) {
-    if (customTypes.length <= 1) return;
+    const session = getActiveSession();
+    if (!session || customTypes.length <= 1) return;
+    const paths = getDbPaths(session);
     if (!await showAppConfirm(`Remover "${customTypes[idx].name}"?`)) return;
-    await set(refs.configTypes, customTypes.filter((_, i) => i !== idx));
+    await set(ref(db, paths.typesPath), customTypes.filter((_, i) => i !== idx));
   };
 
   window.addCategoryItem = async function() {
+    const session = getActiveSession();
+    if (!session) return;
+    const paths = getDbPaths(session);
     const input = document.getElementById('newCategoryName');
     const name = input.value.trim();
     if (!name) return;
-    await set(refs.configCategories, [...customCategories, name].sort((a, b) => a.localeCompare(b, 'pt-BR')));
+    await set(ref(db, paths.categoriesPath), [...customCategories, name].sort((a, b) => a.localeCompare(b, 'pt-BR')));
     input.value = '';
   };
 
   window.removeCategoryItem = async function(catName) {
-    if (customCategories.length <= 1) return;
+    const session = getActiveSession();
+    if (!session || customCategories.length <= 1) return;
+    const paths = getDbPaths(session);
     if (!await showAppConfirm(`Remover "${catName}"?`)) return;
-    await set(refs.configCategories, customCategories.filter(c => c !== catName));
+    await set(ref(db, paths.categoriesPath), customCategories.filter(c => c !== catName));
   };
 
   window.addPaymentMethodItem = async function() {
+    const session = getActiveSession();
+    if (!session) return;
+    const paths = getDbPaths(session);
     const input = document.getElementById('newPaymentMethodName');
     const name = input.value.trim();
     if (!name) return;
-    await set(refs.configPaymentMethods, [...customPaymentMethods, name]);
+    await set(ref(db, paths.paymentMethodsPath), [...customPaymentMethods, name]);
     input.value = '';
   };
 
   window.removePaymentMethodItem = async function(payName) {
-    if (payName === DEFAULT_PAYMENT_METHOD) return;
+    const session = getActiveSession();
+    if (!session || payName === DEFAULT_PAYMENT_METHOD) return;
+    const paths = getDbPaths(session);
     if (!await showAppConfirm(`Remover "${payName}"?`)) return;
-    await set(refs.configPaymentMethods, customPaymentMethods.filter(p => p !== payName));
+    await set(ref(db, paths.paymentMethodsPath), customPaymentMethods.filter(p => p !== payName));
   };
 
   // ================= CRUD DE LANÇAMENTOS =================
@@ -2714,11 +2813,13 @@
     document.getElementById('modalTitle').textContent = 'Novo Lançamento';
     document.getElementById('billForm').reset();
     populateFormSelects('', '', DEFAULT_PAYMENT_METHOD);
+    setAtmAmountValue(0);
     document.getElementById('dueDate').value = getTodayLocalStr();
     document.getElementById('formModal').classList.add('active');
   };
 
-  window.editBill = function(id, source) {
+  window.editBill = function(id, encodedSource) {
+    const source = decodeURIComponent(encodedSource);
     const bill = getAllRecords().find(b => b.id === id && b._source === source);
     if (!bill) return;
     document.getElementById('editBillId').value = bill.id;
@@ -2726,13 +2827,14 @@
     document.getElementById('modalTitle').textContent = 'Editar Lançamento';
     populateFormSelects(bill.launchType, bill.category, bill.paymentMethod);
     document.getElementById('desc').value = bill.desc;
-    document.getElementById('amount').value = bill.amount;
+    setAtmAmountValue(bill.amount);
     document.getElementById('dueDate').value = bill.dueDate;
     document.getElementById('notes').value = bill.notes || '';
     document.getElementById('formModal').classList.add('active');
   };
 
-  window.copyBill = function(id, source) {
+  window.copyBill = function(id, encodedSource) {
+    const source = decodeURIComponent(encodedSource);
     const bill = getAllRecords().find(b => b.id === id && b._source === source);
     if (!bill) return;
     document.getElementById('editBillId').value = '';
@@ -2740,7 +2842,7 @@
     document.getElementById('modalTitle').textContent = 'Copiar Lançamento';
     populateFormSelects(bill.launchType, bill.category, bill.paymentMethod);
     document.getElementById('desc').value = bill.desc;
-    document.getElementById('amount').value = bill.amount;
+    setAtmAmountValue(bill.amount);
     document.getElementById('dueDate').value = bill.dueDate;
     document.getElementById('notes').value = bill.notes || '';
     document.getElementById('formModal').classList.add('active');
@@ -2748,6 +2850,9 @@
 
   window.saveBill = async function(e) {
     e.preventDefault();
+    const session = getActiveSession();
+    if (!session) return;
+    const paths = getDbPaths(session);
     const editingId = document.getElementById('editBillId').value;
     const legacySource = document.getElementById('editBillLegacySource').value;
     const desc = document.getElementById('desc').value.trim();
@@ -2755,40 +2860,48 @@
     const nature = getNatureByTypeName(launchType);
     const category = document.getElementById('category').value;
     const paymentMethod = normalizePaymentMethod(document.getElementById('paymentMethod').value);
-    const amount = parseFloat(document.getElementById('amount').value) || 0;
+    const amount = getAtmAmountNumber();
     const dueDate = document.getElementById('dueDate').value;
     const notes = document.getElementById('notes').value.trim();
 
     if (editingId) {
-      const targetPath = legacySource || 'lancamentos';
+      const targetPath = legacySource || paths.lancamentosPath;
       const existing = getAllRecords().find(b => b.id === editingId && b._source === targetPath) || {};
       const updated = { ...existing, id: editingId, desc, launchType, nature, category, paymentMethod, amount, dueDate, notes };
       delete updated._source;
       await set(ref(db, `${targetPath}/${editingId}`), updated);
     } else {
       const id = Date.now().toString();
-      await set(ref(db, `lancamentos/${id}`), {
+      await set(ref(db, `${paths.lancamentosPath}/${id}`), {
         id, desc, launchType, nature, category, paymentMethod, amount, dueDate, notes, paid: false, paidAt: null
       });
     }
     closeModal('formModal');
   };
 
-  window.togglePaid = async function(id, source) {
+  window.togglePaid = async function(id, encodedSource) {
+    const session = getActiveSession();
+    if (!session) return;
+    const paths = getDbPaths(session);
+    const source = decodeURIComponent(encodedSource);
     const bill = getAllRecords().find(b => b.id === id && b._source === source);
     if (!bill) return;
     if (bill.paid) {
       if (!await showAppConfirm(`Reabrir "${bill.desc}"?`)) return;
     }
-    const targetPath = source || 'lancamentos';
+    const targetPath = source || paths.lancamentosPath;
     const updated = { ...bill, paid: !bill.paid, paidAt: !bill.paid ? getTodayLocalStr() : null };
     delete updated._source;
     await set(ref(db, `${targetPath}/${id}`), updated);
   };
 
-  window.deleteBill = async function(id, source) {
+  window.deleteBill = async function(id, encodedSource) {
+    const session = getActiveSession();
+    if (!session) return;
+    const paths = getDbPaths(session);
+    const source = decodeURIComponent(encodedSource);
     if (!await showAppConfirm('Deseja excluir este registro?')) return;
-    await remove(ref(db, `${source || 'lancamentos'}/${id}`));
+    await remove(ref(db, `${source || paths.lancamentosPath}/${id}`));
   };
 
   // ================= RELATÓRIOS & COMPROVANTE =================
@@ -2864,7 +2977,8 @@
     `;
   };
 
-  window.sharePaidReceiptWhatsApp = async function(id, source) {
+  window.sharePaidReceiptWhatsApp = async function(id, encodedSource) {
+    const source = decodeURIComponent(encodedSource);
     const bill = getAllRecords().find(b => b.id === id && b._source === source);
     if (!bill) return;
     const isCredit = bill.nature === 'credit';
@@ -2909,6 +3023,9 @@
   };
 
   window.importData = function(event) {
+    const session = getActiveSession();
+    if (!session) return;
+    const paths = getDbPaths(session);
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -2933,7 +3050,7 @@
               paidAt: item.paid ? (item.paidAt || item.dueDate) : null
             };
           });
-          await update(refs.lancamentos, updates);
+          await update(ref(db, paths.lancamentosPath), updates);
           await showAppAlert('Importação concluída com sucesso.');
         }
       } catch {
@@ -3070,10 +3187,11 @@
       }
 
       const isTarget = highlightedBillId === `${bill._source}:${bill.id}`;
+      const encSource = encodeURIComponent(bill._source);
 
       return `
-        <div id="bill-${bill._source}-${bill.id}" class="bill-item ${stateClass} ${isTarget ? 'highlighted-target' : ''}">
-          <button type="button" class="btn-del-corner" onclick="deleteBill('${bill.id}', '${bill._source}')" title="Excluir">✕</button>
+        <div id="bill-${escapeHTML(bill._source)}-${escapeHTML(bill.id)}" class="bill-item ${stateClass} ${isTarget ? 'highlighted-target' : ''}">
+          <button type="button" class="btn-del-corner" onclick="deleteBill('${bill.id}', '${encSource}')" title="Excluir">✕</button>
           <div class="bill-info">
             <div class="bill-title">${escapeHTML(bill.desc)} ${statusBadge}</div>
             <div class="status-row">
@@ -3086,12 +3204,12 @@
           <div class="bill-right">
             <div class="bill-amount ${amountClass}">${isCredit ? '+ ' : ''}${formatCurrency(bill.amount)}</div>
             <div class="bill-actions">
-              ${bill.paid ? `<button type="button" class="btn-sm btn-icon-only btn-whats" onclick="sharePaidReceiptWhatsApp('${bill.id}', '${bill._source}')" title="Comprovante" aria-label="Comprovante">${ICON_RECEIPT}</button>` : ''}
-              <button type="button" class="btn-sm ${bill.paid ? 'btn-icon-only btn-pay' : 'btn-pay'}" onclick="togglePaid('${bill.id}', '${bill._source}')" title="${bill.paid ? 'Reabrir' : (isCredit ? 'Receber' : 'Pagar')}" aria-label="${bill.paid ? 'Reabrir' : (isCredit ? 'Receber' : 'Pagar')}">
+              ${bill.paid ? `<button type="button" class="btn-sm btn-icon-only btn-whats" onclick="sharePaidReceiptWhatsApp('${bill.id}', '${encSource}')" title="Comprovante" aria-label="Comprovante">${ICON_RECEIPT}</button>` : ''}
+              <button type="button" class="btn-sm ${bill.paid ? 'btn-icon-only btn-pay' : 'btn-pay'}" onclick="togglePaid('${bill.id}', '${encSource}')" title="${bill.paid ? 'Reabrir' : (isCredit ? 'Receber' : 'Pagar')}" aria-label="${bill.paid ? 'Reabrir' : (isCredit ? 'Receber' : 'Pagar')}">
                 ${bill.paid ? ICON_REOPEN : (isCredit ? '✓ Receber' : '✓ Pagar')}
               </button>
-              <button type="button" class="btn-sm btn-icon-only btn-edit" onclick="editBill('${bill.id}', '${bill._source}')" title="Editar" aria-label="Editar">${ICON_EDIT}</button>
-              <button type="button" class="btn-sm btn-icon-only btn-copy" onclick="copyBill('${bill.id}', '${bill._source}')" title="Copiar" aria-label="Copiar">${ICON_COPY}</button>
+              <button type="button" class="btn-sm btn-icon-only btn-edit" onclick="editBill('${bill.id}', '${encSource}')" title="Editar" aria-label="Editar">${ICON_EDIT}</button>
+              <button type="button" class="btn-sm btn-icon-only btn-copy" onclick="copyBill('${bill.id}', '${encSource}')" title="Copiar" aria-label="Copiar">${ICON_COPY}</button>
             </div>
           </div>
         </div>
