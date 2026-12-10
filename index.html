@@ -493,7 +493,8 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    .weather-card {
+    /* ================= WIDGETS DE COTAÇÃO E CLIMA ================= */
+    .info-widget-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -505,26 +506,45 @@
       gap: 10px;
     }
 
-    .weather-main {
+    .info-widget-main {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .weather-icon {
-      font-size: 1.5rem;
+    .info-widget-icon {
+      font-size: 1.45rem;
       line-height: 1;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .weather-info {
+    .dollar-icon-badge {
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 900;
+      font-size: 0.95rem;
+      border: 1px solid rgba(30, 168, 102, 0.28);
+    }
+
+    .weather-icon-badge {
+      background: var(--primary-soft);
+    }
+
+    .info-widget-text {
       display: flex;
       flex-direction: column;
       gap: 1px;
       min-width: 0;
     }
 
-    .weather-place {
+    .info-widget-title {
       font-size: 0.82rem;
       font-weight: 700;
       white-space: nowrap;
@@ -532,14 +552,20 @@
       text-overflow: ellipsis;
     }
 
-    .weather-desc {
+    .info-widget-sub {
       font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .weather-temp-box {
+    .info-widget-right {
       text-align: right;
       white-space: nowrap;
+    }
+
+    .dollar-rate-value {
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--success);
     }
 
     .weather-temp {
@@ -548,7 +574,7 @@
       color: var(--primary-text);
     }
 
-    .weather-sub {
+    .info-widget-meta {
       display: block;
       font-size: 0.68rem;
       color: var(--muted);
@@ -1488,7 +1514,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas, recebimentos, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 101220260004</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 101220260005</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1509,18 +1535,33 @@
       </div>
     </button>
 
-    <!-- CLIMA ACIMA DO ADM -->
-    <section class="weather-card" id="weatherCard" aria-label="Clima local">
-      <div class="weather-main">
-        <span class="weather-icon" id="weatherIcon">⛅</span>
-        <div class="weather-info">
-          <span class="weather-place" id="weatherPlace">Localizando clima...</span>
-          <span class="weather-desc" id="weatherDesc">Fonte gratuita: Open-Meteo</span>
+    <!-- COTAÇÃO DO DÓLAR ACIMA DA TEMPERATURA -->
+    <section class="info-widget-card" id="dollarCard" aria-label="Cotação do Dólar">
+      <div class="info-widget-main">
+        <span class="info-widget-icon dollar-icon-badge">US$</span>
+        <div class="info-widget-text">
+          <span class="info-widget-title">Dólar Comercial (USD → BRL)</span>
+          <span class="info-widget-sub" id="dollarSub">Consultando câmbio...</span>
         </div>
       </div>
-      <div class="weather-temp-box">
+      <div class="info-widget-right">
+        <span class="dollar-rate-value" id="dollarValue">R$ --,--</span>
+        <span class="info-widget-meta" id="dollarMeta">1 USD</span>
+      </div>
+    </section>
+
+    <!-- CLIMA ACIMA DO ADM -->
+    <section class="info-widget-card" id="weatherCard" aria-label="Clima local">
+      <div class="info-widget-main">
+        <span class="info-widget-icon weather-icon-badge" id="weatherIcon">⛅</span>
+        <div class="info-widget-text">
+          <span class="info-widget-title" id="weatherPlace">Localizando clima...</span>
+          <span class="info-widget-sub" id="weatherDesc">Fonte gratuita: Open-Meteo</span>
+        </div>
+      </div>
+      <div class="info-widget-right">
         <span class="weather-temp" id="weatherTemp">--°C</span>
-        <span class="weather-sub" id="weatherSub">Atualizando</span>
+        <span class="info-widget-meta" id="weatherSub">Atualizando</span>
       </div>
     </section>
   </main>
@@ -1703,9 +1744,10 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">101220260004</span>
+            <span class="version-pill">101220260005</span>
           </div>
           <ul class="changelog-list">
+            <li>Cartão com a cotação do Dólar (USD → BRL) exibido na tela inicial logo acima da temperatura.</li>
             <li>Recibo em estilo cédula/papel-moeda inspirado na nota de R$ 50,00 (débitos) e dólar (créditos).</li>
             <li>Instalação nativa como aplicativo no celular (Android) e computador (Windows) com botão na tela inicial.</li>
             <li>Logo oficial do PagMemo fixado no app, com gorro especial de Papai Noel até 06/01/2027.</li>
@@ -1924,7 +1966,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "101220260004";
+  const APP_VERSION = "101220260005";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
@@ -2332,6 +2374,7 @@
       : `PagMemo • ${session.email}`;
     bindDatabase(session);
     updateInstallBannerVisibility();
+    loadDollarRate();
     loadLocalWeather();
   }
 
@@ -2432,6 +2475,47 @@
     localStorage.setItem('contas_theme', next);
     applyTheme(next);
   };
+
+  // ================= COTAÇÃO DO DÓLAR (GRATUITO, SEM CHAVE DE API) =================
+  async function loadDollarRate() {
+    const valueEl = document.getElementById('dollarValue');
+    const subEl = document.getElementById('dollarSub');
+    const metaEl = document.getElementById('dollarMeta');
+
+    try {
+      const res = await fetch('https://open.er-api.com/v6/latest/USD');
+      if (res.ok) {
+        const data = await res.json();
+        const rate = Number(data?.rates?.BRL);
+        if (rate > 0) {
+          valueEl.textContent = rate.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+          subEl.textContent = 'Câmbio atualizado';
+          metaEl.textContent = '1 USD';
+          return;
+        }
+      }
+    } catch {
+      // Tenta fonte reserva oficial (Frankfurter)
+    }
+
+    try {
+      const fallbackRes = await fetch('https://api.frankfurter.dev/v2/rate/usd/brl');
+      if (fallbackRes.ok) {
+        const fData = await fallbackRes.json();
+        const rate = Number(fData?.rate);
+        if (rate > 0) {
+          valueEl.textContent = rate.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+          subEl.textContent = `Ref. ${fData.date || 'hoje'}`;
+          metaEl.textContent = '1 USD';
+          return;
+        }
+      }
+    } catch {
+      // Sem conexão
+    }
+
+    subEl.textContent = 'Cotação indisponível no momento';
+  }
 
   // ================= CLIMA GRATUITO (OPEN-METEO + NOMINATIM) =================
   function weatherCodeInfo(code) {
@@ -3165,7 +3249,6 @@
     if (!bill) return;
 
     const isCredit = bill.nature === 'credit';
-    // Paleta Nota de R$ 50,00 (ocre/âmbar/marrom-dourado) para pagamentos e Dólar (verde-cédula) para créditos
     const palette = isCredit
       ? {
           bgStart: '#e5efe7',
@@ -3174,7 +3257,6 @@
           frameInner: '#3b7a57',
           tintLine: 'rgba(31, 77, 54, 0.11)',
           sealBg: '#2e6f40',
-          sealBorder: '#163820',
           amountColor: '#17462b',
           textMain: '#132a1c',
           textMuted: '#3b5c47',
@@ -3188,7 +3270,6 @@
           frameInner: '#a66828',
           tintLine: 'rgba(107, 62, 25, 0.11)',
           sealBg: '#9c5b22',
-          sealBorder: '#572f0e',
           amountColor: '#5c2d09',
           textMain: '#2e1807',
           textMuted: '#6e4726',
@@ -3203,7 +3284,6 @@
     canvas.height = H;
     const ctx = canvas.getContext('2d');
 
-    // Fundo de papel-moeda
     const grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, palette.bgStart);
     grad.addColorStop(0.5, '#fffaf0');
@@ -3211,7 +3291,6 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Linhas de segurança / guilloché sutil no papel
     ctx.save();
     ctx.strokeStyle = palette.tintLine;
     ctx.lineWidth = 1;
@@ -3226,7 +3305,6 @@
     }
     ctx.restore();
 
-    // Moldura dupla estilo cédula
     ctx.strokeStyle = palette.frameOuter;
     ctx.lineWidth = 4;
     drawRoundRect(ctx, 14, 14, W - 28, H - 28, 16);
@@ -3239,7 +3317,6 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Selo ornamental superior
     ctx.fillStyle = palette.sealBg;
     drawRoundRect(ctx, 36, 34, 215, 28, 14);
     ctx.fill();
@@ -3247,20 +3324,17 @@
     ctx.font = 'bold 12px "Segoe UI", sans-serif';
     ctx.fillText(palette.emblem, 50, 52);
 
-    // Marca numérica nos cantos (inspiração nota de R$ 50 / cédula)
     ctx.fillStyle = palette.frameOuter;
     ctx.font = '900 22px Georgia, serif';
     ctx.textAlign = 'right';
     ctx.fillText(palette.cornerMark, W - 38, 56);
     ctx.textAlign = 'left';
 
-    // Valor principal em destaque
     const formattedAmt = `${isCredit ? '+ ' : ''}${formatCurrency(bill.amount)}`;
     ctx.fillStyle = palette.amountColor;
     ctx.font = '900 38px Georgia, "Times New Roman", serif';
     ctx.fillText(formattedAmt, 36, 108);
 
-    // Selo de status (PAGO / RECEBIDO)
     const statusLabel = isCredit ? 'RECEBIDO' : 'PAGO';
     ctx.fillStyle = palette.sealBg;
     drawRoundRect(ctx, W - 156, 80, 118, 30, 8);
@@ -3271,7 +3345,6 @@
     ctx.fillText(`✓ ${statusLabel}`, W - 97, 100);
     ctx.textAlign = 'left';
 
-    // Linha divisória
     ctx.strokeStyle = palette.frameInner;
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -3279,7 +3352,6 @@
     ctx.lineTo(W - 36, 126);
     ctx.stroke();
 
-    // Descrição do lançamento
     ctx.fillStyle = palette.textMain;
     ctx.font = 'bold 21px "Segoe UI", sans-serif';
     const descLines = wrapCanvasText(ctx, bill.desc || 'Lançamento', W - 76).slice(0, 2);
@@ -3289,7 +3361,6 @@
       cursorY += 27;
     });
 
-    // Metadados (Data, Categoria, Pagamento)
     const payLabel = normalizePaymentMethod(bill.paymentMethod);
     const metaText = `Data: ${formatDatePlain(bill.dueDate)}  •  ${bill.category || 'Geral'}  •  ${payLabel}`;
     ctx.fillStyle = palette.textMuted;
@@ -3301,7 +3372,6 @@
       cursorY += 20;
     });
 
-    // Observação se houver
     if (bill.notes) {
       ctx.fillStyle = palette.textMain;
       ctx.font = 'italic 13px "Segoe UI", sans-serif';
@@ -3313,7 +3383,6 @@
       });
     }
 
-    // Rodapé tipo autenticação de cédula
     ctx.fillStyle = palette.textMuted;
     ctx.font = 'bold 11px monospace';
     ctx.fillText(`PAGMEMO • AUTENTICADO EM ${formatDatePlain(bill.paidAt || getTodayLocalStr())}`, 36, H - 34);
