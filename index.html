@@ -1387,8 +1387,8 @@
 
     .receipt-preview-box img {
       max-width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
 
     @media print {
@@ -1488,7 +1488,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas, recebimentos, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 101220260003</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 101220260004</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1703,13 +1703,13 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">101220260003</span>
+            <span class="version-pill">101220260004</span>
           </div>
           <ul class="changelog-list">
+            <li>Recibo em estilo cédula/papel-moeda inspirado na nota de R$ 50,00 (débitos) e dólar (créditos).</li>
             <li>Instalação nativa como aplicativo no celular (Android) e computador (Windows) com botão na tela inicial.</li>
             <li>Logo oficial do PagMemo fixado no app, com gorro especial de Papai Noel até 06/01/2027.</li>
             <li>Todas as listas (tipos, categorias, formas de pagamento e itens na mesma data) organizadas em ordem alfabética.</li>
-            <li>Isolamento completo de dados por conta Google e digitação de valores em <strong>R$</strong> estilo caixa eletrônico.</li>
           </ul>
         </div>
       </div>
@@ -1785,8 +1785,8 @@
 <!-- ==================== MODAIS ==================== -->
 <div class="modal-backdrop" id="receiptModal">
   <div class="modal">
-    <h2>Comprovante Pronto</h2>
-    <p class="subtitle">Imagem gerada para compartilhamento.</p>
+    <h2>Comprovante em Papel-Moeda</h2>
+    <p class="subtitle">Cédula gerada para envio rápido no WhatsApp.</p>
     <div class="receipt-preview-box" id="receiptPreviewBox"></div>
     <div class="modal-footer">
       <button type="button" class="btn-outline" onclick="closeModal('receiptModal')">Fechar</button>
@@ -1924,7 +1924,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "101220260003";
+  const APP_VERSION = "101220260004";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
@@ -1943,7 +1943,7 @@
   // ================= LOGO OFICIAL + GORRO DE PAPAI NOEL ATÉ 06/01/2027 =================
   function isSantaHatSeason() {
     const now = new Date();
-    const santaEnd = new Date(2027, 0, 6, 23, 59, 59, 999); // Quarta-feira, 6 de janeiro de 2027
+    const santaEnd = new Date(2027, 0, 6, 23, 59, 59, 999);
     return now <= santaEnd;
   }
 
@@ -1955,11 +1955,8 @@
 
     const santaHatSvg = withSantaHat ? `
       <g>
-        <!-- Corpo vermelho do gorro -->
         <path d="M21 15 C22 5, 36 2, 48 9 C51 11, 52 15, 50 18 C46 13, 41 11, 37 14 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round" />
-        <!-- Pompom branco -->
         <circle cx="50.5" cy="18.5" r="3.6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-        <!-- Faixa branca felpuda do gorro -->
         <rect x="19" y="13" width="23" height="5.5" rx="2.75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
       </g>
     ` : '';
@@ -1973,12 +1970,9 @@
           </linearGradient>
         </defs>
         ${bgRect}
-        <!-- Topo amarrado do saco -->
         <path d="M24 15h16l4-6H20l4 6z" fill="#047857" stroke="#064e3b" stroke-width="2" stroke-linejoin="round" />
         <rect x="21" y="15" width="22" height="5" rx="2.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.8" />
-        <!-- Corpo do saco de dinheiro -->
         <path d="M23 20c-7 5-13 12-13 22 0 10 8 17 22 17s22-7 22-17c0-10-6-17-13-22H23z" fill="url(#bagGradOfficial)" stroke="#064e3b" stroke-width="2.4" stroke-linejoin="round" />
-        <!-- Cifrão oficial -->
         <text x="32" y="47" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24">$</text>
         ${santaHatSvg}
       </svg>
@@ -2007,7 +2001,6 @@
     });
   }
 
-  // Aplica o logo oficial nos cabeçalhos
   document.getElementById('loginBagIcon').innerHTML = buildOfficialLogoSvg(40, false);
   document.getElementById('homeBagIcon').innerHTML = buildOfficialLogoSvg(30, false);
   document.getElementById('installBannerLogo').innerHTML = buildOfficialLogoSvg(34, true);
@@ -3066,7 +3059,7 @@
     await remove(ref(db, `${source || paths.lancamentosPath}/${id}`));
   };
 
-  // ================= RELATÓRIOS & COMPROVANTE =================
+  // ================= RELATÓRIOS & RECIBO PAPEL-MOEDA =================
   window.openReportModal = function() {
     closeDrawer();
     document.getElementById('reportPeriodPreset').value = 'thisMonth';
@@ -3139,34 +3132,194 @@
     `;
   };
 
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    const words = String(text || '').split(/\s+/).filter(Boolean);
+    const lines = [];
+    let current = '';
+    for (const word of words) {
+      const test = current ? `${current} ${word}` : word;
+      if (ctx.measureText(test).width <= maxWidth) {
+        current = test;
+      } else {
+        if (current) lines.push(current);
+        current = word;
+      }
+    }
+    if (current) lines.push(current);
+    return lines;
+  }
+
   window.sharePaidReceiptWhatsApp = async function(id, encodedSource) {
     const source = decodeURIComponent(encodedSource);
     const bill = getAllRecords().find(b => b.id === id && b._source === source);
     if (!bill) return;
+
     const isCredit = bill.nature === 'credit';
+    // Paleta Nota de R$ 50,00 (ocre/âmbar/marrom-dourado) para pagamentos e Dólar (verde-cédula) para créditos
+    const palette = isCredit
+      ? {
+          bgStart: '#e5efe7',
+          bgEnd: '#cfe2d4',
+          frameOuter: '#1f4d36',
+          frameInner: '#3b7a57',
+          tintLine: 'rgba(31, 77, 54, 0.11)',
+          sealBg: '#2e6f40',
+          sealBorder: '#163820',
+          amountColor: '#17462b',
+          textMain: '#132a1c',
+          textMuted: '#3b5c47',
+          emblem: 'PAGMEMO • CRÉDITO',
+          cornerMark: '50$'
+        }
+      : {
+          bgStart: '#f8ebd2',
+          bgEnd: '#edd09d',
+          frameOuter: '#6b3e19',
+          frameInner: '#a66828',
+          tintLine: 'rgba(107, 62, 25, 0.11)',
+          sealBg: '#9c5b22',
+          sealBorder: '#572f0e',
+          amountColor: '#5c2d09',
+          textMain: '#2e1807',
+          textMuted: '#6e4726',
+          emblem: 'PAGMEMO • COMPROVANTE',
+          cornerMark: '50'
+        };
+
+    const W = 680;
+    const H = 370;
     const canvas = document.createElement('canvas');
-    canvas.width = 400;
-    canvas.height = 240;
+    canvas.width = W;
+    canvas.height = H;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = isCredit ? '#eff6ff' : '#f0fdf4';
-    ctx.fillRect(0, 0, 400, 240);
-    ctx.strokeStyle = isCredit ? '#1d4ed8' : '#15803d';
+
+    // Fundo de papel-moeda
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, palette.bgStart);
+    grad.addColorStop(0.5, '#fffaf0');
+    grad.addColorStop(1, palette.bgEnd);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Linhas de segurança / guilloché sutil no papel
+    ctx.save();
+    ctx.strokeStyle = palette.tintLine;
+    ctx.lineWidth = 1;
+    for (let y = 26; y < H - 20; y += 9) {
+      ctx.beginPath();
+      for (let x = 22; x <= W - 22; x += 12) {
+        const wave = Math.sin((x + y * 0.4) * 0.045) * 2.2;
+        if (x === 22) ctx.moveTo(x, y + wave);
+        else ctx.lineTo(x, y + wave);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Moldura dupla estilo cédula
+    ctx.strokeStyle = palette.frameOuter;
     ctx.lineWidth = 4;
-    ctx.strokeRect(10, 10, 380, 220);
-    ctx.fillStyle = '#0f172a';
-    ctx.font = 'bold 16px sans-serif';
-    ctx.fillText(isCredit ? 'COMPROVANTE • RECEBIDO' : 'COMPROVANTE • PAGO', 24, 46);
-    ctx.font = 'bold 20px sans-serif';
-    ctx.fillText(bill.desc || 'Lançamento', 24, 92);
-    ctx.font = 'bold 26px sans-serif';
-    ctx.fillStyle = isCredit ? '#1d4ed8' : '#15803d';
-    ctx.fillText(formatCurrency(bill.amount), 24, 140);
-    ctx.fillStyle = '#334155';
-    ctx.font = '14px sans-serif';
-    ctx.fillText(`Data: ${formatDatePlain(bill.dueDate)} • Pagto: ${normalizePaymentMethod(bill.paymentMethod)}`, 24, 182);
+    drawRoundRect(ctx, 14, 14, W - 28, H - 28, 16);
+    ctx.stroke();
+
+    ctx.strokeStyle = palette.frameInner;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([7, 4]);
+    drawRoundRect(ctx, 22, 22, W - 44, H - 44, 12);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Selo ornamental superior
+    ctx.fillStyle = palette.sealBg;
+    drawRoundRect(ctx, 36, 34, 215, 28, 14);
+    ctx.fill();
+    ctx.fillStyle = '#fffdf7';
+    ctx.font = 'bold 12px "Segoe UI", sans-serif';
+    ctx.fillText(palette.emblem, 50, 52);
+
+    // Marca numérica nos cantos (inspiração nota de R$ 50 / cédula)
+    ctx.fillStyle = palette.frameOuter;
+    ctx.font = '900 22px Georgia, serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(palette.cornerMark, W - 38, 56);
+    ctx.textAlign = 'left';
+
+    // Valor principal em destaque
+    const formattedAmt = `${isCredit ? '+ ' : ''}${formatCurrency(bill.amount)}`;
+    ctx.fillStyle = palette.amountColor;
+    ctx.font = '900 38px Georgia, "Times New Roman", serif';
+    ctx.fillText(formattedAmt, 36, 108);
+
+    // Selo de status (PAGO / RECEBIDO)
+    const statusLabel = isCredit ? 'RECEBIDO' : 'PAGO';
+    ctx.fillStyle = palette.sealBg;
+    drawRoundRect(ctx, W - 156, 80, 118, 30, 8);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 13px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(`✓ ${statusLabel}`, W - 97, 100);
+    ctx.textAlign = 'left';
+
+    // Linha divisória
+    ctx.strokeStyle = palette.frameInner;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(36, 126);
+    ctx.lineTo(W - 36, 126);
+    ctx.stroke();
+
+    // Descrição do lançamento
+    ctx.fillStyle = palette.textMain;
+    ctx.font = 'bold 21px "Segoe UI", sans-serif';
+    const descLines = wrapCanvasText(ctx, bill.desc || 'Lançamento', W - 76).slice(0, 2);
+    let cursorY = 158;
+    descLines.forEach(line => {
+      ctx.fillText(line, 36, cursorY);
+      cursorY += 27;
+    });
+
+    // Metadados (Data, Categoria, Pagamento)
+    const payLabel = normalizePaymentMethod(bill.paymentMethod);
+    const metaText = `Data: ${formatDatePlain(bill.dueDate)}  •  ${bill.category || 'Geral'}  •  ${payLabel}`;
+    ctx.fillStyle = palette.textMuted;
+    ctx.font = '600 14px "Segoe UI", sans-serif';
+    const metaLines = wrapCanvasText(ctx, metaText, W - 76).slice(0, 2);
+    cursorY += 4;
+    metaLines.forEach(line => {
+      ctx.fillText(line, 36, cursorY);
+      cursorY += 20;
+    });
+
+    // Observação se houver
+    if (bill.notes) {
+      ctx.fillStyle = palette.textMain;
+      ctx.font = 'italic 13px "Segoe UI", sans-serif';
+      const noteLines = wrapCanvasText(ctx, `Obs.: ${bill.notes}`, W - 76).slice(0, 2);
+      cursorY += 4;
+      noteLines.forEach(line => {
+        ctx.fillText(line, 36, cursorY);
+        cursorY += 18;
+      });
+    }
+
+    // Rodapé tipo autenticação de cédula
+    ctx.fillStyle = palette.textMuted;
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText(`PAGMEMO • AUTENTICADO EM ${formatDatePlain(bill.paidAt || getTodayLocalStr())}`, 36, H - 34);
 
     const dataUrl = canvas.toDataURL('image/png');
-    document.getElementById('receiptPreviewBox').innerHTML = `<img src="${dataUrl}" alt="Comprovante" />`;
+    document.getElementById('receiptPreviewBox').innerHTML = `<img src="${dataUrl}" alt="Comprovante em papel-moeda" />`;
     const link = document.getElementById('receiptDownloadLink');
     link.href = dataUrl;
     link.download = `comprovante-${bill.dueDate}.png`;
