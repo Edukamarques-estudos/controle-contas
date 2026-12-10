@@ -4,9 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e293b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PagMemo" />
   <title>PagMemo</title>
   <link id="pwaManifestLink" rel="manifest" href="" />
-  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="faviconLink" rel="icon" type="image/png" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
 
   <style>
     /* ================= TEMA 1: CLARO ================= */
@@ -287,12 +292,14 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .home-right {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn-header {
@@ -314,9 +321,12 @@
     }
 
     .home-username {
-      font-size: 1.04rem;
+      font-size: 0.98rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .bell-badge {
@@ -369,15 +379,22 @@
     }
 
     .install-banner {
-      background: var(--surface);
-      border: 1px solid var(--primary);
-      border-radius: 12px;
-      padding: 10px 14px;
+      background: linear-gradient(135deg, var(--surface), var(--primary-soft));
+      border: 1.5px solid var(--primary);
+      border-radius: 13px;
+      padding: 11px 14px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .install-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
 
     .install-banner-text {
@@ -389,11 +406,27 @@
 
     .install-banner-text strong {
       font-size: 0.88rem;
+      color: var(--text);
     }
 
     .install-banner-text span {
       color: var(--muted);
       font-size: 0.74rem;
+    }
+
+    .btn-install-cta {
+      background: var(--success);
+      color: #ffffff;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(30, 168, 102, 0.28);
+    }
+
+    .btn-install-cta:hover {
+      filter: brightness(1.06);
     }
 
     .menu-card {
@@ -1376,20 +1409,6 @@
 </head>
 <body>
 
-<!-- ÍCONE SVG REUTILIZÁVEL: SACO DE DINHEIRO COM CIFRÃO -->
-<svg id="moneyBagSvgTemplate" class="hidden" viewBox="0 0 64 64" width="64" height="64" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="bagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34d399" />
-      <stop offset="100%" stop-color="#059669" />
-    </linearGradient>
-  </defs>
-  <path d="M24 12h16l4-6H20l4 6z" fill="#047857" stroke="#064e3b" stroke-width="2" stroke-linejoin="round" />
-  <rect x="21" y="12" width="22" height="5" rx="2.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.8" />
-  <path d="M23 17c-7 5-13 13-13 24 0 10 8 17 22 17s22-7 22-17c0-11-6-19-13-24H23z" fill="url(#bagGrad)" stroke="#064e3b" stroke-width="2.4" stroke-linejoin="round" />
-  <text x="32" y="45" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24">$</text>
-</svg>
-
 <!-- ==================== TELA DE LOGIN GOOGLE ==================== -->
 <div id="loginScreen">
   <div class="login-card">
@@ -1429,7 +1448,7 @@
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
-        <span id="homeBagIcon" style="display:inline-flex; align-items:center;"></span>
+        <span id="homeBagIcon" style="display:inline-flex; align-items:center; flex-shrink:0;"></span>
         <span class="home-username" id="homeUserLabel">PagMemo</span>
       </div>
 
@@ -1453,12 +1472,15 @@
     </div>
 
     <div class="install-banner" id="installAppBanner">
-      <div class="install-banner-text">
-        <strong>Instalar PagMemo como App</strong>
-        <span>Adicione à tela inicial no Android ou instale no Windows.</span>
+      <div class="install-banner-left">
+        <span id="installBannerLogo" style="display:inline-flex; align-items:center; flex-shrink:0;"></span>
+        <div class="install-banner-text">
+          <strong>Instalar PagMemo</strong>
+          <span>Instale como aplicativo no celular (Android) ou PC (Windows).</span>
+        </div>
       </div>
-      <button type="button" class="btn-primary btn-sm" id="btnInstallApp" onclick="triggerInstallApp()">
-        Instalar App
+      <button type="button" class="btn-install-cta" id="btnInstallApp" onclick="triggerInstallApp()">
+        📲 Instalar
       </button>
     </div>
 
@@ -1466,7 +1488,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas, recebimentos, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 071220260002</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 101220260003</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1681,16 +1703,13 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">071220260002</span>
+            <span class="version-pill">101220260003</span>
           </div>
           <ul class="changelog-list">
-            <li>Botão de instalar app para Android e Windows (oculta após instalado).</li>
-            <li>Login com conta Google com espaço individual por usuário.</li>
-            <li>Itens confirmados exibem apenas <strong>PAGO</strong> ou <strong>RECEBIDO</strong>.</li>
-            <li>Filtros rápidos no topo: <strong>Ontem</strong>, <strong>Hoje</strong>, <strong>Amanhã</strong>, <strong>Semana</strong> e <strong>Limpar filtro</strong>.</li>
-            <li>Temas limitados a <strong>Claro</strong> e <strong>Escuro</strong>.</li>
-            <li>Notificações no sino levam direto ao lançamento correspondente.</li>
-            <li>Clima da localização atual exibido acima do botão ADM via Open-Meteo.</li>
+            <li>Instalação nativa como aplicativo no celular (Android) e computador (Windows) com botão na tela inicial.</li>
+            <li>Logo oficial do PagMemo fixado no app, com gorro especial de Papai Noel até 06/01/2027.</li>
+            <li>Todas as listas (tipos, categorias, formas de pagamento e itens na mesma data) organizadas em ordem alfabética.</li>
+            <li>Isolamento completo de dados por conta Google e digitação de valores em <strong>R$</strong> estilo caixa eletrônico.</li>
           </ul>
         </div>
       </div>
@@ -1700,7 +1719,7 @@
       <div class="adm-grid">
         <div class="adm-card">
           <h2>Tipos de Lançamento</h2>
-          <p>Cadastre tipos de crédito ou débito.</p>
+          <p>Cadastre tipos de crédito ou débito (ordenados alfabeticamente).</p>
           <div class="adm-inline-form">
             <input type="text" id="newTypeName" placeholder="Nome do tipo..." />
             <select id="newTypeNature">
@@ -1714,7 +1733,7 @@
 
         <div class="adm-card">
           <h2>Categorias</h2>
-          <p>Organize os lançamentos por categoria.</p>
+          <p>Organize os lançamentos por categoria (em ordem alfabética).</p>
           <div class="adm-inline-form">
             <input type="text" id="newCategoryName" placeholder="Nome da categoria..." />
             <button type="button" class="btn-primary" onclick="addCategoryItem()">Adicionar</button>
@@ -1724,7 +1743,7 @@
 
         <div class="adm-card">
           <h2>Formas de Pagamento</h2>
-          <p>Cadastre formas de pagamento disponíveis.</p>
+          <p>Cadastre formas de pagamento disponíveis (em ordem alfabética).</p>
           <div class="adm-inline-form">
             <input type="text" id="newPaymentMethodName" placeholder="Nova forma de pagamento..." />
             <button type="button" class="btn-primary" onclick="addPaymentMethodItem()">Adicionar</button>
@@ -1759,6 +1778,7 @@
     <button type="button" class="drawer-item" onclick="openReportModal()">🖨️ Relatórios Periódicos</button>
     <button type="button" class="drawer-item" onclick="closeDrawer(); openRemindersModal();">🔔 Lembretes de Vencimento</button>
     <button type="button" class="drawer-item" onclick="closeDrawer(); toggleTheme();">🌓 Alternar Claro / Escuro</button>
+    <button type="button" class="drawer-item" id="drawerInstallBtn" onclick="closeDrawer(); triggerInstallApp();">📲 Instalar Aplicativo</button>
   </aside>
 </div>
 
@@ -1904,35 +1924,208 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "071220260002";
+  const APP_VERSION = "101220260003";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
 
-  // ================= ÍCONE SACO DE DINHEIRO ($) + MANIFEST PWA =================
-  const bagSvgMarkup = document.getElementById('moneyBagSvgTemplate').outerHTML
-    .replace('id="moneyBagSvgTemplate"', '')
-    .replace('class="hidden"', '');
+  // ================= ORDENAÇÃO ALFABÉTICA =================
+  const ptCollator = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
 
-  document.getElementById('loginBagIcon').innerHTML = bagSvgMarkup.replace('width="64" height="64"', 'width="38" height="38"');
-  document.getElementById('homeBagIcon').innerHTML = bagSvgMarkup.replace('width="64" height="64"', 'width="28" height="28"');
+  function sortStringsAlpha(arr) {
+    return [...arr].sort((a, b) => ptCollator.compare(String(a || ''), String(b || '')));
+  }
 
-  const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-    document.getElementById('moneyBagSvgTemplate').outerHTML.replace('class="hidden"', '')
-  );
-  document.getElementById('faviconLink').href = svgDataUrl;
+  function sortTypesAlpha(arr) {
+    return [...arr].sort((a, b) => ptCollator.compare(String(a?.name || ''), String(b?.name || '')));
+  }
 
-  const manifestObj = {
-    name: "PagMemo",
-    short_name: "PagMemo",
-    start_url: "./",
-    display: "standalone",
-    background_color: "#0b0f17",
-    theme_color: "#1e293b",
-    icons: [{ src: svgDataUrl, sizes: "192x192 512x512", type: "image/svg+xml", purpose: "any" }]
+  // ================= LOGO OFICIAL + GORRO DE PAPAI NOEL ATÉ 06/01/2027 =================
+  function isSantaHatSeason() {
+    const now = new Date();
+    const santaEnd = new Date(2027, 0, 6, 23, 59, 59, 999); // Quarta-feira, 6 de janeiro de 2027
+    return now <= santaEnd;
+  }
+
+  function buildOfficialLogoSvg(size = 64, forAppIcon = false) {
+    const withSantaHat = isSantaHatSeason();
+    const bgRect = forAppIcon
+      ? `<rect x="0" y="0" width="64" height="64" rx="14" fill="#1e293b" />`
+      : '';
+
+    const santaHatSvg = withSantaHat ? `
+      <g>
+        <!-- Corpo vermelho do gorro -->
+        <path d="M21 15 C22 5, 36 2, 48 9 C51 11, 52 15, 50 18 C46 13, 41 11, 37 14 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round" />
+        <!-- Pompom branco -->
+        <circle cx="50.5" cy="18.5" r="3.6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <!-- Faixa branca felpuda do gorro -->
+        <rect x="19" y="13" width="23" height="5.5" rx="2.75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+      </g>
+    ` : '';
+
+    return `
+      <svg viewBox="0 0 64 64" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bagGradOfficial" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#34d399" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+        </defs>
+        ${bgRect}
+        <!-- Topo amarrado do saco -->
+        <path d="M24 15h16l4-6H20l4 6z" fill="#047857" stroke="#064e3b" stroke-width="2" stroke-linejoin="round" />
+        <rect x="21" y="15" width="22" height="5" rx="2.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.8" />
+        <!-- Corpo do saco de dinheiro -->
+        <path d="M23 20c-7 5-13 12-13 22 0 10 8 17 22 17s22-7 22-17c0-10-6-17-13-22H23z" fill="url(#bagGradOfficial)" stroke="#064e3b" stroke-width="2.4" stroke-linejoin="round" />
+        <!-- Cifrão oficial -->
+        <text x="32" y="47" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24">$</text>
+        ${santaHatSvg}
+      </svg>
+    `;
+  }
+
+  function renderSvgToPngDataUrl(svgString, size) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString));
+      };
+      img.src = url;
+    });
+  }
+
+  // Aplica o logo oficial nos cabeçalhos
+  document.getElementById('loginBagIcon').innerHTML = buildOfficialLogoSvg(40, false);
+  document.getElementById('homeBagIcon').innerHTML = buildOfficialLogoSvg(30, false);
+  document.getElementById('installBannerLogo').innerHTML = buildOfficialLogoSvg(34, true);
+
+  // ================= PWA REAL (ANDROID WEBAPK + WINDOWS APP) =================
+  async function setupPwaAssetsAndServiceWorker() {
+    const appIconSvg = buildOfficialLogoSvg(512, true);
+    const [icon192Png, icon512Png] = await Promise.all([
+      renderSvgToPngDataUrl(appIconSvg, 192),
+      renderSvgToPngDataUrl(appIconSvg, 512)
+    ]);
+
+    document.getElementById('faviconLink').href = icon192Png;
+    document.getElementById('appleTouchIconLink').href = icon192Png;
+
+    const manifestObj = {
+      id: "pagmemo-app",
+      name: "PagMemo",
+      short_name: "PagMemo",
+      description: "Controle financeiro pessoal de contas, ganhos e despesas.",
+      start_url: window.location.href.split('#')[0],
+      scope: "./",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#0b0f17",
+      theme_color: "#1e293b",
+      icons: [
+        { src: icon192Png, sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: icon512Png, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifestBlob);
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      const swCode = `
+        const CACHE_NAME = 'pagmemo-v-${APP_VERSION}';
+        self.addEventListener('install', (event) => {
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(self.clients.claim());
+        });
+        self.addEventListener('fetch', (event) => {
+          if (event.request.method !== 'GET') return;
+          event.respondWith(
+            fetch(event.request).catch(() => caches.match(event.request))
+          );
+        });
+      `;
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        await navigator.serviceWorker.register(swUrl);
+      } catch {
+        // Ignora caso o navegador bloqueie SW via blob URL
+      }
+    }
+  }
+
+  setupPwaAssetsAndServiceWorker();
+
+  let deferredInstallPrompt = null;
+
+  function isRunningStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+  }
+
+  function updateInstallBannerVisibility() {
+    const banner = document.getElementById('installAppBanner');
+    const drawerBtn = document.getElementById('drawerInstallBtn');
+    const standalone = isRunningStandalone();
+    if (banner) banner.classList.toggle('hidden', standalone);
+    if (drawerBtn) drawerBtn.classList.toggle('hidden', standalone);
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    updateInstallBannerVisibility();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    updateInstallBannerVisibility();
+  });
+
+  window.triggerInstallApp = async function() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      updateInstallBannerVisibility();
+      return;
+    }
+
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isWindows = /Windows/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+      await showAppAlert(
+        'No Android (Chrome): toque nos 3 pontinhos (⋮) no canto superior direito e selecione "Instalar aplicativo" (ou "Adicionar à tela inicial"). O ícone oficial do PagMemo será instalado na tela e na lista de apps.',
+        'Instalar PagMemo no Celular'
+      );
+    } else if (isWindows) {
+      await showAppAlert(
+        'No Windows (Chrome ou Edge): clique no ícone de computador/instalar na barra de endereço (canto direito) ou abra o menu (⋮) → "Instalar PagMemo".',
+        'Instalar PagMemo no Windows'
+      );
+    } else {
+      await showAppAlert(
+        'Abra o menu do navegador e selecione "Instalar aplicativo" ou "Adicionar à tela de início" para instalar o PagMemo.',
+        'Instalar PagMemo'
+      );
+    }
   };
-  const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-  document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifestBlob);
 
   // ================= ÍCONES COMPACTOS DOS BOTÕES DO CARD =================
   const ICON_RECEIPT = `
@@ -1991,65 +2184,20 @@
     amountInput.value = formatAtmInputFromDigits(amountInput.value);
   });
 
-  // ================= INSTALAÇÃO COMO APP (ANDROID / WINDOWS) =================
-  let deferredInstallPrompt = null;
-
-  function isAppInstalled() {
-    return window.matchMedia('(display-mode: standalone)').matches ||
-      window.navigator.standalone === true ||
-      localStorage.getItem('pagmemo_installed') === 'true';
-  }
-
-  function updateInstallBannerVisibility() {
-    const banner = document.getElementById('installAppBanner');
-    if (!banner) return;
-    banner.classList.toggle('hidden', isAppInstalled());
-  }
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    e.preventDefault();
-    deferredInstallPrompt = e;
-    updateInstallBannerVisibility();
-  });
-
-  window.addEventListener('appinstalled', () => {
-    localStorage.setItem('pagmemo_installed', 'true');
-    deferredInstallPrompt = null;
-    updateInstallBannerVisibility();
-  });
-
-  window.triggerInstallApp = async function() {
-    if (deferredInstallPrompt) {
-      deferredInstallPrompt.prompt();
-      const { outcome } = await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      if (outcome === 'accepted') {
-        localStorage.setItem('pagmemo_installed', 'true');
-      }
-      updateInstallBannerVisibility();
-      return;
-    }
-
-    await showAppAlert(
-      'No Android (Chrome): toque no menu (⋮) e em "Instalar aplicativo" ou "Adicionar à tela inicial". No Windows (Edge/Chrome): use o ícone de instalar na barra de endereço.',
-      'Instalar PagMemo'
-    );
-  };
-
   // ================= FIREBASE & ISOLAMENTO POR CONTA =================
   const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
   const db = getDatabase(app);
 
-  const DEFAULT_TYPES = [
+  const DEFAULT_TYPES = sortTypesAlpha([
     { id: 't_conta', name: 'Conta a Pagar', nature: 'debit' },
     { id: 't_ganhos', name: 'Ganhos App', nature: 'credit' },
     { id: 't_comb', name: 'Combustível', nature: 'debit' },
     { id: 't_prev', name: 'Man. Preventiva', nature: 'debit' },
     { id: 't_corr', name: 'Man. Corretiva', nature: 'debit' }
-  ];
+  ]);
 
-  const DEFAULT_CATEGORIES = ["Casa / Moradia", "Contas Fixas", "Uber / 99 / Corridas", "Abastecimento", "Outros"];
-  const DEFAULT_PAYMENT_METHODS = ["Não informado", "Pix", "Cartão de Crédito", "Cartão de Débito", "Dinheiro", "Boleto"];
+  const DEFAULT_CATEGORIES = sortStringsAlpha(["Casa / Moradia", "Contas Fixas", "Uber / 99 / Corridas", "Abastecimento", "Outros"]);
+  const DEFAULT_PAYMENT_METHODS = sortStringsAlpha(["Não informado", "Pix", "Cartão de Crédito", "Cartão de Débito", "Dinheiro", "Boleto"]);
 
   let rawBuckets = { lancamentos: [], contasLegacy: [], carroLegacy: [] };
   let customTypes = [...DEFAULT_TYPES];
@@ -2145,7 +2293,8 @@
 
     dbListeners.push(onValue(ref(db, paths.typesPath), (snap) => {
       const val = snap.val();
-      customTypes = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_TYPES]);
+      const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_TYPES]);
+      customTypes = sortTypesAlpha(loaded);
       renderAdmConfig();
       refreshMultiFilterOptions();
       if (currentPage === 'financeiro') render();
@@ -2154,7 +2303,7 @@
     dbListeners.push(onValue(ref(db, paths.categoriesPath), (snap) => {
       const val = snap.val();
       const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_CATEGORIES]);
-      customCategories = [...loaded].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      customCategories = sortStringsAlpha(loaded);
       renderAdmConfig();
       refreshMultiFilterOptions();
     }));
@@ -2162,7 +2311,7 @@
     dbListeners.push(onValue(ref(db, paths.paymentMethodsPath), (snap) => {
       const val = snap.val();
       const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_PAYMENT_METHODS]);
-      customPaymentMethods = loaded;
+      customPaymentMethods = sortStringsAlpha(loaded);
       renderAdmConfig();
       refreshMultiFilterOptions();
     }));
@@ -2513,7 +2662,7 @@
     const limitStr = addDaysToStr(todayStr, 5);
     return getAllRecords()
       .filter(item => item.nature === 'debit' && !item.paid && item.dueDate && item.dueDate <= limitStr)
-      .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || ptCollator.compare(a.desc || '', b.desc || ''));
   }
 
   function updateBellReminders() {
@@ -2636,10 +2785,10 @@
 
   function refreshMultiFilterOptions() {
     const all = getAllRecords();
-    const descs = [...new Set(all.map(r => (r.desc || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    const types = [...new Set([...customTypes.map(t => t.name), ...all.map(r => r.launchType).filter(Boolean)])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    const cats = [...new Set([...customCategories, ...all.map(r => r.category).filter(Boolean)])].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    const pays = [...new Set([...customPaymentMethods, ...all.map(r => normalizePaymentMethod(r.paymentMethod))])];
+    const descs = sortStringsAlpha([...new Set(all.map(r => (r.desc || '').trim()).filter(Boolean))]);
+    const types = sortStringsAlpha([...new Set([...customTypes.map(t => t.name), ...all.map(r => r.launchType).filter(Boolean)])]);
+    const cats = sortStringsAlpha([...new Set([...customCategories, ...all.map(r => r.category).filter(Boolean)])]);
+    const pays = sortStringsAlpha([...new Set([...customPaymentMethods, ...all.map(r => normalizePaymentMethod(r.paymentMethod))])]);
 
     document.getElementById('descSuggestions').innerHTML = descs.map(d => `<option value="${escapeHTML(d)}">`).join('');
     renderCheckboxList('listDesc', descs, selectedDescs, 'desc');
@@ -2653,7 +2802,7 @@
     const el = document.getElementById(containerId);
     if (!el) return;
     el.innerHTML = '';
-    items.forEach(val => {
+    sortStringsAlpha(items).forEach(val => {
       const label = document.createElement('label');
       label.className = 'multi-option-item';
       label.setAttribute('data-label', normalizeText(val));
@@ -2708,23 +2857,27 @@
   window.closeAllMultiPanels = () => document.querySelectorAll('.multi-panel').forEach(p => p.classList.remove('open'));
   document.addEventListener('click', () => closeAllMultiPanels());
 
-  // ================= ADM =================
+  // ================= ADM (TUDO EM ORDEM ALFABÉTICA) =================
   function renderAdmConfig() {
-    document.getElementById('admTypesList').innerHTML = customTypes.map((t, idx) => `
+    const sortedTypes = sortTypesAlpha(customTypes);
+    const sortedCats = sortStringsAlpha(customCategories);
+    const sortedPays = sortStringsAlpha(customPaymentMethods);
+
+    document.getElementById('admTypesList').innerHTML = sortedTypes.map((t) => `
       <span class="config-tag ${t.nature === 'credit' ? 'tag-credit' : 'tag-debit'}">
         ${t.nature === 'credit' ? '+' : '-'} ${escapeHTML(t.name)}
-        <button type="button" onclick="removeLaunchType(${idx})">✕</button>
+        <button type="button" onclick="removeLaunchTypeByName('${escapeHTML(t.name).replace(/'/g, "\\'")}')">✕</button>
       </span>
     `).join('');
 
-    document.getElementById('admCategoriesList').innerHTML = customCategories.map(c => `
+    document.getElementById('admCategoriesList').innerHTML = sortedCats.map(c => `
       <span class="config-tag">
         ${escapeHTML(c)}
         <button type="button" onclick="removeCategoryItem('${escapeHTML(c).replace(/'/g, "\\'")}')">✕</button>
       </span>
     `).join('');
 
-    document.getElementById('admPaymentMethodsList').innerHTML = customPaymentMethods.map(p => `
+    document.getElementById('admPaymentMethodsList').innerHTML = sortedPays.map(p => `
       <span class="config-tag">
         💳 ${escapeHTML(p)}
         ${p === DEFAULT_PAYMENT_METHOD ? '' : `<button type="button" onclick="removePaymentMethodItem('${escapeHTML(p).replace(/'/g, "\\'")}')">✕</button>`}
@@ -2740,16 +2893,18 @@
     const name = input.value.trim();
     const nature = document.getElementById('newTypeNature').value;
     if (!name) return;
-    await set(ref(db, paths.typesPath), [...customTypes, { id: 't_' + Date.now(), name, nature }]);
+    const next = sortTypesAlpha([...customTypes, { id: 't_' + Date.now(), name, nature }]);
+    await set(ref(db, paths.typesPath), next);
     input.value = '';
   };
 
-  window.removeLaunchType = async function(idx) {
+  window.removeLaunchTypeByName = async function(typeName) {
     const session = getActiveSession();
     if (!session || customTypes.length <= 1) return;
     const paths = getDbPaths(session);
-    if (!await showAppConfirm(`Remover "${customTypes[idx].name}"?`)) return;
-    await set(ref(db, paths.typesPath), customTypes.filter((_, i) => i !== idx));
+    if (!await showAppConfirm(`Remover "${typeName}"?`)) return;
+    const next = sortTypesAlpha(customTypes.filter(t => t.name !== typeName));
+    await set(ref(db, paths.typesPath), next);
   };
 
   window.addCategoryItem = async function() {
@@ -2759,7 +2914,8 @@
     const input = document.getElementById('newCategoryName');
     const name = input.value.trim();
     if (!name) return;
-    await set(ref(db, paths.categoriesPath), [...customCategories, name].sort((a, b) => a.localeCompare(b, 'pt-BR')));
+    const next = sortStringsAlpha([...new Set([...customCategories, name])]);
+    await set(ref(db, paths.categoriesPath), next);
     input.value = '';
   };
 
@@ -2768,7 +2924,8 @@
     if (!session || customCategories.length <= 1) return;
     const paths = getDbPaths(session);
     if (!await showAppConfirm(`Remover "${catName}"?`)) return;
-    await set(ref(db, paths.categoriesPath), customCategories.filter(c => c !== catName));
+    const next = sortStringsAlpha(customCategories.filter(c => c !== catName));
+    await set(ref(db, paths.categoriesPath), next);
   };
 
   window.addPaymentMethodItem = async function() {
@@ -2778,7 +2935,8 @@
     const input = document.getElementById('newPaymentMethodName');
     const name = input.value.trim();
     if (!name) return;
-    await set(ref(db, paths.paymentMethodsPath), [...customPaymentMethods, name]);
+    const next = sortStringsAlpha([...new Set([...customPaymentMethods, name])]);
+    await set(ref(db, paths.paymentMethodsPath), next);
     input.value = '';
   };
 
@@ -2787,7 +2945,8 @@
     if (!session || payName === DEFAULT_PAYMENT_METHOD) return;
     const paths = getDbPaths(session);
     if (!await showAppConfirm(`Remover "${payName}"?`)) return;
-    await set(ref(db, paths.paymentMethodsPath), customPaymentMethods.filter(p => p !== payName));
+    const next = sortStringsAlpha(customPaymentMethods.filter(p => p !== payName));
+    await set(ref(db, paths.paymentMethodsPath), next);
   };
 
   // ================= CRUD DE LANÇAMENTOS =================
@@ -2796,14 +2955,17 @@
     const catSelect = document.getElementById('category');
     const paySelect = document.getElementById('paymentMethod');
 
-    typeSelect.innerHTML = customTypes.map(t => `<option value="${escapeHTML(t.name)}">${escapeHTML(t.name)}</option>`).join('');
+    const sortedTypes = sortTypesAlpha(customTypes);
+    const sortedCats = sortStringsAlpha(customCategories);
+    const sortedPays = sortStringsAlpha([...new Set([DEFAULT_PAYMENT_METHOD, ...customPaymentMethods])]);
+
+    typeSelect.innerHTML = sortedTypes.map(t => `<option value="${escapeHTML(t.name)}">${escapeHTML(t.name)}</option>`).join('');
     if (selectedType) typeSelect.value = selectedType;
 
-    catSelect.innerHTML = customCategories.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+    catSelect.innerHTML = sortedCats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
     if (selectedCategory) catSelect.value = selectedCategory;
 
-    const pays = [...new Set([DEFAULT_PAYMENT_METHOD, ...customPaymentMethods])];
-    paySelect.innerHTML = pays.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
+    paySelect.innerHTML = sortedPays.map(p => `<option value="${escapeHTML(p)}">${escapeHTML(p)}</option>`).join('');
     paySelect.value = normalizePaymentMethod(selectedPayment);
   }
 
@@ -2950,7 +3112,7 @@
     const rows = getAllRecords()
       .filter(r => (!start || r.dueDate >= start) && (!end || r.dueDate <= end))
       .filter(r => nature === 'all' || r.nature === nature)
-      .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || ptCollator.compare(a.desc || '', b.desc || ''));
 
     const credits = rows.filter(r => r.nature === 'credit').reduce((s, r) => s + Number(r.amount), 0);
     const debits = rows.filter(r => r.nature !== 'credit').reduce((s, r) => s + Number(r.amount), 0);
@@ -3135,7 +3297,7 @@
         }
         return true;
       })
-      .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || ptCollator.compare(a.desc || '', b.desc || ''));
 
     const credits = filtered.filter(b => b.nature === 'credit');
     const debits = filtered.filter(b => b.nature !== 'credit');
