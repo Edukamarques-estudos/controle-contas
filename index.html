@@ -378,6 +378,58 @@
       color: var(--warning);
     }
 
+    .month-counts-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .month-counts-label {
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .month-counts-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .count-action-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .count-btn-pay {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--debit-border);
+    }
+
+    .count-btn-receive {
+      background: var(--credit-bg);
+      color: var(--gain);
+      border-color: var(--credit-border);
+    }
+
+    .count-btn-all {
+      background: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
     .install-banner {
       background: linear-gradient(135deg, var(--surface), var(--primary-soft));
       border: 1.5px solid var(--primary);
@@ -864,6 +916,39 @@
       color: var(--danger);
       border-color: var(--danger);
     }
+
+    .month-weeks-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 2px;
+    }
+
+    .month-weeks-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .week-num-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+    }
+
+    .week-num-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    body.dark .week-num-btn.active { color: #0b0f17; }
 
     .filters-accordion-body {
       padding: 8px 11px 10px 11px;
@@ -1456,7 +1541,7 @@
 
     <div class="form-group" style="text-align:left; margin-bottom:0;">
       <label for="googleAccountInput">Ou informe o e-mail Google:</label>
-      <input type="email" id="googleAccountInput" placeholder="estudo.esm@gmail.com" />
+      <input type="email" id="googleAccountInput" placeholder="joao.maria@gmail.com" />
     </div>
     <button type="button" class="btn-primary" onclick="loginWithGoogleEmail()">Entrar</button>
   </div>
@@ -1497,6 +1582,21 @@
       <span id="syncStatusHome" class="home-sync-pill offline">Conectando...</span>
     </div>
 
+    <section class="month-counts-bar" aria-label="Quantidades do mês">
+      <span class="month-counts-label" id="homeMonthCountsLabel">Mês atual:</span>
+      <div class="month-counts-pills">
+        <button type="button" class="count-action-btn count-btn-pay" id="homeCountPayBtn" onclick="openMonthByType('a pagar')">
+          0 a pagar
+        </button>
+        <button type="button" class="count-action-btn count-btn-receive" id="homeCountReceiveBtn" onclick="openMonthByType('a receber')">
+          0 a receber
+        </button>
+        <button type="button" class="count-action-btn count-btn-all" id="homeCountTotalBtn" onclick="openMonthByType('')">
+          0 total
+        </button>
+      </div>
+    </section>
+
     <div class="install-banner" id="installAppBanner">
       <div class="install-banner-left">
         <span id="installBannerLogo" style="display:inline-flex; align-items:center; flex-shrink:0;"></span>
@@ -1513,8 +1613,8 @@
     <button type="button" class="menu-card card-financeiro" onclick="switchPage('financeiro')">
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
-        <span class="menu-card-desc">Controle unificado de <strong>contas, recebimentos, ganhos e despesas</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 101220260005</span>
+        <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260006</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1621,7 +1721,7 @@
         </section>
       </div>
 
-      <details class="filters-accordion" id="filtersAccordion" ontoggle="adjustFrozenPadding()">
+      <details class="filters-accordion" id="filtersAccordion" open ontoggle="adjustFrozenPadding()">
         <summary class="filters-accordion-header">
           <div class="filters-accordion-title">
             <span>Filtros</span>
@@ -1638,6 +1738,8 @@
         </summary>
 
         <div class="filters-accordion-body">
+          <div class="month-weeks-row" id="monthWeeksRow"></div>
+
           <div class="filter-row">
             <div class="period-pills">
               <button type="button" class="pill-btn active" id="pillMonth" onclick="setPeriodMode('month')">Mês</button>
@@ -1667,7 +1769,7 @@
                 Descrições (Todas) ▾
               </button>
               <div class="multi-panel" id="panelDesc" onclick="event.stopPropagation()">
-                <input type="text" class="multi-panel-search" id="searchMultiDesc" placeholder="Filtrar descrições..." oninput="filterMultiOptions('listDesc', this.value)" />
+                <input type="text" class="multi-panel-search" id="searchMultiDesc" placeholder="Ex: João, Maria..." oninput="filterMultiOptions('listDesc', this.value)" />
                 <div class="multi-options-list" id="listDesc"></div>
                 <div class="multi-panel-footer">
                   <button type="button" class="btn-outline btn-sm" onclick="clearMultiFilter('desc')">Limpar</button>
@@ -1719,7 +1821,7 @@
               type="text"
               id="searchFilter"
               class="search-input"
-              placeholder="Busca livre por texto ou obs..."
+              placeholder="Ex: João, Maria ou observação..."
               oninput="render()"
             />
           </div>
@@ -1744,14 +1846,13 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">101220260005</span>
+            <span class="version-pill">121220260006</span>
           </div>
           <ul class="changelog-list">
-            <li>Cartão com a cotação do Dólar (USD → BRL) exibido na tela inicial logo acima da temperatura.</li>
-            <li>Recibo em estilo cédula/papel-moeda inspirado na nota de R$ 50,00 (débitos) e dólar (créditos).</li>
-            <li>Instalação nativa como aplicativo no celular (Android) e computador (Windows) com botão na tela inicial.</li>
-            <li>Logo oficial do PagMemo fixado no app, com gorro especial de Papai Noel até 06/01/2027.</li>
-            <li>Todas as listas (tipos, categorias, formas de pagamento e itens na mesma data) organizadas em ordem alfabética.</li>
+            <li>Botões automáticos de cada semana do mês selecionado (1ª sem, 2ª sem, etc.) nos filtros.</li>
+            <li>Quantidades do mês exibidas na tela inicial (ex.: a pagar e a receber) com atalho direto ao clicar.</li>
+            <li>Tipos padronizados como "a pagar" e "a receber".</li>
+            <li>Proporção ajustada no ícone do app com gorro de Papai Noel até 06/01/2027.</li>
           </ul>
         </div>
       </div>
@@ -1761,12 +1862,12 @@
       <div class="adm-grid">
         <div class="adm-card">
           <h2>Tipos de Lançamento</h2>
-          <p>Cadastre tipos de crédito ou débito (ordenados alfabeticamente).</p>
+          <p>Tipos disponíveis: <strong>a pagar</strong> e <strong>a receber</strong>.</p>
           <div class="adm-inline-form">
-            <input type="text" id="newTypeName" placeholder="Nome do tipo..." />
+            <input type="text" id="newTypeName" placeholder="Ex: a pagar ou a receber..." />
             <select id="newTypeNature">
-              <option value="debit">Débito (-)</option>
-              <option value="credit">Crédito (+)</option>
+              <option value="debit">a pagar (-)</option>
+              <option value="credit">a receber (+)</option>
             </select>
             <button type="button" class="btn-primary" onclick="addLaunchType()">Adicionar</button>
           </div>
@@ -1777,7 +1878,7 @@
           <h2>Categorias</h2>
           <p>Organize os lançamentos por categoria (em ordem alfabética).</p>
           <div class="adm-inline-form">
-            <input type="text" id="newCategoryName" placeholder="Nome da categoria..." />
+            <input type="text" id="newCategoryName" placeholder="Ex: João, Maria, Casa..." />
             <button type="button" class="btn-primary" onclick="addCategoryItem()">Adicionar</button>
           </div>
           <div class="tag-cloud" id="admCategoriesList"></div>
@@ -1787,7 +1888,7 @@
           <h2>Formas de Pagamento</h2>
           <p>Cadastre formas de pagamento disponíveis (em ordem alfabética).</p>
           <div class="adm-inline-form">
-            <input type="text" id="newPaymentMethodName" placeholder="Nova forma de pagamento..." />
+            <input type="text" id="newPaymentMethodName" placeholder="Ex: Pix, Dinheiro, Boleto..." />
             <button type="button" class="btn-primary" onclick="addPaymentMethodItem()">Adicionar</button>
           </div>
           <div class="tag-cloud" id="admPaymentMethodsList"></div>
@@ -1857,8 +1958,8 @@
           <label for="reportNatureFilter">Natureza</label>
           <select id="reportNatureFilter" onchange="generateReport()">
             <option value="all">Todos</option>
-            <option value="credit">Somente Créditos (+)</option>
-            <option value="debit">Somente Débitos (-)</option>
+            <option value="credit">Somente a receber (+)</option>
+            <option value="debit">Somente a pagar (-)</option>
           </select>
         </div>
       </div>
@@ -1904,7 +2005,7 @@
 
       <div class="form-group">
         <label for="desc">Descrição *</label>
-        <input type="text" id="desc" list="descSuggestions" placeholder="Ex: Energia, Ganhos, Parcela..." required />
+        <input type="text" id="desc" list="descSuggestions" placeholder="Ex: João - Conta de Luz, Maria - Recebimento..." required />
         <datalist id="descSuggestions"></datalist>
       </div>
 
@@ -1937,7 +2038,7 @@
 
       <div class="form-group">
         <label for="notes">Observações (opcional)</label>
-        <textarea id="notes" placeholder="Detalhes adicionais..."></textarea>
+        <textarea id="notes" placeholder="Ex: Referente a João ou Maria..."></textarea>
       </div>
 
       <div class="modal-footer">
@@ -1966,7 +2067,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "101220260005";
+  const APP_VERSION = "121220260006";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
@@ -1982,7 +2083,7 @@
     return [...arr].sort((a, b) => ptCollator.compare(String(a?.name || ''), String(b?.name || '')));
   }
 
-  // ================= LOGO OFICIAL + GORRO DE PAPAI NOEL ATÉ 06/01/2027 =================
+  // ================= LOGO OFICIAL PROPORCIONAL + GORRO ATÉ 06/01/2027 =================
   function isSantaHatSeason() {
     const now = new Date();
     const santaEnd = new Date(2027, 0, 6, 23, 59, 59, 999);
@@ -1995,11 +2096,17 @@
       ? `<rect x="0" y="0" width="64" height="64" rx="14" fill="#1e293b" />`
       : '';
 
+    // Em ícones de app (Android/Windows), escalamos o conteúdo interno para 0.78 com centro em (32, 34)
+    // para que nenhuma ponta do gorro ou do saco encoste nas bordas arredondadas.
+    const innerTransform = forAppIcon
+      ? `translate(32, 34) scale(0.76) translate(-32, -32)`
+      : `translate(0, 0)`;
+
     const santaHatSvg = withSantaHat ? `
       <g>
-        <path d="M21 15 C22 5, 36 2, 48 9 C51 11, 52 15, 50 18 C46 13, 41 11, 37 14 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round" />
-        <circle cx="50.5" cy="18.5" r="3.6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
-        <rect x="19" y="13" width="23" height="5.5" rx="2.75" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+        <path d="M22 14 C23 5, 35 3, 45 9 C48 11, 49 14, 47 16 C43 12, 39 11, 35 13 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5" stroke-linejoin="round" />
+        <circle cx="47.5" cy="16.5" r="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+        <rect x="20" y="12.5" width="21" height="5" rx="2.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
       </g>
     ` : '';
 
@@ -2012,11 +2119,13 @@
           </linearGradient>
         </defs>
         ${bgRect}
-        <path d="M24 15h16l4-6H20l4 6z" fill="#047857" stroke="#064e3b" stroke-width="2" stroke-linejoin="round" />
-        <rect x="21" y="15" width="22" height="5" rx="2.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.8" />
-        <path d="M23 20c-7 5-13 12-13 22 0 10 8 17 22 17s22-7 22-17c0-10-6-17-13-22H23z" fill="url(#bagGradOfficial)" stroke="#064e3b" stroke-width="2.4" stroke-linejoin="round" />
-        <text x="32" y="47" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="24">$</text>
-        ${santaHatSvg}
+        <g transform="${innerTransform}">
+          <path d="M25 17h14l3.5-5h-21L25 17z" fill="#047857" stroke="#064e3b" stroke-width="1.8" stroke-linejoin="round" />
+          <rect x="22" y="17" width="20" height="4.5" rx="2.2" fill="#fbbf24" stroke="#92400e" stroke-width="1.6" />
+          <path d="M24 21.5c-6.5 4.5-11.5 11-11.5 19.5 0 9 7 15 19.5 15s19.5-6 19.5-15c0-8.5-5-15-11.5-19.5H24z" fill="url(#bagGradOfficial)" stroke="#064e3b" stroke-width="2.2" stroke-linejoin="round" />
+          <text x="32" y="46" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="22">$</text>
+          ${santaHatSvg}
+        </g>
       </svg>
     `;
   }
@@ -2062,7 +2171,7 @@
       id: "pagmemo-app",
       name: "PagMemo",
       short_name: "PagMemo",
-      description: "Controle financeiro pessoal de contas, ganhos e despesas.",
+      description: "Controle financeiro pessoal de contas a pagar e a receber.",
       start_url: window.location.href.split('#')[0],
       scope: "./",
       display: "standalone",
@@ -2146,17 +2255,17 @@
 
     if (isAndroid) {
       await showAppAlert(
-        'No Android (Chrome): toque nos 3 pontinhos (⋮) no canto superior direito e selecione "Instalar aplicativo" (ou "Adicionar à tela inicial"). O ícone oficial do PagMemo será instalado na tela e na lista de apps.',
+        'No Android (Chrome): toque nos 3 pontinhos (⋮) no canto superior direito e selecione "Instalar aplicativo" (ou "Adicionar à tela inicial").',
         'Instalar PagMemo no Celular'
       );
     } else if (isWindows) {
       await showAppAlert(
-        'No Windows (Chrome ou Edge): clique no ícone de computador/instalar na barra de endereço (canto direito) ou abra o menu (⋮) → "Instalar PagMemo".',
+        'No Windows (Chrome ou Edge): clique no ícone de instalar na barra de endereço ou abra o menu (⋮) → "Instalar PagMemo".',
         'Instalar PagMemo no Windows'
       );
     } else {
       await showAppAlert(
-        'Abra o menu do navegador e selecione "Instalar aplicativo" ou "Adicionar à tela de início" para instalar o PagMemo.',
+        'Abra o menu do navegador e selecione "Instalar aplicativo" ou "Adicionar à tela de início".',
         'Instalar PagMemo'
       );
     }
@@ -2223,15 +2332,13 @@
   const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
   const db = getDatabase(app);
 
+  // Somente "a pagar" e "a receber" como tipos padrão
   const DEFAULT_TYPES = sortTypesAlpha([
-    { id: 't_conta', name: 'Conta a Pagar', nature: 'debit' },
-    { id: 't_ganhos', name: 'Ganhos App', nature: 'credit' },
-    { id: 't_comb', name: 'Combustível', nature: 'debit' },
-    { id: 't_prev', name: 'Man. Preventiva', nature: 'debit' },
-    { id: 't_corr', name: 'Man. Corretiva', nature: 'debit' }
+    { id: 't_a_pagar', name: 'a pagar', nature: 'debit' },
+    { id: 't_a_receber', name: 'a receber', nature: 'credit' }
   ]);
 
-  const DEFAULT_CATEGORIES = sortStringsAlpha(["Casa / Moradia", "Contas Fixas", "Uber / 99 / Corridas", "Abastecimento", "Outros"]);
+  const DEFAULT_CATEGORIES = sortStringsAlpha(["Casa", "Contas Fixas", "João", "Maria", "Outros"]);
   const DEFAULT_PAYMENT_METHODS = sortStringsAlpha(["Não informado", "Pix", "Cartão de Crédito", "Cartão de Débito", "Dinheiro", "Boleto"]);
 
   let rawBuckets = { lancamentos: [], contasLegacy: [], carroLegacy: [] };
@@ -2288,6 +2395,17 @@
     dbListeners = [];
   }
 
+  function normalizeTypeLabel(rawType, nature) {
+    const lower = String(rawType || '').trim().toLowerCase();
+    if (lower === 'a receber' || lower.includes('ganho') || lower.includes('receb')) {
+      return 'a receber';
+    }
+    if (lower === 'a pagar' || lower.includes('conta') || lower.includes('pagar') || lower.includes('despesa')) {
+      return 'a pagar';
+    }
+    return nature === 'credit' ? 'a receber' : 'a pagar';
+  }
+
   function bindDatabase(session) {
     detachListeners();
     rawBuckets = { lancamentos: [], contasLegacy: [], carroLegacy: [] };
@@ -2328,8 +2446,19 @@
 
     dbListeners.push(onValue(ref(db, paths.typesPath), (snap) => {
       const val = snap.val();
-      const loaded = Array.isArray(val) && val.length ? val : (val && typeof val === 'object' ? Object.values(val) : [...DEFAULT_TYPES]);
-      customTypes = sortTypesAlpha(loaded);
+      if (val) {
+        const loaded = Array.isArray(val) ? val : Object.values(val);
+        const mapped = loaded.map(t => ({
+          id: t.id || ('t_' + normalizeTypeLabel(t.name, t.nature)),
+          name: normalizeTypeLabel(t.name, t.nature),
+          nature: normalizeTypeLabel(t.name, t.nature) === 'a receber' ? 'credit' : 'debit'
+        }));
+        const uniqueMap = new Map();
+        [...DEFAULT_TYPES, ...mapped].forEach(item => uniqueMap.set(item.name, item));
+        customTypes = sortTypesAlpha([...uniqueMap.values()]);
+      } else {
+        customTypes = [...DEFAULT_TYPES];
+      }
       renderAdmConfig();
       refreshMultiFilterOptions();
       if (currentPage === 'financeiro') render();
@@ -2393,7 +2522,7 @@
   window.loginWithGoogle = async function() {
     const typedEmail = document.getElementById('googleAccountInput').value.trim();
     const email = typedEmail || await showAppPrompt(
-      'Digite o e-mail da conta Google para acessar:',
+      'Digite o e-mail da conta Google para acessar (ex: joao.maria@gmail.com):',
       '',
       'Conta Google'
     );
@@ -2495,7 +2624,7 @@
         }
       }
     } catch {
-      // Tenta fonte reserva oficial (Frankfurter)
+      // Tenta fonte reserva
     }
 
     try {
@@ -2584,6 +2713,7 @@
   // ================= ESTADO DA APLICAÇÃO =================
   let currentPage = 'home';
   let periodMode = 'month';
+  let activeMonthWeekIndex = null; // 0 = 1ª sem, 1 = 2ª sem, etc.
   let highlightedBillId = null;
   let selectedDescs = new Set();
   let selectedTypes = new Set();
@@ -2617,6 +2747,38 @@
     return getTodayLocalStr().slice(0, 7);
   }
 
+  // Calcula as semanas de um mês (YYYY-MM), divididas por domingo-sábado dentro do mês
+  function getWeeksOfMonth(monthStr) {
+    if (!monthStr || !/^\d{4}-\d{2}$/.test(monthStr)) return [];
+    const [year, month] = monthStr.split('-').map(Number);
+    const daysInMonth = new Date(year, month, 0).getDate();
+    const weeks = [];
+    let day = 1;
+    let weekNum = 1;
+
+    while (day <= daysInMonth) {
+      const startDate = new Date(year, month - 1, day);
+      const dayOfWeek = startDate.getDay(); // 0 = dom ... 6 = sáb
+      const remainingInWeek = 6 - dayOfWeek;
+      const endDay = Math.min(daysInMonth, day + remainingInWeek);
+
+      const startStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const endStr = `${year}-${String(month).padStart(2, '0')}-${String(endDay).padStart(2, '0')}`;
+
+      weeks.push({
+        index: weekNum - 1,
+        label: `${weekNum}ª sem`,
+        start: startStr,
+        end: endStr,
+        rangeText: `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')} a ${String(endDay).padStart(2, '0')}/${String(month).padStart(2, '0')}`
+      });
+
+      day = endDay + 1;
+      weekNum++;
+    }
+    return weeks;
+  }
+
   monthFilter.value = getCurrentMonthStr();
 
   function normalizePaymentMethod(pm) {
@@ -2625,11 +2787,10 @@
   }
 
   function getNatureByTypeName(typeName) {
+    const norm = normalizeTypeLabel(typeName);
+    if (norm === 'a receber') return 'credit';
     const found = customTypes.find(t => t.name.toLowerCase() === String(typeName || '').toLowerCase());
     if (found) return found.nature;
-    if (String(typeName || '').toLowerCase().includes('ganho') || String(typeName || '').toLowerCase().includes('receb')) {
-      return 'credit';
-    }
     return 'debit';
   }
 
@@ -2638,36 +2799,72 @@
     const paths = getDbPaths(session);
 
     return [
-      ...rawBuckets.lancamentos.map(item => ({
-        ...item,
-        _source: paths.lancamentosPath,
-        launchType: item.launchType || 'Conta a Pagar',
-        nature: item.nature || getNatureByTypeName(item.launchType || 'Conta a Pagar'),
-        paymentMethod: normalizePaymentMethod(item.paymentMethod)
-      })),
+      ...rawBuckets.lancamentos.map(item => {
+        const nature = item.nature || getNatureByTypeName(item.launchType || 'a pagar');
+        return {
+          ...item,
+          _source: paths.lancamentosPath,
+          launchType: normalizeTypeLabel(item.launchType, nature),
+          nature,
+          paymentMethod: normalizePaymentMethod(item.paymentMethod)
+        };
+      }),
       ...(paths.includeLegacy ? rawBuckets.contasLegacy.map(item => ({
         ...item,
         _source: 'contas',
-        launchType: item.launchType || 'Conta a Pagar',
+        launchType: 'a pagar',
         nature: 'debit',
         paymentMethod: normalizePaymentMethod(item.paymentMethod)
       })) : []),
       ...(paths.includeLegacy ? rawBuckets.carroLegacy.map(item => {
-        const tName = item.maintType || item.launchType || 'Man. Preventiva';
+        const rawT = item.maintType || item.launchType || 'a pagar';
+        const nature = normalizeTypeLabel(rawT) === 'a receber' ? 'credit' : 'debit';
         return {
           ...item,
           _source: 'carro',
-          launchType: tName,
-          nature: tName === 'Ganhos App' ? 'credit' : getNatureByTypeName(tName),
+          launchType: nature === 'credit' ? 'a receber' : 'a pagar',
+          nature,
           paymentMethod: normalizePaymentMethod(item.paymentMethod)
         };
       }) : [])
     ];
   }
 
+  function updateHomeMonthCounts() {
+    const currentMonth = getCurrentMonthStr();
+    const [y, m] = currentMonth.split('-');
+    document.getElementById('homeMonthCountsLabel').textContent = `Movimentações (${m}/${y}):`;
+
+    const monthItems = getAllRecords().filter(r => r.dueDate && r.dueDate.startsWith(currentMonth));
+    const payCount = monthItems.filter(r => r.nature !== 'credit').length;
+    const receiveCount = monthItems.filter(r => r.nature === 'credit').length;
+    const totalCount = monthItems.length;
+
+    document.getElementById('homeCountPayBtn').textContent = `${payCount} a pagar`;
+    document.getElementById('homeCountReceiveBtn').textContent = `${receiveCount} a receber`;
+    document.getElementById('homeCountTotalBtn').textContent = `${totalCount} total`;
+  }
+
+  window.openMonthByType = function(typeName) {
+    const currentMonth = getCurrentMonthStr();
+    monthFilter.value = currentMonth;
+    activeMonthWeekIndex = null;
+    periodMode = 'month';
+    selectedDescs.clear();
+    selectedTypes.clear();
+    selectedCats.clear();
+    selectedPays.clear();
+    if (typeName) {
+      selectedTypes.add(typeName);
+    }
+    refreshMultiFilterOptions();
+    switchPage('financeiro');
+  };
+
   function onDataUpdated() {
     document.getElementById('countTotalRecords').textContent = getAllRecords().length;
     updateBellReminders();
+    updateHomeMonthCounts();
     refreshMultiFilterOptions();
     if (currentPage === 'financeiro') render();
   }
@@ -2690,6 +2887,7 @@
     document.getElementById('appScreens').classList.add('hidden');
     document.getElementById('btnNewItem').classList.add('hidden');
     updateBellReminders();
+    updateHomeMonthCounts();
     updateInstallBannerVisibility();
   };
 
@@ -2784,6 +2982,7 @@
     const source = decodeURIComponent(encodedSource);
     closeModal('remindersModal');
     highlightedBillId = `${source}:${billId}`;
+    activeMonthWeekIndex = null;
     selectedDescs.clear();
     selectedTypes.clear();
     selectedCats.clear();
@@ -2807,8 +3006,64 @@
     }, 120);
   };
 
-  // ================= FILTROS =================
+  // ================= FILTROS & SEMANAS DO MÊS =================
+  function renderMonthWeeksButtons() {
+    const container = document.getElementById('monthWeeksRow');
+    if (!container) return;
+
+    const targetMonth = monthFilter.value || getCurrentMonthStr();
+    const weeks = getWeeksOfMonth(targetMonth);
+
+    if (!weeks.length) {
+      container.innerHTML = '';
+      return;
+    }
+
+    container.innerHTML = `
+      <span class="month-weeks-label">Semanas:</span>
+      ${weeks.map(w => {
+        const isActive = periodMode === 'monthWeek' && activeMonthWeekIndex === w.index;
+        return `
+          <button
+            type="button"
+            class="week-num-btn ${isActive ? 'active' : ''}"
+            title="${w.rangeText}"
+            onclick="selectMonthWeek(${w.index})"
+          >${w.label}</button>
+        `;
+      }).join('')}
+    `;
+  }
+
+  window.selectMonthWeek = function(weekIndex) {
+    if (!monthFilter.value) {
+      monthFilter.value = getCurrentMonthStr();
+    }
+    if (periodMode === 'monthWeek' && activeMonthWeekIndex === weekIndex) {
+      activeMonthWeekIndex = null;
+      setPeriodMode('month');
+      return;
+    }
+    activeMonthWeekIndex = weekIndex;
+    periodMode = 'monthWeek';
+
+    document.getElementById('pillMonth').classList.remove('active');
+    document.getElementById('pillWeek').classList.remove('active');
+    document.getElementById('pillCustom').classList.remove('active');
+    document.getElementById('quickYesterday').classList.remove('active');
+    document.getElementById('quickToday').classList.remove('active');
+    document.getElementById('quickTomorrow').classList.remove('active');
+    document.getElementById('quickWeek').classList.remove('active');
+
+    document.getElementById('monthFilter').classList.remove('hidden');
+    document.getElementById('customRangeInputs').classList.add('hidden');
+
+    render();
+    adjustFrozenPadding();
+  };
+
   window.toggleQuickDay = function(mode) {
+    activeMonthWeekIndex = null;
     if (periodMode === mode) {
       if (!monthFilter.value) monthFilter.value = getCurrentMonthStr();
       setPeriodMode('month');
@@ -2818,6 +3073,9 @@
   };
 
   window.setPeriodMode = function(mode) {
+    if (mode !== 'monthWeek') {
+      activeMonthWeekIndex = null;
+    }
     periodMode = mode;
     document.getElementById('pillMonth').classList.toggle('active', mode === 'month');
     document.getElementById('pillWeek').classList.toggle('active', mode === 'week');
@@ -2828,10 +3086,12 @@
     document.getElementById('quickTomorrow').classList.toggle('active', mode === 'tomorrow');
     document.getElementById('quickWeek').classList.toggle('active', mode === 'week');
 
-    document.getElementById('monthFilter').classList.toggle('hidden', mode !== 'month');
+    document.getElementById('monthFilter').classList.toggle('hidden', mode !== 'month' && mode !== 'monthWeek');
     document.getElementById('customRangeInputs').classList.toggle('hidden', mode !== 'custom');
 
-    if (mode === 'month' && !monthFilter.value) monthFilter.value = getCurrentMonthStr();
+    if ((mode === 'month' || mode === 'monthWeek') && !monthFilter.value) {
+      monthFilter.value = getCurrentMonthStr();
+    }
     if (mode === 'custom') {
       const w = getCurrentWeekRange();
       if (!document.getElementById('customStart').value) document.getElementById('customStart').value = w.start;
@@ -2842,11 +3102,18 @@
   };
 
   window.onMonthInputChange = function() {
-    if (periodMode !== 'month') setPeriodMode('month');
-    else render();
+    if (periodMode === 'monthWeek') {
+      activeMonthWeekIndex = 0;
+    } else if (periodMode !== 'month') {
+      setPeriodMode('month');
+      return;
+    }
+    render();
+    adjustFrozenPadding();
   };
 
   window.resetAllFilters = function() {
+    activeMonthWeekIndex = null;
     selectedDescs.clear();
     selectedTypes.clear();
     selectedCats.clear();
@@ -2863,7 +3130,7 @@
   function refreshMultiFilterOptions() {
     const all = getAllRecords();
     const descs = sortStringsAlpha([...new Set(all.map(r => (r.desc || '').trim()).filter(Boolean))]);
-    const types = sortStringsAlpha([...new Set([...customTypes.map(t => t.name), ...all.map(r => r.launchType).filter(Boolean)])]);
+    const types = sortStringsAlpha([...new Set(["a pagar", "a receber", ...customTypes.map(t => t.name)])]);
     const cats = sortStringsAlpha([...new Set([...customCategories, ...all.map(r => r.category).filter(Boolean)])]);
     const pays = sortStringsAlpha([...new Set([...customPaymentMethods, ...all.map(r => normalizePaymentMethod(r.paymentMethod))])]);
 
@@ -2943,7 +3210,7 @@
     document.getElementById('admTypesList').innerHTML = sortedTypes.map((t) => `
       <span class="config-tag ${t.nature === 'credit' ? 'tag-credit' : 'tag-debit'}">
         ${t.nature === 'credit' ? '+' : '-'} ${escapeHTML(t.name)}
-        <button type="button" onclick="removeLaunchTypeByName('${escapeHTML(t.name).replace(/'/g, "\\'")}')">✕</button>
+        ${['a pagar', 'a receber'].includes(t.name) ? '' : `<button type="button" onclick="removeLaunchTypeByName('${escapeHTML(t.name).replace(/'/g, "\\'")}')">✕</button>`}
       </span>
     `).join('');
 
@@ -2967,17 +3234,19 @@
     if (!session) return;
     const paths = getDbPaths(session);
     const input = document.getElementById('newTypeName');
-    const name = input.value.trim();
     const nature = document.getElementById('newTypeNature').value;
-    if (!name) return;
-    const next = sortTypesAlpha([...customTypes, { id: 't_' + Date.now(), name, nature }]);
-    await set(ref(db, paths.typesPath), next);
+    const rawName = input.value.trim();
+    if (!rawName) return;
+    const name = normalizeTypeLabel(rawName, nature);
+    const map = new Map(customTypes.map(t => [t.name, t]));
+    map.set(name, { id: 't_' + name.replace(/\s+/g, '_'), name, nature: name === 'a receber' ? 'credit' : 'debit' });
+    await set(ref(db, paths.typesPath), sortTypesAlpha([...map.values()]));
     input.value = '';
   };
 
   window.removeLaunchTypeByName = async function(typeName) {
     const session = getActiveSession();
-    if (!session || customTypes.length <= 1) return;
+    if (!session || ['a pagar', 'a receber'].includes(typeName)) return;
     const paths = getDbPaths(session);
     if (!await showAppConfirm(`Remover "${typeName}"?`)) return;
     const next = sortTypesAlpha(customTypes.filter(t => t.name !== typeName));
@@ -3037,7 +3306,7 @@
     const sortedPays = sortStringsAlpha([...new Set([DEFAULT_PAYMENT_METHOD, ...customPaymentMethods])]);
 
     typeSelect.innerHTML = sortedTypes.map(t => `<option value="${escapeHTML(t.name)}">${escapeHTML(t.name)}</option>`).join('');
-    if (selectedType) typeSelect.value = selectedType;
+    typeSelect.value = selectedType ? normalizeTypeLabel(selectedType) : 'a pagar';
 
     catSelect.innerHTML = sortedCats.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
     if (selectedCategory) catSelect.value = selectedCategory;
@@ -3051,7 +3320,7 @@
     document.getElementById('editBillLegacySource').value = '';
     document.getElementById('modalTitle').textContent = 'Novo Lançamento';
     document.getElementById('billForm').reset();
-    populateFormSelects('', '', DEFAULT_PAYMENT_METHOD);
+    populateFormSelects('a pagar', '', DEFAULT_PAYMENT_METHOD);
     setAtmAmountValue(0);
     document.getElementById('dueDate').value = getTodayLocalStr();
     document.getElementById('formModal').classList.add('active');
@@ -3095,7 +3364,7 @@
     const editingId = document.getElementById('editBillId').value;
     const legacySource = document.getElementById('editBillLegacySource').value;
     const desc = document.getElementById('desc').value.trim();
-    const launchType = document.getElementById('launchType').value;
+    const launchType = normalizeTypeLabel(document.getElementById('launchType').value);
     const nature = getNatureByTypeName(launchType);
     const category = document.getElementById('category').value;
     const paymentMethod = normalizePaymentMethod(document.getElementById('paymentMethod').value);
@@ -3196,8 +3465,8 @@
 
     out.innerHTML = `
       <div class="report-summary-box">
-        <div><strong>Créditos:</strong> ${formatCurrency(credits)}</div>
-        <div><strong>Débitos:</strong> ${formatCurrency(debits)}</div>
+        <div><strong>A receber:</strong> ${formatCurrency(credits)}</div>
+        <div><strong>A pagar:</strong> ${formatCurrency(debits)}</div>
         <div><strong>Saldo:</strong> ${formatCurrency(credits - debits)}</div>
       </div>
       <table class="report-table">
@@ -3260,7 +3529,7 @@
           amountColor: '#17462b',
           textMain: '#132a1c',
           textMuted: '#3b5c47',
-          emblem: 'PAGMEMO • CRÉDITO',
+          emblem: 'PAGMEMO • A RECEBER',
           cornerMark: '50$'
         }
       : {
@@ -3273,7 +3542,7 @@
           amountColor: '#5c2d09',
           textMain: '#2e1807',
           textMuted: '#6e4726',
-          emblem: 'PAGMEMO • COMPROVANTE',
+          emblem: 'PAGMEMO • A PAGAR',
           cornerMark: '50'
         };
 
@@ -3420,11 +3689,12 @@
         if (Array.isArray(imported)) {
           imported.forEach((item, idx) => {
             const id = item.id ? String(item.id) : `${Date.now()}_${idx}`;
+            const nature = item.nature || getNatureByTypeName(item.launchType || 'a pagar');
             updates[id] = {
               id,
               desc: String(item.desc || '').trim(),
-              launchType: item.launchType || 'Conta a Pagar',
-              nature: item.nature || getNatureByTypeName(item.launchType || 'Conta a Pagar'),
+              launchType: normalizeTypeLabel(item.launchType, nature),
+              nature,
               category: item.category || 'Outros',
               paymentMethod: normalizePaymentMethod(item.paymentMethod),
               amount: parseFloat(item.amount) || 0,
@@ -3474,6 +3744,7 @@
 
   window.render = function() {
     if (currentPage !== 'financeiro') return;
+    renderMonthWeeksButtons();
     adjustFrozenPadding();
 
     const todayStr = getTodayLocalStr();
@@ -3481,6 +3752,11 @@
     const tomorrowStr = addDaysToStr(todayStr, 1);
     const weekRange = getCurrentWeekRange();
     const selectedMonth = monthFilter.value;
+    const monthWeeks = getWeeksOfMonth(selectedMonth);
+    const chosenMonthWeek = (periodMode === 'monthWeek' && activeMonthWeekIndex !== null)
+      ? monthWeeks[activeMonthWeekIndex] || null
+      : null;
+
     const statusFilter = document.getElementById('statusFilter').value;
     const searchQuery = normalizeText(document.getElementById('searchFilter').value.trim());
     const customStart = document.getElementById('customStart').value;
@@ -3491,6 +3767,7 @@
       periodMode === 'today' ? 'Hoje' :
       periodMode === 'tomorrow' ? 'Amanhã' :
       periodMode === 'week' ? 'Semana' :
+      periodMode === 'monthWeek' && chosenMonthWeek ? `${chosenMonthWeek.label} (${selectedMonth ? selectedMonth.split('-').reverse().join('/') : ''})` :
       periodMode === 'custom' ? 'Período livre' :
       periodMode === 'all' ? 'Todos' : (selectedMonth ? selectedMonth.split('-').reverse().join('/') : 'Todos');
 
@@ -3502,19 +3779,23 @@
         if (periodMode === 'today') return b.dueDate === todayStr;
         if (periodMode === 'tomorrow') return b.dueDate === tomorrowStr;
         if (periodMode === 'week') return b.dueDate >= weekRange.start && b.dueDate <= weekRange.end;
+        if (periodMode === 'monthWeek' && chosenMonthWeek) {
+          return b.dueDate >= chosenMonthWeek.start && b.dueDate <= chosenMonthWeek.end;
+        }
         if (periodMode === 'custom') return (!customStart || b.dueDate >= customStart) && (!customEnd || b.dueDate <= customEnd);
         return !selectedMonth || b.dueDate.startsWith(selectedMonth);
       })
       .filter(b => {
         const pay = normalizePaymentMethod(b.paymentMethod);
+        const normType = normalizeTypeLabel(b.launchType, b.nature);
         if (statusFilter === 'pending' && b.paid) return false;
         if (statusFilter === 'paid' && !b.paid) return false;
         if (selectedDescs.size && !selectedDescs.has((b.desc || '').trim())) return false;
-        if (selectedTypes.size && !selectedTypes.has(b.launchType)) return false;
+        if (selectedTypes.size && !selectedTypes.has(normType)) return false;
         if (selectedCats.size && !selectedCats.has(b.category)) return false;
         if (selectedPays.size && !selectedPays.has(pay)) return false;
         if (searchQuery) {
-          const hay = normalizeText(`${b.desc} ${b.notes} ${b.launchType} ${b.category} ${pay}`);
+          const hay = normalizeText(`${b.desc} ${b.notes} ${normType} ${b.category} ${pay}`);
           if (!hay.includes(searchQuery)) return false;
         }
         return true;
@@ -3529,7 +3810,7 @@
     const net = totalCredits - totalDebits;
 
     document.getElementById('card1Value').textContent = formatCurrency(totalCredits);
-    document.getElementById('card1Sub').textContent = credits.length ? `${credits.length} entrada(s)` : '\u00A0';
+    document.getElementById('card1Sub').textContent = credits.length ? `${credits.length} a receber` : '\u00A0';
     document.getElementById('card2Value').textContent = formatCurrency(totalDebits);
     document.getElementById('card2Sub').textContent = pendingDebits > 0 ? `A pagar: ${formatCurrency(pendingDebits)}` : 'Tudo pago';
 
@@ -3549,11 +3830,12 @@
       const isCredit = bill.nature === 'credit';
       const isOverdue = !bill.paid && bill.dueDate < todayStr;
       const pay = normalizePaymentMethod(bill.paymentMethod);
+      const typeLabel = normalizeTypeLabel(bill.launchType, bill.nature);
 
       let stateClass = 'state-open';
       let amountClass = 'amt-open';
       let statusBadge = `<span class="badge badge-pending">EM ABERTO</span>`;
-      let secondaryTypeBadge = `<span class="badge ${isCredit ? 'badge-type-credit' : 'badge-type-debit'}">${escapeHTML(bill.launchType)}</span>`;
+      let secondaryTypeBadge = `<span class="badge ${isCredit ? 'badge-type-credit' : 'badge-type-debit'}">${escapeHTML(typeLabel)}</span>`;
 
       if (bill.paid) {
         stateClass = 'state-paid';
@@ -3601,6 +3883,7 @@
     }).join('');
   };
 
+  renderMonthWeeksButtons();
   applySessionScreen();
 </script>
 </body>
