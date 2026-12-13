@@ -121,6 +121,59 @@
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
+    /* ================= TEMA 3: GRAFITE ================= */
+    body.theme-grafite {
+      --bg: #121212;
+      --surface: #252726;
+      --header-home: #1c1d1c;
+      --header-home-text: #f3f4f6;
+      --card-contas: #2563eb;
+      --card-new: #7c3aed;
+
+      --card-paid-bg: #1c2c25;
+      --card-paid-accent: #22c55e;
+      --card-paid-text: #4ade80;
+
+      --card-open-bg: #2e2518;
+      --card-open-accent: #e06d1b;
+      --card-open-text: #f59e0b;
+
+      --card-overdue-bg: #2e191a;
+      --card-overdue-accent: #e03e3e;
+      --card-overdue-text: #f87171;
+
+      --card-credit-bg: #1a2926;
+      --card-credit-accent: #38bdf8;
+      --card-credit-text: #4ade80;
+
+      --notes-bg: #323433;
+      --notes-text: #cbd5e1;
+      --primary: #e03e3e;
+      --primary-hover: #ef4444;
+      --primary-soft: #2e2f2e;
+      --primary-text: #f3f4f6;
+      --success: #22c55e;
+      --success-bg: #192b22;
+      --whatsapp: #4ade80;
+      --whatsapp-bg: #192b22;
+      --warning: #e06d1b;
+      --warning-bg: #2e2518;
+      --warning-border: #4b3820;
+      --danger: #e03e3e;
+      --danger-bg: #2e191a;
+      --edit: #9ca3af;
+      --edit-bg: #323433;
+      --gain: #38bdf8;
+      --credit-bg: #1a2926;
+      --credit-border: #2b3d39;
+      --debit-bg: #2e191a;
+      --debit-border: #4b2628;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #3a3c3b;
+      --shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -1599,7 +1652,7 @@
       </div>
 
       <div class="home-right">
-        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">🌙</button>
+        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema Claro / Escuro / Grafite" aria-label="Alternar tema">🌙</button>
 
         <button type="button" class="icon-btn-header" onclick="openRemindersModal()" title="Lembretes e Vencimentos" aria-label="Lembretes">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -1955,7 +2008,7 @@
     <button type="button" class="drawer-item" onclick="closeDrawer(); switchPage('new');">✨ NEW • Novidades</button>
     <button type="button" class="drawer-item" onclick="openReportModal()">🖨️ Relatórios Periódicos</button>
     <button type="button" class="drawer-item" onclick="closeDrawer(); openRemindersModal();">🔔 Lembretes de Vencimento</button>
-    <button type="button" class="drawer-item" onclick="closeDrawer(); toggleTheme();">🌓 Alternar Claro / Escuro</button>
+    <button type="button" class="drawer-item" onclick="closeDrawer(); toggleTheme();">🌓 Alternar Claro / Escuro / Grafite</button>
     <button type="button" class="drawer-item" id="drawerInstallBtn" onclick="closeDrawer(); triggerInstallApp();">📲 Instalar Aplicativo</button>
   </aside>
 </div>
@@ -2636,21 +2689,25 @@
     return openSystemDialog({ title, message, showCancel: true, showInput: true, defaultValue });
   }
 
-  // ================= TEMA CLARO / ESCURO =================
+  // ================= TEMA CLARO / ESCURO / GRAFITE =================
   const themeToggleBtn = document.getElementById('themeToggle');
 
   function applyTheme(theme) {
     const isDark = theme === 'dark';
+    const isGrafite = theme === 'grafite';
     document.body.classList.toggle('dark', isDark);
+    document.body.classList.toggle('theme-grafite', isGrafite);
     if (themeToggleBtn) {
-      themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+      themeToggleBtn.textContent = isDark ? '☀️' : (isGrafite ? '🪨' : '🌙');
     }
   }
 
-  applyTheme(localStorage.getItem('contas_theme') === 'dark' ? 'dark' : 'light');
+  const savedTheme = localStorage.getItem('contas_theme');
+  applyTheme(savedTheme === 'dark' || savedTheme === 'grafite' ? savedTheme : 'light');
 
   window.toggleTheme = function() {
-    const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+    const current = localStorage.getItem('contas_theme');
+    const next = current === 'light' || !current ? 'dark' : (current === 'dark' ? 'grafite' : 'light');
     localStorage.setItem('contas_theme', next);
     applyTheme(next);
   };
