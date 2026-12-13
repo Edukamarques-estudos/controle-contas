@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PagMemo" />
   <title>PagMemo</title>
-  <link rel="manifest" href="./manifest.json" />
-  <link id="faviconLink" rel="icon" type="image/png" href="./icon-192.png" />
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="./icon-192.png" />
+  <link id="pwaManifestLink" rel="manifest" href="" />
+  <link id="faviconLink" rel="icon" type="image/png" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
 
   <style>
     /* ================= TEMA 1: CLARO ================= */
@@ -196,7 +196,7 @@
 
     .hidden { display: none !important; }
 
-    /* ================= TELA DE LOGIN GOOGLE ================= */
+    /* ================= TELA DE LOGIN (E-MAIL E SENHA) ================= */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -236,26 +236,14 @@
       color: var(--muted);
     }
 
-    .btn-google-login {
-      width: 100%;
-      background: #ffffff;
-      color: #111827;
-      border: 1px solid #cbd5e1;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
-
-    body.dark .btn-google-login {
-      background: #1e293b;
-      color: #f8fafc;
-      border-color: #334155;
-    }
-
-    .btn-google-login:hover {
-      filter: brightness(0.97);
+    .auth-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
     }
 
     /* ================= TELA INICIAL (HOME) ================= */
@@ -1520,31 +1508,40 @@
 </head>
 <body>
 
-<!-- ==================== TELA DE LOGIN GOOGLE ==================== -->
+<!-- ==================== TELA DE LOGIN (E-MAIL E SENHA) ==================== -->
 <div id="loginScreen">
-  <div class="login-card">
+  <form class="login-card" id="loginForm" onsubmit="handleCredentialsSubmit(event)">
     <div class="login-brand-row">
       <span id="loginBagIcon"></span>
       <h1>PagMemo</h1>
     </div>
-    <p>Entre com sua conta Google para acessar seu espaço individual no PagMemo.</p>
-
-    <button type="button" class="btn-google-login" onclick="loginWithGoogle()">
-      <svg width="18" height="18" viewBox="0 0 24 24">
-        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-        <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-      </svg>
-      Entrar com Conta Google
-    </button>
+    <p id="loginSubtitle">Entre com seu e-mail e senha para acessar seu espaço individual.</p>
 
     <div class="form-group" style="text-align:left; margin-bottom:0;">
-      <label for="googleAccountInput">Ou informe o e-mail Google:</label>
-      <input type="email" id="googleAccountInput" placeholder="joao.maria@gmail.com" />
+      <label for="loginEmailInput">E-mail</label>
+      <input type="email" id="loginEmailInput" placeholder="seu.email@exemplo.com" autocomplete="username" required />
     </div>
-    <button type="button" class="btn-primary" onclick="loginWithGoogleEmail()">Entrar</button>
-  </div>
+
+    <div class="form-group" style="text-align:left; margin-bottom:0;">
+      <label for="loginPasswordInput">Senha</label>
+      <input type="password" id="loginPasswordInput" placeholder="Digite sua senha (mín. 6 caracteres)" autocomplete="current-password" minlength="6" required />
+    </div>
+
+    <div class="form-group hidden" id="confirmPasswordGroup" style="text-align:left; margin-bottom:0;">
+      <label for="confirmPasswordInput">Confirmar senha</label>
+      <input type="password" id="confirmPasswordInput" placeholder="Repita a senha" autocomplete="new-password" minlength="6" />
+    </div>
+
+    <button type="submit" class="btn-primary" id="loginSubmitBtn">Entrar</button>
+
+    <button type="button" class="btn-outline" id="toggleAuthModeBtn" onclick="toggleAuthMode()">
+      Novo usuário? Criar senha
+    </button>
+
+    <div class="auth-hint">
+      <strong>Como funciona:</strong> usuários novos definem uma senha no primeiro acesso e, nos próximos logins, entram com e-mail e senha.
+    </div>
+  </form>
 </div>
 
 <!-- ==================== TELA INICIAL (HOME) ==================== -->
@@ -1583,7 +1580,7 @@
     </div>
 
     <section class="month-counts-bar" aria-label="Quantidades do mês">
-      <span class="month-counts-label" id="homeMonthCountsLabel">Movimentações:</span>
+      <span class="month-counts-label" id="homeMonthCountsLabel">Mês atual:</span>
       <div class="month-counts-pills">
         <button type="button" class="count-action-btn count-btn-pay" id="homeCountPayBtn" onclick="openMonthByType('a pagar')">
           0 a pagar
@@ -1849,10 +1846,11 @@
             <span class="version-pill">121220260006</span>
           </div>
           <ul class="changelog-list">
-            <li>Manifesto externo (<code>manifest.json</code>) e Service Worker (<code>sw.js</code>) prontos para GitHub Pages e PWABuilder.</li>
+            <li>Login e senha obrigatórios para novos usuários e acessos individuais.</li>
             <li>Botões automáticos de cada semana do mês selecionado (1ª sem, 2ª sem, etc.) nos filtros.</li>
             <li>Quantidades do mês exibidas na tela inicial (ex.: a pagar e a receber) com atalho direto ao clicar.</li>
             <li>Tipos padronizados como "a pagar" e "a receber".</li>
+            <li>Proporção ajustada no ícone do app com gorro de Papai Noel até 06/01/2027.</li>
           </ul>
         </div>
       </div>
@@ -2065,7 +2063,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getDatabase, ref, get, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
   const APP_VERSION = "121220260006";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
@@ -2128,16 +2126,90 @@
     `;
   }
 
+  function renderSvgToPngDataUrl(svgString, size) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        resolve("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString));
+      };
+      img.src = url;
+    });
+  }
+
   document.getElementById('loginBagIcon').innerHTML = buildOfficialLogoSvg(40, false);
   document.getElementById('homeBagIcon').innerHTML = buildOfficialLogoSvg(30, false);
   document.getElementById('installBannerLogo').innerHTML = buildOfficialLogoSvg(34, true);
 
-  // ================= SERVICE WORKER REAL (./sw.js) =================
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+  // ================= PWA REAL (ANDROID WEBAPK + WINDOWS APP) =================
+  async function setupPwaAssetsAndServiceWorker() {
+    const appIconSvg = buildOfficialLogoSvg(512, true);
+    const [icon192Png, icon512Png] = await Promise.all([
+      renderSvgToPngDataUrl(appIconSvg, 192),
+      renderSvgToPngDataUrl(appIconSvg, 512)
+    ]);
+
+    document.getElementById('faviconLink').href = icon192Png;
+    document.getElementById('appleTouchIconLink').href = icon192Png;
+
+    const manifestObj = {
+      id: "pagmemo-app",
+      name: "PagMemo",
+      short_name: "PagMemo",
+      description: "Controle financeiro pessoal de contas a pagar e a receber.",
+      start_url: window.location.href.split('#')[0],
+      scope: "./",
+      display: "standalone",
+      orientation: "portrait",
+      background_color: "#0b0f17",
+      theme_color: "#1e293b",
+      icons: [
+        { src: icon192Png, sizes: "192x192", type: "image/png", purpose: "any" },
+        { src: icon512Png, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+      ]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+    document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifestBlob);
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      const swCode = `
+        const CACHE_NAME = 'pagmemo-v-${APP_VERSION}';
+        self.addEventListener('install', (event) => {
+          self.skipWaiting();
+        });
+        self.addEventListener('activate', (event) => {
+          event.waitUntil(self.clients.claim());
+        });
+        self.addEventListener('fetch', (event) => {
+          if (event.request.method !== 'GET') return;
+          event.respondWith(
+            fetch(event.request).catch(() => caches.match(event.request))
+          );
+        });
+      `;
+      try {
+        const swBlob = new Blob([swCode], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        await navigator.serviceWorker.register(swUrl);
+      } catch {
+        // Ignora caso o navegador bloqueie SW via blob URL
+      }
+    }
   }
+
+  setupPwaAssetsAndServiceWorker();
 
   let deferredInstallPrompt = null;
 
@@ -2179,8 +2251,8 @@
 
     if (isAndroid) {
       await showAppAlert(
-        'No Android (Chrome): toque nos 3 pontinhos (⋮) e selecione "Instalar aplicativo". Para gerar o arquivo .APK e instalar direto, use o PWABuilder com a URL do seu GitHub Pages.',
-        'Instalar PagMemo no Android'
+        'No Android (Chrome): toque nos 3 pontinhos (⋮) no canto superior direito e selecione "Instalar aplicativo" (ou "Adicionar à tela inicial").',
+        'Instalar PagMemo no Celular'
       );
     } else if (isWindows) {
       await showAppAlert(
@@ -2189,7 +2261,7 @@
       );
     } else {
       await showAppAlert(
-        'Abra o menu do navegador e selecione "Instalar aplicativo".',
+        'Abra o menu do navegador e selecione "Instalar aplicativo" ou "Adicionar à tela de início".',
         'Instalar PagMemo'
       );
     }
@@ -2269,10 +2341,11 @@
   let customCategories = [...DEFAULT_CATEGORIES];
   let customPaymentMethods = [...DEFAULT_PAYMENT_METHODS];
   let dbListeners = [];
+  let isRegisterMode = false;
 
   function isOwnerAccount(emailOrInput) {
     const clean = String(emailOrInput || '').trim().toLowerCase();
-    return clean === OWNER_EMAIL || clean === 'estudo.esm';
+    return clean === OWNER_EMAIL;
   }
 
   function buildUserKey(emailOrInput) {
@@ -2281,9 +2354,98 @@
     return clean.replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'usuario';
   }
 
+  async function hashPassword(password, userKey) {
+    const payload = `${userKey}:${password}`;
+    if (window.crypto && window.crypto.subtle) {
+      const encoded = new TextEncoder().encode(payload);
+      const digest = await window.crypto.subtle.digest('SHA-256', encoded);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    return btoa(unescape(encodeURIComponent(payload)));
+  }
+
+  function getLocalCredentialsMap() {
+    try {
+      return JSON.parse(localStorage.getItem('pagmemo_auth_users') || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  function saveLocalCredentialsMap(mapObj) {
+    localStorage.setItem('pagmemo_auth_users', JSON.stringify(mapObj));
+  }
+
+  async function readStoredCredential(userKey) {
+    const localMap = getLocalCredentialsMap();
+    if (localMap[userKey]) {
+      return localMap[userKey];
+    }
+    try {
+      const snap = await get(ref(db, `authUsers/${userKey}`));
+      if (snap.exists()) {
+        const val = snap.val();
+        localMap[userKey] = val;
+        saveLocalCredentialsMap(localMap);
+        return val;
+      }
+    } catch {
+      // Caso falhe leitura remota, segue apenas com local
+    }
+    return null;
+  }
+
+  async function writeStoredCredential(userKey, email, passwordHash) {
+    const record = {
+      email,
+      passwordHash,
+      updatedAt: new Date().toISOString()
+    };
+    const localMap = getLocalCredentialsMap();
+    localMap[userKey] = record;
+    saveLocalCredentialsMap(localMap);
+
+    try {
+      await set(ref(db, `authUsers/${userKey}`), record);
+    } catch {
+      // Se regras do Firebase bloquearem authUsers, mantém registro local do navegador
+    }
+  }
+
+  function setAuthMode(registerMode) {
+    isRegisterMode = Boolean(registerMode);
+    const subtitleEl = document.getElementById('loginSubtitle');
+    const confirmGroup = document.getElementById('confirmPasswordGroup');
+    const confirmInput = document.getElementById('confirmPasswordInput');
+    const passwordInput = document.getElementById('loginPasswordInput');
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    const toggleBtn = document.getElementById('toggleAuthModeBtn');
+
+    if (isRegisterMode) {
+      subtitleEl.textContent = 'Crie seu acesso definindo um e-mail e uma senha.';
+      confirmGroup.classList.remove('hidden');
+      confirmInput.required = true;
+      passwordInput.autocomplete = 'new-password';
+      submitBtn.textContent = 'Cadastrar e Entrar';
+      toggleBtn.textContent = 'Já tenho senha? Entrar';
+    } else {
+      subtitleEl.textContent = 'Entre com seu e-mail e senha para acessar seu espaço individual.';
+      confirmGroup.classList.add('hidden');
+      confirmInput.required = false;
+      confirmInput.value = '';
+      passwordInput.autocomplete = 'current-password';
+      submitBtn.textContent = 'Entrar';
+      toggleBtn.textContent = 'Novo usuário? Criar senha';
+    }
+  }
+
+  window.toggleAuthMode = function() {
+    setAuthMode(!isRegisterMode);
+  };
+
   function getActiveSession() {
-    const raw = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
-    if (!raw || !raw.email) return null;
+    const raw = JSON.parse(sessionStorage.getItem('pagmemo_session') || 'null');
+    if (!raw || !raw.email || !raw.authenticated) return null;
     return {
       ...raw,
       isOwner: isOwnerAccount(raw.email),
@@ -2430,40 +2592,80 @@
     loadLocalWeather();
   }
 
-  function saveUserSession(rawInput) {
-    const clean = String(rawInput || '').trim().toLowerCase();
-    const email = clean.includes('@') ? clean : `${clean}@gmail.com`;
-    const userKey = buildUserKey(email);
-    localStorage.setItem('pagmemo_session', JSON.stringify({
-      provider: 'google',
+  function startSession(email, userKey) {
+    sessionStorage.setItem('pagmemo_session', JSON.stringify({
+      provider: 'email_password',
       email,
-      userKey
+      userKey,
+      authenticated: true
     }));
+    document.getElementById('loginPasswordInput').value = '';
+    document.getElementById('confirmPasswordInput').value = '';
+    setAuthMode(false);
     applySessionScreen();
   }
 
-  window.loginWithGoogle = async function() {
-    const typedEmail = document.getElementById('googleAccountInput').value.trim();
-    const email = typedEmail || await showAppPrompt(
-      'Digite o e-mail da conta Google para acessar (ex: joao.maria@gmail.com):',
-      '',
-      'Conta Google'
-    );
-    if (!email || !email.trim()) return;
-    saveUserSession(email.trim());
-  };
+  window.handleCredentialsSubmit = async function(event) {
+    event.preventDefault();
+    const emailInput = document.getElementById('loginEmailInput');
+    const passwordInput = document.getElementById('loginPasswordInput');
+    const confirmInput = document.getElementById('confirmPasswordInput');
 
-  window.loginWithGoogleEmail = async function() {
-    const email = document.getElementById('googleAccountInput').value.trim();
-    if (!email) {
-      await showAppAlert('Informe um e-mail Google para continuar.');
+    const email = String(emailInput.value || '').trim().toLowerCase();
+    const password = String(passwordInput.value || '');
+
+    if (!email || !email.includes('@')) {
+      await showAppAlert('Informe um e-mail válido para entrar.');
       return;
     }
-    saveUserSession(email);
+    if (password.length < 6) {
+      await showAppAlert('A senha deve ter pelo menos 6 caracteres.');
+      return;
+    }
+
+    const userKey = buildUserKey(email);
+    const hashed = await hashPassword(password, userKey);
+    const existing = await readStoredCredential(userKey);
+
+    if (isRegisterMode) {
+      if (password !== String(confirmInput.value || '')) {
+        await showAppAlert('As senhas não conferem. Digite a mesma senha nos dois campos.');
+        return;
+      }
+      if (existing) {
+        await showAppAlert('Este e-mail já possui senha cadastrada. Use "Entrar" com sua senha.');
+        setAuthMode(false);
+        return;
+      }
+      await writeStoredCredential(userKey, email, hashed);
+      startSession(email, userKey);
+      return;
+    }
+
+    if (!existing) {
+      const createNow = await showAppConfirm(
+        `Usuário novo (${email}) ainda não tem senha cadastrada. Deseja cadastrar esta senha agora e entrar?`,
+        'Novo Usuário'
+      );
+      if (!createNow) return;
+      await writeStoredCredential(userKey, email, hashed);
+      startSession(email, userKey);
+      return;
+    }
+
+    if (existing.passwordHash !== hashed) {
+      await showAppAlert('E-mail ou senha incorretos.');
+      return;
+    }
+
+    startSession(email, userKey);
   };
 
   window.logoutToLogin = function() {
-    localStorage.removeItem('pagmemo_session');
+    sessionStorage.removeItem('pagmemo_session');
+    document.getElementById('loginPasswordInput').value = '';
+    document.getElementById('confirmPasswordInput').value = '';
+    setAuthMode(false);
     applySessionScreen();
   };
 
@@ -2505,10 +2707,6 @@
     return openSystemDialog({ title, message, showCancel: true });
   }
 
-  function showAppPrompt(message, defaultValue = '', title = 'Informar') {
-    return openSystemDialog({ title, message, showCancel: true, showInput: true, defaultValue });
-  }
-
   // ================= TEMA CLARO / ESCURO =================
   const themeToggleBtn = document.getElementById('themeToggle');
 
@@ -2528,7 +2726,7 @@
     applyTheme(next);
   };
 
-  // ================= COTAÇÃO DO DÓLAR =================
+  // ================= COTAÇÃO DO DÓLAR (GRATUITO, SEM CHAVE DE API) =================
   async function loadDollarRate() {
     const valueEl = document.getElementById('dollarValue');
     const subEl = document.getElementById('dollarSub');
@@ -2569,7 +2767,7 @@
     subEl.textContent = 'Cotação indisponível no momento';
   }
 
-  // ================= CLIMA =================
+  // ================= CLIMA GRATUITO (OPEN-METEO + NOMINATIM) =================
   function weatherCodeInfo(code) {
     if (code === 0) return { icon: '☀️', text: 'Céu limpo' };
     if ([1, 2].includes(code)) return { icon: '⛅', text: 'Parcialmente nublado' };
@@ -3123,7 +3321,7 @@
   window.closeAllMultiPanels = () => document.querySelectorAll('.multi-panel').forEach(p => p.classList.remove('open'));
   document.addEventListener('click', () => closeAllMultiPanels());
 
-  // ================= ADM =================
+  // ================= ADM (TUDO EM ORDEM ALFABÉTICA) =================
   function renderAdmConfig() {
     const sortedTypes = sortTypesAlpha(customTypes);
     const sortedCats = sortStringsAlpha(customCategories);
