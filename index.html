@@ -272,6 +272,7 @@
       padding: 7px 10px;
       border-radius: 8px;
       text-align: left;
+      word-break: break-word;
     }
 
     /* ================= TELA INICIAL (HOME) ================= */
@@ -2315,10 +2316,32 @@
     return clean.replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'usuario';
   }
 
+  function fallbackHash(str) {
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    const text = String(str || '');
+    for (let i = 0; i < text.length; i++) {
+      const ch = text.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 0x01000193);
+      h2 ^= ch + i;
+      h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return `fb_${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+  }
+
   async function hashPassword(password) {
-    const enc = new TextEncoder().encode(String(password || ''));
-    const buf = await crypto.subtle.digest('SHA-256', enc);
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    const raw = String(password || '');
+    try {
+      if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+        const enc = new TextEncoder().encode(raw);
+        const buf = await crypto.subtle.digest('SHA-256', enc);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+    } catch {
+      // Usa fallback compatível caso crypto.subtle esteja indisponível
+    }
+    return fallbackHash(raw);
   }
 
   function getActiveSession() {
@@ -2559,8 +2582,9 @@
       document.getElementById('googlePasswordInput').value = '';
       document.getElementById('googleConfirmPasswordInput').value = '';
       applySessionScreen();
-    } catch {
-      setAuthError('Não foi possível validar o login no banco agora. Verifique a conexão.');
+    } catch (err) {
+      const detail = err?.code || err?.message || 'falha de comunicação com o banco';
+      setAuthError(`Erro ao acessar o banco (${detail}). Confira sua conexão ou as regras do Firebase.`);
     }
   };
 
