@@ -9,9 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PagMemo" />
   <title>PagMemo</title>
-  <link id="pwaManifestLink" rel="manifest" href="" />
-  <link id="faviconLink" rel="icon" type="image/png" href="" />
-  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
+  <link rel="manifest" href="./manifest.json" />
+  <link id="faviconLink" rel="icon" type="image/png" href="./icon-192.png" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="./icon-192.png" />
 
   <style>
     /* ================= TEMA 1: CLARO ================= */
@@ -121,60 +121,6 @@
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
-    /* ================= TEMA 3: GRAFITE & RUBI (CORPO NEUTRO + FAIXA LATERAL) ================= */
-    body.ruby {
-      --bg: #121212;
-      --surface: #222222;
-      --header-home: #181818;
-      --header-home-text: #f5f5f5;
-      --card-contas: #e5242a;
-      --card-new: #2a2a2a;
-
-      /* Corpo do card neutro (#222222) e cor apenas na faixa lateral */
-      --card-paid-bg: #222222;
-      --card-paid-accent: #38bdf8;
-      --card-paid-text: #38bdf8;
-
-      --card-open-bg: #222222;
-      --card-open-accent: #f59e0b;
-      --card-open-text: #fbbf24;
-
-      --card-overdue-bg: #222222;
-      --card-overdue-accent: #e5242a;
-      --card-overdue-text: #ff5c62;
-
-      --card-credit-bg: #222222;
-      --card-credit-accent: #10b981;
-      --card-credit-text: #34d399;
-
-      --notes-bg: rgba(255, 255, 255, 0.05);
-      --notes-text: #b8b8b8;
-      --primary: #e5242a;
-      --primary-hover: #f0373d;
-      --primary-soft: #381b1c;
-      --primary-text: #ff6b70;
-      --success: #10b981;
-      --success-bg: #122922;
-      --whatsapp: #4ade80;
-      --whatsapp-bg: #1c2e22;
-      --warning: #f59e0b;
-      --warning-bg: #2b2212;
-      --warning-border: #404040;
-      --danger: #e5242a;
-      --danger-bg: #36191b;
-      --edit: #d4d4d4;
-      --edit-bg: #303030;
-      --gain: #34d399;
-      --credit-bg: #122922;
-      --credit-border: #1e4237;
-      --debit-bg: #33191b;
-      --debit-border: #5c2326;
-      --text: #f5f5f5;
-      --muted: #9a9a9a;
-      --border: #343434;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -226,7 +172,6 @@
 
     .btn-primary { background: var(--primary); color: #ffffff; }
     body.dark .btn-primary { color: #0b0f17; }
-    body.ruby .btn-primary { color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
@@ -251,7 +196,7 @@
 
     .hidden { display: none !important; }
 
-    /* ================= TELA DE LOGIN (E-MAIL E SENHA) ================= */
+    /* ================= TELA DE LOGIN GOOGLE ================= */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -291,14 +236,26 @@
       color: var(--muted);
     }
 
-    .auth-hint {
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-align: left;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
+    .btn-google-login {
+      width: 100%;
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    body.dark .btn-google-login {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .btn-google-login:hover {
+      filter: brightness(0.97);
     }
 
     /* ================= TELA INICIAL (HOME) ================= */
@@ -321,7 +278,6 @@
       border-bottom-left-radius: 16px;
       border-bottom-right-radius: 16px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-      border-bottom: 1px solid var(--border);
     }
 
     .home-header-inner {
@@ -377,7 +333,7 @@
       position: absolute;
       top: 0px;
       right: 0px;
-      background: #e5242a;
+      background: #e06d7a;
       color: #ffffff;
       font-size: 0.65rem;
       font-weight: 800;
@@ -511,18 +467,15 @@
     }
 
     .btn-install-cta {
-      background: var(--primary);
+      background: var(--success);
       color: #ffffff;
       padding: 8px 13px;
       border-radius: 9px;
       font-size: 0.8rem;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 3px 10px rgba(30, 168, 102, 0.28);
     }
-
-    body.dark .btn-install-cta { color: #0b0f17; }
-    body.ruby .btn-install-cta { color: #ffffff; }
 
     .btn-install-cta:hover {
       filter: brightness(1.06);
@@ -542,12 +495,8 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
       transition: transform 0.15s ease, filter 0.15s ease;
       text-align: left;
-      border: 1px solid transparent;
+      border: none;
       width: 100%;
-    }
-
-    body.ruby .menu-card.card-new {
-      border-color: var(--border);
     }
 
     .menu-card:hover {
@@ -633,7 +582,7 @@
       color: var(--success);
       font-weight: 900;
       font-size: 0.95rem;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(30, 168, 102, 0.28);
     }
 
     .weather-icon-badge {
@@ -952,7 +901,6 @@
     }
 
     body.dark .quick-pill-btn.active { color: #0b0f17; }
-    body.ruby .quick-pill-btn.active { color: #ffffff; }
 
     .quick-clear-btn {
       background: transparent;
@@ -1001,7 +949,6 @@
     }
 
     body.dark .week-num-btn.active { color: #0b0f17; }
-    body.ruby .week-num-btn.active { color: #ffffff; }
 
     .filters-accordion-body {
       padding: 8px 11px 10px 11px;
@@ -1042,7 +989,6 @@
     }
 
     body.dark .pill-btn.active { color: #0b0f17; }
-    body.ruby .pill-btn.active { color: #ffffff; }
 
     .custom-range-inputs {
       display: inline-flex;
@@ -1141,7 +1087,7 @@
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 6px solid var(--card-open-accent);
+      border-left: 5px solid var(--card-open-accent);
       border-radius: var(--radius);
       padding: 10px 36px 10px 13px;
       box-shadow: var(--shadow);
@@ -1155,7 +1101,7 @@
 
     .bill-item.highlighted-target {
       outline: 3px solid var(--primary);
-      box-shadow: 0 0 0 5px rgba(229, 36, 42, 0.25);
+      box-shadow: 0 0 0 5px rgba(33, 136, 221, 0.25);
     }
 
     .bill-item.state-paid { background: var(--card-paid-bg); border-left-color: var(--card-paid-accent); }
@@ -1210,11 +1156,6 @@
       color: #0b0f17;
     }
 
-    body.ruby .badge-paid { background: #1e3a4c; color: #7dd3fc; border: 1px solid #38bdf8; }
-    body.ruby .badge-pending { background: #382912; color: #fbbf24; border: 1px solid #f59e0b; }
-    body.ruby .badge-overdue { background: #3a1618; color: #ff6b70; border: 1px solid #e5242a; }
-    body.ruby .badge-credit-status { background: #122d24; color: #34d399; border: 1px solid #10b981; }
-
     .badge-type-debit,
     .badge-type-credit {
       background: rgba(15, 23, 42, 0.09);
@@ -1232,11 +1173,8 @@
 
     body.dark .badge-type-debit,
     body.dark .badge-type-credit,
-    body.dark .badge-payment,
-    body.ruby .badge-type-debit,
-    body.ruby .badge-type-credit,
-    body.ruby .badge-payment {
-      background: rgba(255, 255, 255, 0.09);
+    body.dark .badge-payment {
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .bill-meta { font-size: 0.77rem; opacity: 0.88; }
@@ -1253,8 +1191,7 @@
       word-break: break-word;
     }
 
-    body.dark .bill-notes,
-    body.ruby .bill-notes { border-left-color: rgba(255, 255, 255, 0.25); }
+    body.dark .bill-notes { border-left-color: rgba(255, 255, 255, 0.25); }
 
     .bill-right {
       display: flex;
@@ -1282,10 +1219,9 @@
       color: #b91c1c;
     }
 
-    body.dark .btn-del-corner,
-    body.ruby .btn-del-corner {
-      background: rgba(229, 36, 42, 0.2);
-      color: #ff6b70;
+    body.dark .btn-del-corner {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fb7185;
     }
 
     .bill-actions {
@@ -1318,12 +1254,11 @@
       font-weight: 400;
       line-height: 1;
       padding: 0;
-      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
       z-index: 40;
     }
 
     body.dark .fab-add { color: #0b0f17; }
-    body.ruby .fab-add { color: #ffffff; }
 
     /* ================= ADM & NEW ================= */
     .adm-grid {
@@ -1386,7 +1321,7 @@
     .new-stack { display: flex; flex-direction: column; gap: 12px; }
 
     .new-hero {
-      background: linear-gradient(135deg, #181818, #e5242a);
+      background: linear-gradient(135deg, #1e293b, #6d28d9);
       color: #ffffff;
       border-radius: var(--radius);
       padding: 15px 18px;
@@ -1585,40 +1520,31 @@
 </head>
 <body>
 
-<!-- ==================== TELA DE LOGIN (E-MAIL E SENHA) ==================== -->
+<!-- ==================== TELA DE LOGIN GOOGLE ==================== -->
 <div id="loginScreen">
-  <form class="login-card" id="loginForm" onsubmit="handleCredentialsSubmit(event)">
+  <div class="login-card">
     <div class="login-brand-row">
       <span id="loginBagIcon"></span>
       <h1>PagMemo</h1>
     </div>
-    <p id="loginSubtitle">Entre com seu e-mail e senha para acessar seu espaço individual.</p>
+    <p>Entre com sua conta Google para acessar seu espaço individual no PagMemo.</p>
 
-    <div class="form-group" style="text-align:left; margin-bottom:0;">
-      <label for="loginEmailInput">E-mail</label>
-      <input type="email" id="loginEmailInput" placeholder="seu.email@exemplo.com" autocomplete="username" required />
-    </div>
-
-    <div class="form-group" style="text-align:left; margin-bottom:0;">
-      <label for="loginPasswordInput">Senha</label>
-      <input type="password" id="loginPasswordInput" placeholder="Digite sua senha (mín. 6 caracteres)" autocomplete="current-password" minlength="6" required />
-    </div>
-
-    <div class="form-group hidden" id="confirmPasswordGroup" style="text-align:left; margin-bottom:0;">
-      <label for="confirmPasswordInput">Confirmar senha</label>
-      <input type="password" id="confirmPasswordInput" placeholder="Repita a senha" autocomplete="new-password" minlength="6" />
-    </div>
-
-    <button type="submit" class="btn-primary" id="loginSubmitBtn">Entrar</button>
-
-    <button type="button" class="btn-outline" id="toggleAuthModeBtn" onclick="toggleAuthMode()">
-      Novo usuário? Criar senha
+    <button type="button" class="btn-google-login" onclick="loginWithGoogle()">
+      <svg width="18" height="18" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+      </svg>
+      Entrar com Conta Google
     </button>
 
-    <div class="auth-hint">
-      <strong>Como funciona:</strong> usuários novos definem uma senha no primeiro acesso e, nos próximos logins, entram com e-mail e senha.
+    <div class="form-group" style="text-align:left; margin-bottom:0;">
+      <label for="googleAccountInput">Ou informe o e-mail Google:</label>
+      <input type="email" id="googleAccountInput" placeholder="joao.maria@gmail.com" />
     </div>
-  </form>
+    <button type="button" class="btn-primary" onclick="loginWithGoogleEmail()">Entrar</button>
+  </div>
 </div>
 
 <!-- ==================== TELA INICIAL (HOME) ==================== -->
@@ -1638,7 +1564,7 @@
       </div>
 
       <div class="home-right">
-        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema: Claro / Escuro / Grafite & Rubi" aria-label="Alternar tema">🌙</button>
+        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">🌙</button>
 
         <button type="button" class="icon-btn-header" onclick="openRemindersModal()" title="Lembretes e Vencimentos" aria-label="Lembretes">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -1657,7 +1583,7 @@
     </div>
 
     <section class="month-counts-bar" aria-label="Quantidades do mês">
-      <span class="month-counts-label" id="homeMonthCountsLabel">Mês atual:</span>
+      <span class="month-counts-label" id="homeMonthCountsLabel">Movimentações:</span>
       <div class="month-counts-pills">
         <button type="button" class="count-action-btn count-btn-pay" id="homeCountPayBtn" onclick="openMonthByType('a pagar')">
           0 a pagar
@@ -1688,7 +1614,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260008</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260006</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1920,11 +1846,10 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">121220260008</span>
+            <span class="version-pill">121220260006</span>
           </div>
           <ul class="changelog-list">
-            <li>Tema <strong>Grafite & Rubi</strong> atualizado: corpo do card neutro com faixa lateral colorida por situação (verde, azul, vermelho e âmbar).</li>
-            <li>Login e senha obrigatórios para novos usuários e acessos individuais.</li>
+            <li>Manifesto externo (<code>manifest.json</code>) e Service Worker (<code>sw.js</code>) prontos para GitHub Pages e PWABuilder.</li>
             <li>Botões automáticos de cada semana do mês selecionado (1ª sem, 2ª sem, etc.) nos filtros.</li>
             <li>Quantidades do mês exibidas na tela inicial (ex.: a pagar e a receber) com atalho direto ao clicar.</li>
             <li>Tipos padronizados como "a pagar" e "a receber".</li>
@@ -1995,7 +1920,7 @@
     <button type="button" class="drawer-item" onclick="closeDrawer(); switchPage('new');">✨ NEW • Novidades</button>
     <button type="button" class="drawer-item" onclick="openReportModal()">🖨️ Relatórios Periódicos</button>
     <button type="button" class="drawer-item" onclick="closeDrawer(); openRemindersModal();">🔔 Lembretes de Vencimento</button>
-    <button type="button" class="drawer-item" id="drawerThemeBtn" onclick="closeDrawer(); toggleTheme();">🌓 Tema: Claro</button>
+    <button type="button" class="drawer-item" onclick="closeDrawer(); toggleTheme();">🌓 Alternar Claro / Escuro</button>
     <button type="button" class="drawer-item" id="drawerInstallBtn" onclick="closeDrawer(); triggerInstallApp();">📲 Instalar Aplicativo</button>
   </aside>
 </div>
@@ -2140,9 +2065,9 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, get, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "121220260008";
+  const APP_VERSION = "121220260006";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
@@ -2203,90 +2128,16 @@
     `;
   }
 
-  function renderSvgToPngDataUrl(svgString, size) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(svgBlob);
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, size, size);
-        URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL('image/png'));
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-        resolve("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgString));
-      };
-      img.src = url;
-    });
-  }
-
   document.getElementById('loginBagIcon').innerHTML = buildOfficialLogoSvg(40, false);
   document.getElementById('homeBagIcon').innerHTML = buildOfficialLogoSvg(30, false);
   document.getElementById('installBannerLogo').innerHTML = buildOfficialLogoSvg(34, true);
 
-  // ================= PWA REAL (ANDROID WEBAPK + WINDOWS APP) =================
-  async function setupPwaAssetsAndServiceWorker() {
-    const appIconSvg = buildOfficialLogoSvg(512, true);
-    const [icon192Png, icon512Png] = await Promise.all([
-      renderSvgToPngDataUrl(appIconSvg, 192),
-      renderSvgToPngDataUrl(appIconSvg, 512)
-    ]);
-
-    document.getElementById('faviconLink').href = icon192Png;
-    document.getElementById('appleTouchIconLink').href = icon192Png;
-
-    const manifestObj = {
-      id: "pagmemo-app",
-      name: "PagMemo",
-      short_name: "PagMemo",
-      description: "Controle financeiro pessoal de contas a pagar e a receber.",
-      start_url: window.location.href.split('#')[0],
-      scope: "./",
-      display: "standalone",
-      orientation: "portrait",
-      background_color: "#0b0f17",
-      theme_color: "#1e293b",
-      icons: [
-        { src: icon192Png, sizes: "192x192", type: "image/png", purpose: "any" },
-        { src: icon512Png, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-      ]
-    };
-
-    const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-    document.getElementById('pwaManifestLink').href = URL.createObjectURL(manifestBlob);
-
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-      const swCode = `
-        const CACHE_NAME = 'pagmemo-v-${APP_VERSION}';
-        self.addEventListener('install', (event) => {
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', (event) => {
-          event.waitUntil(self.clients.claim());
-        });
-        self.addEventListener('fetch', (event) => {
-          if (event.request.method !== 'GET') return;
-          event.respondWith(
-            fetch(event.request).catch(() => caches.match(event.request))
-          );
-        });
-      `;
-      try {
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(swBlob);
-        await navigator.serviceWorker.register(swUrl);
-      } catch {
-        // Ignora caso o navegador bloqueie SW via blob URL
-      }
-    }
+  // ================= SERVICE WORKER REAL (./sw.js) =================
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
   }
-
-  setupPwaAssetsAndServiceWorker();
 
   let deferredInstallPrompt = null;
 
@@ -2328,8 +2179,8 @@
 
     if (isAndroid) {
       await showAppAlert(
-        'No Android (Chrome): toque nos 3 pontinhos (⋮) no canto superior direito e selecione "Instalar aplicativo" (ou "Adicionar à tela inicial").',
-        'Instalar PagMemo no Celular'
+        'No Android (Chrome): toque nos 3 pontinhos (⋮) e selecione "Instalar aplicativo". Para gerar o arquivo .APK e instalar direto, use o PWABuilder com a URL do seu GitHub Pages.',
+        'Instalar PagMemo no Android'
       );
     } else if (isWindows) {
       await showAppAlert(
@@ -2338,7 +2189,7 @@
       );
     } else {
       await showAppAlert(
-        'Abra o menu do navegador e selecione "Instalar aplicativo" ou "Adicionar à tela de início".',
+        'Abra o menu do navegador e selecione "Instalar aplicativo".',
         'Instalar PagMemo'
       );
     }
@@ -2418,11 +2269,10 @@
   let customCategories = [...DEFAULT_CATEGORIES];
   let customPaymentMethods = [...DEFAULT_PAYMENT_METHODS];
   let dbListeners = [];
-  let isRegisterMode = false;
 
   function isOwnerAccount(emailOrInput) {
     const clean = String(emailOrInput || '').trim().toLowerCase();
-    return clean === OWNER_EMAIL;
+    return clean === OWNER_EMAIL || clean === 'estudo.esm';
   }
 
   function buildUserKey(emailOrInput) {
@@ -2431,98 +2281,9 @@
     return clean.replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'usuario';
   }
 
-  async function hashPassword(password, userKey) {
-    const payload = `${userKey}:${password}`;
-    if (window.crypto && window.crypto.subtle) {
-      const encoded = new TextEncoder().encode(payload);
-      const digest = await window.crypto.subtle.digest('SHA-256', encoded);
-      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-    return btoa(unescape(encodeURIComponent(payload)));
-  }
-
-  function getLocalCredentialsMap() {
-    try {
-      return JSON.parse(localStorage.getItem('pagmemo_auth_users') || '{}');
-    } catch {
-      return {};
-    }
-  }
-
-  function saveLocalCredentialsMap(mapObj) {
-    localStorage.setItem('pagmemo_auth_users', JSON.stringify(mapObj));
-  }
-
-  async function readStoredCredential(userKey) {
-    const localMap = getLocalCredentialsMap();
-    if (localMap[userKey]) {
-      return localMap[userKey];
-    }
-    try {
-      const snap = await get(ref(db, `authUsers/${userKey}`));
-      if (snap.exists()) {
-        const val = snap.val();
-        localMap[userKey] = val;
-        saveLocalCredentialsMap(localMap);
-        return val;
-      }
-    } catch {
-      // Caso falhe leitura remota, segue apenas com local
-    }
-    return null;
-  }
-
-  async function writeStoredCredential(userKey, email, passwordHash) {
-    const record = {
-      email,
-      passwordHash,
-      updatedAt: new Date().toISOString()
-    };
-    const localMap = getLocalCredentialsMap();
-    localMap[userKey] = record;
-    saveLocalCredentialsMap(localMap);
-
-    try {
-      await set(ref(db, `authUsers/${userKey}`), record);
-    } catch {
-      // Se regras do Firebase bloquearem authUsers, mantém registro local do navegador
-    }
-  }
-
-  function setAuthMode(registerMode) {
-    isRegisterMode = Boolean(registerMode);
-    const subtitleEl = document.getElementById('loginSubtitle');
-    const confirmGroup = document.getElementById('confirmPasswordGroup');
-    const confirmInput = document.getElementById('confirmPasswordInput');
-    const passwordInput = document.getElementById('loginPasswordInput');
-    const submitBtn = document.getElementById('loginSubmitBtn');
-    const toggleBtn = document.getElementById('toggleAuthModeBtn');
-
-    if (isRegisterMode) {
-      subtitleEl.textContent = 'Crie seu acesso definindo um e-mail e uma senha.';
-      confirmGroup.classList.remove('hidden');
-      confirmInput.required = true;
-      passwordInput.autocomplete = 'new-password';
-      submitBtn.textContent = 'Cadastrar e Entrar';
-      toggleBtn.textContent = 'Já tenho senha? Entrar';
-    } else {
-      subtitleEl.textContent = 'Entre com seu e-mail e senha para acessar seu espaço individual.';
-      confirmGroup.classList.add('hidden');
-      confirmInput.required = false;
-      confirmInput.value = '';
-      passwordInput.autocomplete = 'current-password';
-      submitBtn.textContent = 'Entrar';
-      toggleBtn.textContent = 'Novo usuário? Criar senha';
-    }
-  }
-
-  window.toggleAuthMode = function() {
-    setAuthMode(!isRegisterMode);
-  };
-
   function getActiveSession() {
-    const raw = JSON.parse(sessionStorage.getItem('pagmemo_session') || 'null');
-    if (!raw || !raw.email || !raw.authenticated) return null;
+    const raw = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
+    if (!raw || !raw.email) return null;
     return {
       ...raw,
       isOwner: isOwnerAccount(raw.email),
@@ -2669,80 +2430,40 @@
     loadLocalWeather();
   }
 
-  function startSession(email, userKey) {
-    sessionStorage.setItem('pagmemo_session', JSON.stringify({
-      provider: 'email_password',
+  function saveUserSession(rawInput) {
+    const clean = String(rawInput || '').trim().toLowerCase();
+    const email = clean.includes('@') ? clean : `${clean}@gmail.com`;
+    const userKey = buildUserKey(email);
+    localStorage.setItem('pagmemo_session', JSON.stringify({
+      provider: 'google',
       email,
-      userKey,
-      authenticated: true
+      userKey
     }));
-    document.getElementById('loginPasswordInput').value = '';
-    document.getElementById('confirmPasswordInput').value = '';
-    setAuthMode(false);
     applySessionScreen();
   }
 
-  window.handleCredentialsSubmit = async function(event) {
-    event.preventDefault();
-    const emailInput = document.getElementById('loginEmailInput');
-    const passwordInput = document.getElementById('loginPasswordInput');
-    const confirmInput = document.getElementById('confirmPasswordInput');
+  window.loginWithGoogle = async function() {
+    const typedEmail = document.getElementById('googleAccountInput').value.trim();
+    const email = typedEmail || await showAppPrompt(
+      'Digite o e-mail da conta Google para acessar (ex: joao.maria@gmail.com):',
+      '',
+      'Conta Google'
+    );
+    if (!email || !email.trim()) return;
+    saveUserSession(email.trim());
+  };
 
-    const email = String(emailInput.value || '').trim().toLowerCase();
-    const password = String(passwordInput.value || '');
-
-    if (!email || !email.includes('@')) {
-      await showAppAlert('Informe um e-mail válido para entrar.');
+  window.loginWithGoogleEmail = async function() {
+    const email = document.getElementById('googleAccountInput').value.trim();
+    if (!email) {
+      await showAppAlert('Informe um e-mail Google para continuar.');
       return;
     }
-    if (password.length < 6) {
-      await showAppAlert('A senha deve ter pelo menos 6 caracteres.');
-      return;
-    }
-
-    const userKey = buildUserKey(email);
-    const hashed = await hashPassword(password, userKey);
-    const existing = await readStoredCredential(userKey);
-
-    if (isRegisterMode) {
-      if (password !== String(confirmInput.value || '')) {
-        await showAppAlert('As senhas não conferem. Digite a mesma senha nos dois campos.');
-        return;
-      }
-      if (existing) {
-        await showAppAlert('Este e-mail já possui senha cadastrada. Use "Entrar" com sua senha.');
-        setAuthMode(false);
-        return;
-      }
-      await writeStoredCredential(userKey, email, hashed);
-      startSession(email, userKey);
-      return;
-    }
-
-    if (!existing) {
-      const createNow = await showAppConfirm(
-        `Usuário novo (${email}) ainda não tem senha cadastrada. Deseja cadastrar esta senha agora e entrar?`,
-        'Novo Usuário'
-      );
-      if (!createNow) return;
-      await writeStoredCredential(userKey, email, hashed);
-      startSession(email, userKey);
-      return;
-    }
-
-    if (existing.passwordHash !== hashed) {
-      await showAppAlert('E-mail ou senha incorretos.');
-      return;
-    }
-
-    startSession(email, userKey);
+    saveUserSession(email);
   };
 
   window.logoutToLogin = function() {
-    sessionStorage.removeItem('pagmemo_session');
-    document.getElementById('loginPasswordInput').value = '';
-    document.getElementById('confirmPasswordInput').value = '';
-    setAuthMode(false);
+    localStorage.removeItem('pagmemo_session');
     applySessionScreen();
   };
 
@@ -2784,51 +2505,30 @@
     return openSystemDialog({ title, message, showCancel: true });
   }
 
-  // ================= TEMA: CLARO / ESCURO / GRAFITE & RUBI =================
+  function showAppPrompt(message, defaultValue = '', title = 'Informar') {
+    return openSystemDialog({ title, message, showCancel: true, showInput: true, defaultValue });
+  }
+
+  // ================= TEMA CLARO / ESCURO =================
   const themeToggleBtn = document.getElementById('themeToggle');
-  const drawerThemeBtn = document.getElementById('drawerThemeBtn');
-  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  const THEMES = ['light', 'dark', 'ruby'];
 
   function applyTheme(theme) {
-    const validTheme = THEMES.includes(theme) ? theme : 'light';
-    document.body.classList.remove('dark', 'ruby');
-    if (validTheme === 'dark') document.body.classList.add('dark');
-    if (validTheme === 'ruby') document.body.classList.add('ruby');
-
-    if (metaThemeColor) {
-      metaThemeColor.setAttribute(
-        'content',
-        validTheme === 'ruby' ? '#181818' : (validTheme === 'dark' ? '#090d14' : '#1e293b')
-      );
-    }
-
+    const isDark = theme === 'dark';
+    document.body.classList.toggle('dark', isDark);
     if (themeToggleBtn) {
-      themeToggleBtn.textContent = validTheme === 'light' ? '🌙' : (validTheme === 'dark' ? '🔴' : '☀️');
-      themeToggleBtn.title =
-        validTheme === 'light'
-          ? 'Tema: Claro (clique para Escuro)'
-          : (validTheme === 'dark'
-              ? 'Tema: Escuro (clique para Grafite & Rubi)'
-              : 'Tema: Grafite & Rubi (clique para Claro)');
-    }
-
-    if (drawerThemeBtn) {
-      const label = validTheme === 'light' ? 'Claro' : (validTheme === 'dark' ? 'Escuro' : 'Grafite & Rubi');
-      drawerThemeBtn.textContent = `🌓 Tema: ${label}`;
+      themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
     }
   }
 
-  applyTheme(localStorage.getItem('contas_theme') || 'light');
+  applyTheme(localStorage.getItem('contas_theme') === 'dark' ? 'dark' : 'light');
 
   window.toggleTheme = function() {
-    const current = localStorage.getItem('contas_theme') || 'light';
-    const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+    const next = document.body.classList.contains('dark') ? 'light' : 'dark';
     localStorage.setItem('contas_theme', next);
     applyTheme(next);
   };
 
-  // ================= COTAÇÃO DO DÓLAR (GRATUITO, SEM CHAVE DE API) =================
+  // ================= COTAÇÃO DO DÓLAR =================
   async function loadDollarRate() {
     const valueEl = document.getElementById('dollarValue');
     const subEl = document.getElementById('dollarSub');
@@ -2869,7 +2569,7 @@
     subEl.textContent = 'Cotação indisponível no momento';
   }
 
-  // ================= CLIMA GRATUITO (OPEN-METEO + NOMINATIM) =================
+  // ================= CLIMA =================
   function weatherCodeInfo(code) {
     if (code === 0) return { icon: '☀️', text: 'Céu limpo' };
     if ([1, 2].includes(code)) return { icon: '⛅', text: 'Parcialmente nublado' };
@@ -3423,7 +3123,7 @@
   window.closeAllMultiPanels = () => document.querySelectorAll('.multi-panel').forEach(p => p.classList.remove('open'));
   document.addEventListener('click', () => closeAllMultiPanels());
 
-  // ================= ADM (TUDO EM ORDEM ALFABÉTICA) =================
+  // ================= ADM =================
   function renderAdmConfig() {
     const sortedTypes = sortTypesAlpha(customTypes);
     const sortedCats = sortStringsAlpha(customCategories);
