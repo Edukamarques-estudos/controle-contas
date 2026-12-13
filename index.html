@@ -2050,7 +2050,7 @@
     <div class="receipt-preview-box" id="receiptPreviewBox"></div>
     <div class="modal-footer">
       <button type="button" class="btn-outline" onclick="closeModal('receiptModal')">Fechar</button>
-      <a id="receiptDownloadLink" class="btn-primary" style="text-decoration:none; padding:8px 13px; border-radius:9px; font-size:0.85rem; font-weight:600;" download="comprovante.png">⬇️ Baixar Imagem</a>
+      <a id="receiptDownloadLink" class="btn-primary" style="text-decoration:none; padding:8px 13px; border-radius:9px; font-size:0.85rem; font-weight:600;" download="comprovante.jpg">⬇️ Baixar Imagem</a>
     </div>
   </div>
 </div>
@@ -3791,11 +3791,29 @@
     ctx.font = 'bold 11px monospace';
     ctx.fillText(`PAGMEMO • AUTENTICADO EM ${formatDatePlain(bill.paidAt || getTodayLocalStr())}`, 36, H - 34);
 
-    const dataUrl = canvas.toDataURL('image/png');
+    const fileName = `comprovante-${bill.dueDate}.jpg`;
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
     document.getElementById('receiptPreviewBox').innerHTML = `<img src="${dataUrl}" alt="Comprovante em papel-moeda" />`;
     const link = document.getElementById('receiptDownloadLink');
     link.href = dataUrl;
-    link.download = `comprovante-${bill.dueDate}.png`;
+    link.download = fileName;
+
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
+    const jpgFile = blob ? new File([blob], fileName, { type: 'image/jpeg' }) : null;
+
+    if (jpgFile && navigator.canShare && navigator.canShare({ files: [jpgFile] })) {
+      try {
+        await navigator.share({
+          files: [jpgFile],
+          title: `Comprovante - ${bill.desc || 'PagMemo'}`,
+          text: `Comprovante (${statusLabel}): ${bill.desc || ''} - ${formattedAmt}`
+        });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+
     document.getElementById('receiptModal').classList.add('active');
   };
 
