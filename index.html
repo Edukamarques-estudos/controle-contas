@@ -121,7 +121,7 @@
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
-    /* ================= TEMA 3: GRAFITE & RUBI (PALETA DA IMAGEM) ================= */
+    /* ================= TEMA 3: GRAFITE & RUBI (CORPO NEUTRO + FAIXA LATERAL) ================= */
     body.ruby {
       --bg: #121212;
       --surface: #222222;
@@ -130,21 +130,22 @@
       --card-contas: #e5242a;
       --card-new: #2a2a2a;
 
-      --card-paid-bg: #202020;
-      --card-paid-accent: #737373;
-      --card-paid-text: #f5f5f5;
+      /* Corpo do card neutro (#222222) e cor apenas na faixa lateral */
+      --card-paid-bg: #222222;
+      --card-paid-accent: #38bdf8;
+      --card-paid-text: #38bdf8;
 
-      --card-open-bg: #252525;
-      --card-open-accent: #a3a3a3;
-      --card-open-text: #e5e5e5;
+      --card-open-bg: #222222;
+      --card-open-accent: #f59e0b;
+      --card-open-text: #fbbf24;
 
-      --card-overdue-bg: #2b1819;
+      --card-overdue-bg: #222222;
       --card-overdue-accent: #e5242a;
-      --card-overdue-text: #f04449;
+      --card-overdue-text: #ff5c62;
 
-      --card-credit-bg: #202020;
-      --card-credit-accent: #d4d4d4;
-      --card-credit-text: #ffffff;
+      --card-credit-bg: #222222;
+      --card-credit-accent: #10b981;
+      --card-credit-text: #34d399;
 
       --notes-bg: rgba(255, 255, 255, 0.05);
       --notes-text: #b8b8b8;
@@ -152,20 +153,20 @@
       --primary-hover: #f0373d;
       --primary-soft: #381b1c;
       --primary-text: #ff6b70;
-      --success: #e5e5e5;
-      --success-bg: #2e2e2e;
+      --success: #10b981;
+      --success-bg: #122922;
       --whatsapp: #4ade80;
       --whatsapp-bg: #1c2e22;
-      --warning: #b3b3b3;
-      --warning-bg: #2c2c2c;
+      --warning: #f59e0b;
+      --warning-bg: #2b2212;
       --warning-border: #404040;
       --danger: #e5242a;
       --danger-bg: #36191b;
       --edit: #d4d4d4;
       --edit-bg: #303030;
-      --gain: #f5f5f5;
-      --credit-bg: #262626;
-      --credit-border: #3b3b3b;
+      --gain: #34d399;
+      --credit-bg: #122922;
+      --credit-border: #1e4237;
       --debit-bg: #33191b;
       --debit-border: #5c2326;
       --text: #f5f5f5;
@@ -1140,7 +1141,7 @@
       position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 5px solid var(--card-open-accent);
+      border-left: 6px solid var(--card-open-accent);
       border-radius: var(--radius);
       padding: 10px 36px 10px 13px;
       box-shadow: var(--shadow);
@@ -1209,10 +1210,10 @@
       color: #0b0f17;
     }
 
-    body.ruby .badge-paid { background: #333333; color: #f5f5f5; }
-    body.ruby .badge-pending { background: #3a3a3a; color: #e5e5e5; }
-    body.ruby .badge-overdue { background: #e5242a; color: #ffffff; }
-    body.ruby .badge-credit-status { background: #e5e5e5; color: #121212; }
+    body.ruby .badge-paid { background: #1e3a4c; color: #7dd3fc; border: 1px solid #38bdf8; }
+    body.ruby .badge-pending { background: #382912; color: #fbbf24; border: 1px solid #f59e0b; }
+    body.ruby .badge-overdue { background: #3a1618; color: #ff6b70; border: 1px solid #e5242a; }
+    body.ruby .badge-credit-status { background: #122d24; color: #34d399; border: 1px solid #10b981; }
 
     .badge-type-debit,
     .badge-type-credit {
@@ -1687,7 +1688,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260007</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260008</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1919,10 +1920,10 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">121220260007</span>
+            <span class="version-pill">121220260008</span>
           </div>
           <ul class="changelog-list">
-            <li>Novo tema <strong>Grafite & Rubi</strong> (carvão neutro + vermelho carmesim) adicionado à alternância de temas.</li>
+            <li>Tema <strong>Grafite & Rubi</strong> atualizado: corpo do card neutro com faixa lateral colorida por situação (verde, azul, vermelho e âmbar).</li>
             <li>Login e senha obrigatórios para novos usuários e acessos individuais.</li>
             <li>Botões automáticos de cada semana do mês selecionado (1ª sem, 2ª sem, etc.) nos filtros.</li>
             <li>Quantidades do mês exibidas na tela inicial (ex.: a pagar e a receber) com atalho direto ao clicar.</li>
@@ -2141,7 +2142,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, get, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "121220260007";
+  const APP_VERSION = "121220260008";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
