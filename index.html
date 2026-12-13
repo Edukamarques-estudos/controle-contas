@@ -121,6 +121,59 @@
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
+    /* ================= TEMA 3: GRAFITE & RUBI (PALETA DA IMAGEM) ================= */
+    body.ruby {
+      --bg: #121212;
+      --surface: #222222;
+      --header-home: #181818;
+      --header-home-text: #f5f5f5;
+      --card-contas: #e5242a;
+      --card-new: #2a2a2a;
+
+      --card-paid-bg: #202020;
+      --card-paid-accent: #737373;
+      --card-paid-text: #f5f5f5;
+
+      --card-open-bg: #252525;
+      --card-open-accent: #a3a3a3;
+      --card-open-text: #e5e5e5;
+
+      --card-overdue-bg: #2b1819;
+      --card-overdue-accent: #e5242a;
+      --card-overdue-text: #f04449;
+
+      --card-credit-bg: #202020;
+      --card-credit-accent: #d4d4d4;
+      --card-credit-text: #ffffff;
+
+      --notes-bg: rgba(255, 255, 255, 0.05);
+      --notes-text: #b8b8b8;
+      --primary: #e5242a;
+      --primary-hover: #f0373d;
+      --primary-soft: #381b1c;
+      --primary-text: #ff6b70;
+      --success: #e5e5e5;
+      --success-bg: #2e2e2e;
+      --whatsapp: #4ade80;
+      --whatsapp-bg: #1c2e22;
+      --warning: #b3b3b3;
+      --warning-bg: #2c2c2c;
+      --warning-border: #404040;
+      --danger: #e5242a;
+      --danger-bg: #36191b;
+      --edit: #d4d4d4;
+      --edit-bg: #303030;
+      --gain: #f5f5f5;
+      --credit-bg: #262626;
+      --credit-border: #3b3b3b;
+      --debit-bg: #33191b;
+      --debit-border: #5c2326;
+      --text: #f5f5f5;
+      --muted: #9a9a9a;
+      --border: #343434;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -172,6 +225,7 @@
 
     .btn-primary { background: var(--primary); color: #ffffff; }
     body.dark .btn-primary { color: #0b0f17; }
+    body.ruby .btn-primary { color: #ffffff; }
     .btn-primary:hover { background: var(--primary-hover); }
 
     .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
@@ -266,6 +320,7 @@
       border-bottom-left-radius: 16px;
       border-bottom-right-radius: 16px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      border-bottom: 1px solid var(--border);
     }
 
     .home-header-inner {
@@ -321,7 +376,7 @@
       position: absolute;
       top: 0px;
       right: 0px;
-      background: #e06d7a;
+      background: #e5242a;
       color: #ffffff;
       font-size: 0.65rem;
       font-weight: 800;
@@ -455,15 +510,18 @@
     }
 
     .btn-install-cta {
-      background: var(--success);
+      background: var(--primary);
       color: #ffffff;
       padding: 8px 13px;
       border-radius: 9px;
       font-size: 0.8rem;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(30, 168, 102, 0.28);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
     }
+
+    body.dark .btn-install-cta { color: #0b0f17; }
+    body.ruby .btn-install-cta { color: #ffffff; }
 
     .btn-install-cta:hover {
       filter: brightness(1.06);
@@ -483,8 +541,12 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
       transition: transform 0.15s ease, filter 0.15s ease;
       text-align: left;
-      border: none;
+      border: 1px solid transparent;
       width: 100%;
+    }
+
+    body.ruby .menu-card.card-new {
+      border-color: var(--border);
     }
 
     .menu-card:hover {
@@ -570,7 +632,7 @@
       color: var(--success);
       font-weight: 900;
       font-size: 0.95rem;
-      border: 1px solid rgba(30, 168, 102, 0.28);
+      border: 1px solid var(--border);
     }
 
     .weather-icon-badge {
@@ -889,6 +951,7 @@
     }
 
     body.dark .quick-pill-btn.active { color: #0b0f17; }
+    body.ruby .quick-pill-btn.active { color: #ffffff; }
 
     .quick-clear-btn {
       background: transparent;
@@ -937,6 +1000,7 @@
     }
 
     body.dark .week-num-btn.active { color: #0b0f17; }
+    body.ruby .week-num-btn.active { color: #ffffff; }
 
     .filters-accordion-body {
       padding: 8px 11px 10px 11px;
@@ -977,6 +1041,7 @@
     }
 
     body.dark .pill-btn.active { color: #0b0f17; }
+    body.ruby .pill-btn.active { color: #ffffff; }
 
     .custom-range-inputs {
       display: inline-flex;
@@ -1089,7 +1154,7 @@
 
     .bill-item.highlighted-target {
       outline: 3px solid var(--primary);
-      box-shadow: 0 0 0 5px rgba(33, 136, 221, 0.25);
+      box-shadow: 0 0 0 5px rgba(229, 36, 42, 0.25);
     }
 
     .bill-item.state-paid { background: var(--card-paid-bg); border-left-color: var(--card-paid-accent); }
@@ -1144,6 +1209,11 @@
       color: #0b0f17;
     }
 
+    body.ruby .badge-paid { background: #333333; color: #f5f5f5; }
+    body.ruby .badge-pending { background: #3a3a3a; color: #e5e5e5; }
+    body.ruby .badge-overdue { background: #e5242a; color: #ffffff; }
+    body.ruby .badge-credit-status { background: #e5e5e5; color: #121212; }
+
     .badge-type-debit,
     .badge-type-credit {
       background: rgba(15, 23, 42, 0.09);
@@ -1161,8 +1231,11 @@
 
     body.dark .badge-type-debit,
     body.dark .badge-type-credit,
-    body.dark .badge-payment {
-      background: rgba(255, 255, 255, 0.1);
+    body.dark .badge-payment,
+    body.ruby .badge-type-debit,
+    body.ruby .badge-type-credit,
+    body.ruby .badge-payment {
+      background: rgba(255, 255, 255, 0.09);
     }
 
     .bill-meta { font-size: 0.77rem; opacity: 0.88; }
@@ -1179,7 +1252,8 @@
       word-break: break-word;
     }
 
-    body.dark .bill-notes { border-left-color: rgba(255, 255, 255, 0.25); }
+    body.dark .bill-notes,
+    body.ruby .bill-notes { border-left-color: rgba(255, 255, 255, 0.25); }
 
     .bill-right {
       display: flex;
@@ -1207,9 +1281,10 @@
       color: #b91c1c;
     }
 
-    body.dark .btn-del-corner {
-      background: rgba(244, 63, 94, 0.18);
-      color: #fb7185;
+    body.dark .btn-del-corner,
+    body.ruby .btn-del-corner {
+      background: rgba(229, 36, 42, 0.2);
+      color: #ff6b70;
     }
 
     .bill-actions {
@@ -1242,11 +1317,12 @@
       font-weight: 400;
       line-height: 1;
       padding: 0;
-      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
       z-index: 40;
     }
 
     body.dark .fab-add { color: #0b0f17; }
+    body.ruby .fab-add { color: #ffffff; }
 
     /* ================= ADM & NEW ================= */
     .adm-grid {
@@ -1309,7 +1385,7 @@
     .new-stack { display: flex; flex-direction: column; gap: 12px; }
 
     .new-hero {
-      background: linear-gradient(135deg, #1e293b, #6d28d9);
+      background: linear-gradient(135deg, #181818, #e5242a);
       color: #ffffff;
       border-radius: var(--radius);
       padding: 15px 18px;
@@ -1561,7 +1637,7 @@
       </div>
 
       <div class="home-right">
-        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema Claro / Escuro" aria-label="Alternar tema">🌙</button>
+        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema: Claro / Escuro / Grafite & Rubi" aria-label="Alternar tema">🌙</button>
 
         <button type="button" class="icon-btn-header" onclick="openRemindersModal()" title="Lembretes e Vencimentos" aria-label="Lembretes">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
@@ -1611,7 +1687,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260006</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260007</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1843,14 +1919,14 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">121220260006</span>
+            <span class="version-pill">121220260007</span>
           </div>
           <ul class="changelog-list">
+            <li>Novo tema <strong>Grafite & Rubi</strong> (carvão neutro + vermelho carmesim) adicionado à alternância de temas.</li>
             <li>Login e senha obrigatórios para novos usuários e acessos individuais.</li>
             <li>Botões automáticos de cada semana do mês selecionado (1ª sem, 2ª sem, etc.) nos filtros.</li>
             <li>Quantidades do mês exibidas na tela inicial (ex.: a pagar e a receber) com atalho direto ao clicar.</li>
             <li>Tipos padronizados como "a pagar" e "a receber".</li>
-            <li>Proporção ajustada no ícone do app com gorro de Papai Noel até 06/01/2027.</li>
           </ul>
         </div>
       </div>
@@ -1918,7 +1994,7 @@
     <button type="button" class="drawer-item" onclick="closeDrawer(); switchPage('new');">✨ NEW • Novidades</button>
     <button type="button" class="drawer-item" onclick="openReportModal()">🖨️ Relatórios Periódicos</button>
     <button type="button" class="drawer-item" onclick="closeDrawer(); openRemindersModal();">🔔 Lembretes de Vencimento</button>
-    <button type="button" class="drawer-item" onclick="closeDrawer(); toggleTheme();">🌓 Alternar Claro / Escuro</button>
+    <button type="button" class="drawer-item" id="drawerThemeBtn" onclick="closeDrawer(); toggleTheme();">🌓 Tema: Claro</button>
     <button type="button" class="drawer-item" id="drawerInstallBtn" onclick="closeDrawer(); triggerInstallApp();">📲 Instalar Aplicativo</button>
   </aside>
 </div>
@@ -2065,7 +2141,7 @@
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import { getDatabase, ref, get, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "121220260006";
+  const APP_VERSION = "121220260007";
   const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
@@ -2707,21 +2783,46 @@
     return openSystemDialog({ title, message, showCancel: true });
   }
 
-  // ================= TEMA CLARO / ESCURO =================
+  // ================= TEMA: CLARO / ESCURO / GRAFITE & RUBI =================
   const themeToggleBtn = document.getElementById('themeToggle');
+  const drawerThemeBtn = document.getElementById('drawerThemeBtn');
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  const THEMES = ['light', 'dark', 'ruby'];
 
   function applyTheme(theme) {
-    const isDark = theme === 'dark';
-    document.body.classList.toggle('dark', isDark);
+    const validTheme = THEMES.includes(theme) ? theme : 'light';
+    document.body.classList.remove('dark', 'ruby');
+    if (validTheme === 'dark') document.body.classList.add('dark');
+    if (validTheme === 'ruby') document.body.classList.add('ruby');
+
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute(
+        'content',
+        validTheme === 'ruby' ? '#181818' : (validTheme === 'dark' ? '#090d14' : '#1e293b')
+      );
+    }
+
     if (themeToggleBtn) {
-      themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+      themeToggleBtn.textContent = validTheme === 'light' ? '🌙' : (validTheme === 'dark' ? '🔴' : '☀️');
+      themeToggleBtn.title =
+        validTheme === 'light'
+          ? 'Tema: Claro (clique para Escuro)'
+          : (validTheme === 'dark'
+              ? 'Tema: Escuro (clique para Grafite & Rubi)'
+              : 'Tema: Grafite & Rubi (clique para Claro)');
+    }
+
+    if (drawerThemeBtn) {
+      const label = validTheme === 'light' ? 'Claro' : (validTheme === 'dark' ? 'Escuro' : 'Grafite & Rubi');
+      drawerThemeBtn.textContent = `🌓 Tema: ${label}`;
     }
   }
 
-  applyTheme(localStorage.getItem('contas_theme') === 'dark' ? 'dark' : 'light');
+  applyTheme(localStorage.getItem('contas_theme') || 'light');
 
   window.toggleTheme = function() {
-    const next = document.body.classList.contains('dark') ? 'light' : 'dark';
+    const current = localStorage.getItem('contas_theme') || 'light';
+    const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
     localStorage.setItem('contas_theme', next);
     applyTheme(next);
   };
