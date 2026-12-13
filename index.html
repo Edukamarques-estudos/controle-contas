@@ -130,20 +130,20 @@
       --card-contas: #2563eb;
       --card-new: #7c3aed;
 
-      --card-paid-bg: #1c2c25;
-      --card-paid-accent: #22c55e;
-      --card-paid-text: #4ade80;
+      --card-paid-bg: #252726;
+      --card-paid-accent: #38bdf8;
+      --card-paid-text: #38bdf8;
 
-      --card-open-bg: #2e2518;
+      --card-open-bg: #252726;
       --card-open-accent: #e06d1b;
-      --card-open-text: #f59e0b;
+      --card-open-text: #e06d1b;
 
-      --card-overdue-bg: #2e191a;
+      --card-overdue-bg: #252726;
       --card-overdue-accent: #e03e3e;
-      --card-overdue-text: #f87171;
+      --card-overdue-text: #e03e3e;
 
-      --card-credit-bg: #1a2926;
-      --card-credit-accent: #38bdf8;
+      --card-credit-bg: #252726;
+      --card-credit-accent: #22c55e;
       --card-credit-text: #4ade80;
 
       --notes-bg: #323433;
@@ -172,6 +172,35 @@
       --muted: #9ca3af;
       --border: #3a3c3b;
       --shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    body.theme-grafite .badge-paid {
+      background: #38bdf8;
+      color: #0b0f17;
+    }
+
+    body.theme-grafite .badge-pending {
+      background: #e06d1b;
+      color: #ffffff;
+    }
+
+    body.theme-grafite .badge-overdue {
+      background: #e03e3e;
+      color: #ffffff;
+    }
+
+    body.theme-grafite .badge-credit-status {
+      background: #22c55e;
+      color: #0b1710;
+    }
+
+    body.theme-grafite .btn-del-corner {
+      background: transparent;
+      color: #e03e3e;
+    }
+
+    body.theme-grafite .bill-notes {
+      border-left-color: #4b4e4d;
     }
 
     *, *::before, *::after {
