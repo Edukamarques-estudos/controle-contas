@@ -14,6 +14,7 @@
   <link id="appleTouchIconLink" rel="apple-touch-icon" href="./icon-192.png" />
 
   <style>
+    /* Design Tokens & Theme Palette */
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
@@ -237,6 +238,7 @@
 
     .hidden { display: none !important; }
 
+    /* Login Screen */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -296,6 +298,7 @@
       word-break: break-word;
     }
 
+    /* Home Screen */
     #homeScreen { min-height: 100vh; display: flex; flex-direction: column; padding-top: 64px; }
 
     .home-header {
@@ -478,6 +481,59 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
+    /* Real-time Market Header & Info Cards */
+    .realtime-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 4px 0 4px;
+      flex-wrap: wrap;
+    }
+
+    .realtime-header-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(30, 168, 102, 0.22);
+      display: inline-block;
+    }
+
+    .realtime-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .btn-refresh-mini {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .btn-refresh-mini:hover {
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
     .info-widget-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -491,21 +547,37 @@
     }
 
     .info-widget-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .info-widget-icon { font-size: 1.45rem; line-height: 1; width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .dollar-icon-badge { background: var(--success-bg); color: var(--success); font-weight: 900; font-size: 0.95rem; border: 1px solid rgba(30, 168, 102, 0.28); }
+    .info-widget-icon {
+      font-size: 1.25rem;
+      line-height: 1;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dollar-icon-badge { background: var(--success-bg); color: var(--success); font-weight: 900; font-size: 0.85rem; border: 1px solid rgba(30, 168, 102, 0.28); }
+    .rate-icon-badge { background: var(--primary-soft); color: var(--primary-text); font-weight: 800; font-size: 0.82rem; border: 1px solid var(--credit-border); }
+    .ibov-icon-badge { background: var(--warning-bg); color: var(--warning); font-weight: 900; font-size: 0.78rem; border: 1px solid var(--warning-border); }
     .weather-icon-badge { background: var(--primary-soft); }
+
     .info-widget-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .info-widget-title { font-size: 0.82rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .info-widget-sub { font-size: 0.74rem; color: var(--muted); }
+    .info-widget-title { font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .info-widget-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .info-widget-right { text-align: right; white-space: nowrap; }
-    .dollar-rate-value { font-size: 1.06rem; font-weight: 800; color: var(--success); }
+    .dollar-rate-value { font-size: 1.04rem; font-weight: 800; color: var(--success); }
+    .indicator-rate-value { font-size: 1.02rem; font-weight: 800; color: var(--primary-text); }
+    .ibov-rate-value { font-size: 1.02rem; font-weight: 800; color: var(--text); }
     .weather-temp { font-size: 1.05rem; font-weight: 800; color: var(--primary-text); }
-    .info-widget-meta { display: block; font-size: 0.68rem; color: var(--muted); }
+    .info-widget-meta { display: block; font-size: 0.67rem; color: var(--muted); }
 
     .home-footer { max-width: 680px; width: 100%; margin: 0 auto; padding: 4px 16px 20px 16px; display: flex; justify-content: center; align-items: center; gap: 8px; }
     .btn-adm-footer { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
     .btn-adm-footer:hover { border-color: var(--primary); color: var(--text); }
 
+    /* Drawer */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15, 20, 28, 0.55); backdrop-filter: blur(2px); display: none; z-index: 60; }
     .drawer-backdrop.active { display: block; }
 
@@ -530,6 +602,7 @@
     .drawer-item { width: 100%; justify-content: flex-start; background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: 0.86rem; font-weight: 600; text-align: left; }
     .drawer-item:hover { border-color: var(--primary); }
 
+    /* Subpages & Frozen Header */
     .frozen-header {
       position: fixed;
       top: 0;
@@ -781,6 +854,7 @@
     .version-pill { background: var(--primary-soft); color: var(--primary-text); padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .changelog-list { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; }
 
+    /* Modals */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 20, 28, 0.58); backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 70; }
     .modal-backdrop.active { display: flex; }
 
@@ -834,6 +908,7 @@
 </head>
 <body>
 
+<!-- Authentication Screen -->
 <div id="loginScreen">
   <div class="login-card">
     <div class="login-brand-row">
@@ -872,6 +947,7 @@
   </div>
 </div>
 
+<!-- Home Screen -->
 <div id="homeScreen" class="hidden">
   <header class="home-header" id="homeHeader">
     <div class="home-header-inner">
@@ -938,7 +1014,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 161220260008</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 161220260009</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -959,31 +1035,107 @@
       </div>
     </button>
 
-    <section class="info-widget-card" id="dollarCard" aria-label="Cotação do Dólar">
+    <!-- Real-time Indicators Header -->
+    <div class="realtime-header-bar">
+      <span class="realtime-header-title">
+        <span class="live-dot"></span>
+        Indicadores em Tempo Real
+      </span>
+      <div class="realtime-header-right">
+        <span id="marketLastUpdateLabel">Atualizando...</span>
+        <button type="button" class="btn-refresh-mini" id="btnRefreshIndicators" onclick="refreshAllRealtimeWidgets(true)" title="Atualizar indicadores agora">
+          ↻ Atualizar
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. Dólar Comercial (USD/BRL) -->
+    <section class="info-widget-card" id="dollarCard" aria-label="Dólar Comercial (USD/BRL)">
       <div class="info-widget-main">
-        <span class="info-widget-icon dollar-icon-badge">US$</span>
+        <span class="info-widget-icon dollar-icon-badge">USD</span>
         <div class="info-widget-text">
-          <span class="info-widget-title">Dólar Comercial (USD → BRL)</span>
-          <span class="info-widget-sub" id="dollarSub">Consultando câmbio...</span>
+          <span class="info-widget-title">Dólar Comercial (USD/BRL)</span>
+          <span class="info-widget-sub" id="dollarSub">Consultando câmbio ao vivo...</span>
         </div>
       </div>
       <div class="info-widget-right">
         <span class="dollar-rate-value" id="dollarValue">R$ --,--</span>
-        <span class="info-widget-meta" id="dollarMeta">1 USD</span>
+        <span class="info-widget-meta" id="dollarMeta">Tempo real</span>
       </div>
     </section>
 
-    <section class="info-widget-card" id="weatherCard" aria-label="Clima local">
+    <!-- 2. Inflação (IPCA 12m) -->
+    <section class="info-widget-card" id="ipcaCard" aria-label="Inflação (IPCA 12m)">
+      <div class="info-widget-main">
+        <span class="info-widget-icon rate-icon-badge">%</span>
+        <div class="info-widget-text">
+          <span class="info-widget-title">Inflação (IPCA 12m)</span>
+          <span class="info-widget-sub" id="ipcaSub">Consultando BCB SGS...</span>
+        </div>
+      </div>
+      <div class="info-widget-right">
+        <span class="indicator-rate-value" id="ipcaValue">--,--%</span>
+        <span class="info-widget-meta" id="ipcaMeta">12 meses</span>
+      </div>
+    </section>
+
+    <!-- 3. Taxa Selic (Meta) -->
+    <section class="info-widget-card" id="selicCard" aria-label="Taxa Selic (Meta)">
+      <div class="info-widget-main">
+        <span class="info-widget-icon rate-icon-badge">BCB</span>
+        <div class="info-widget-text">
+          <span class="info-widget-title">Taxa Selic (Meta)</span>
+          <span class="info-widget-sub" id="selicSub">Consultando taxa básica...</span>
+        </div>
+      </div>
+      <div class="info-widget-right">
+        <span class="indicator-rate-value" id="selicValue">--,--%</span>
+        <span class="info-widget-meta" id="selicMeta">a.a.</span>
+      </div>
+    </section>
+
+    <!-- 4. CDI (Taxa DI) -->
+    <section class="info-widget-card" id="cdiCard" aria-label="CDI (Taxa DI)">
+      <div class="info-widget-main">
+        <span class="info-widget-icon rate-icon-badge">DI</span>
+        <div class="info-widget-text">
+          <span class="info-widget-title">CDI (Taxa DI)</span>
+          <span class="info-widget-sub" id="cdiSub">Consultando taxa DI...</span>
+        </div>
+      </div>
+      <div class="info-widget-right">
+        <span class="indicator-rate-value" id="cdiValue">--,--%</span>
+        <span class="info-widget-meta" id="cdiMeta">Taxa DI</span>
+      </div>
+    </section>
+
+    <!-- 5. Ibovespa (IBOV) -->
+    <section class="info-widget-card" id="ibovCard" aria-label="Ibovespa (IBOV)">
+      <div class="info-widget-main">
+        <span class="info-widget-icon ibov-icon-badge">B3</span>
+        <div class="info-widget-text">
+          <span class="info-widget-title">Ibovespa (IBOV)</span>
+          <span class="info-widget-sub" id="ibovSub">Consultando índice da bolsa...</span>
+        </div>
+      </div>
+      <div class="info-widget-right">
+        <span class="ibov-rate-value" id="ibovValue">---.--- pts</span>
+        <span class="info-widget-meta" id="ibovMeta">IBOV</span>
+      </div>
+    </section>
+
+    <!-- 6. Clima / Temperatura local sempre por último -->
+    <section class="info-widget-card" id="weatherCard" aria-label="Clima e temperatura local">
       <div class="info-widget-main">
         <span class="info-widget-icon weather-icon-badge" id="weatherIcon">⛅</span>
         <div class="info-widget-text">
           <span class="info-widget-title" id="weatherPlace">Localizando clima...</span>
-          <span class="info-widget-sub" id="weatherDesc">Fonte gratuita: Open-Meteo</span>
+          <span class="info-widget-sub" id="weatherDesc">Temperatura e condições locais</span>
         </div>
       </div>
       <div class="info-widget-right">
         <span class="weather-temp" id="weatherTemp">--°C</span>
-        <span class="info-widget-meta" id="weatherSub">Atualizando</span>
+        <span class="info-widget-meta" id="weatherSub">Tempo real</span>
       </div>
     </section>
   </main>
@@ -998,6 +1150,7 @@
   </footer>
 </div>
 
+<!-- Subpages Screen -->
 <div id="appScreens" class="hidden">
   <header class="frozen-header" id="frozenHeader">
     <div class="frozen-header-inner">
@@ -1167,13 +1320,13 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">161220260008</span>
+            <span class="version-pill">161220260009</span>
           </div>
           <ul class="changelog-list">
+            <li>Botão e modal de <strong>Mudar Senha</strong> na tela ADM com suporte a reautenticação.</li>
+            <li>Indicadores em tempo real (Dólar USD/BRL, IPCA 12m, Taxa Selic, CDI e Ibovespa) com atualização automática e manual.</li>
+            <li>Card de clima e temperatura local posicionado por último na tela inicial.</li>
             <li>Acesso direto aos lançamentos históricos para estudo.esm@gmail.com via Firebase Auth.</li>
-            <li>Envio de comprovante em JPG para escolher contato no WhatsApp.</li>
-            <li>Botões automáticos de cada semana do mês selecionado (1ª sem, 2ª sem, etc.) nos filtros.</li>
-            <li>Quantidades do mês exibidas na tela inicial com atalho direto ao clicar.</li>
           </ul>
         </div>
       </div>
@@ -1181,6 +1334,16 @@
 
     <section id="admView" class="hidden">
       <div class="adm-grid">
+        <div class="adm-card">
+          <h2>Segurança da Conta</h2>
+          <p>Altere a senha da conta autenticada (<strong id="admAccountEmailLabel">-</strong>) com segurança.</p>
+          <div class="adm-actions">
+            <button type="button" class="btn-primary" onclick="openChangePasswordModal()">
+              🔑 Mudar Senha
+            </button>
+          </div>
+        </div>
+
         <div class="adm-card">
           <h2>Tipos de Lançamento</h2>
           <p>Tipos disponíveis: <strong>a pagar</strong> e <strong>a receber</strong>.</p>
@@ -1229,8 +1392,10 @@
   </div>
 </div>
 
+<!-- FAB Add -->
 <button type="button" class="fab-add hidden" id="btnNewItem" onclick="openNewModal()" title="Novo lançamento">+</button>
 
+<!-- Drawer -->
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()">
   <aside class="drawer-panel" onclick="event.stopPropagation()">
     <div class="drawer-header">
@@ -1245,6 +1410,38 @@
   </aside>
 </div>
 
+<!-- Change Password Modal -->
+<div class="modal-backdrop" id="changePasswordModal" onclick="if(event.target===this) closeModal('changePasswordModal')">
+  <div class="modal">
+    <h2>Mudar Senha</h2>
+    <p class="subtitle">Defina uma nova senha com pelo menos 6 caracteres.</p>
+    <form id="changePasswordForm" onsubmit="submitChangePassword(event)">
+      <div class="form-group">
+        <label for="newPasswordInput">Nova senha *</label>
+        <input type="password" id="newPasswordInput" placeholder="Mínimo de 6 caracteres" minlength="6" required autocomplete="new-password" />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmNewPasswordInput">Confirmar nova senha *</label>
+        <input type="password" id="confirmNewPasswordInput" placeholder="Repita a nova senha" minlength="6" required autocomplete="new-password" />
+      </div>
+
+      <div class="form-group hidden" id="currentPasswordReauthGroup">
+        <label for="currentPasswordReauthInput">Senha atual (necessária para confirmar) *</label>
+        <input type="password" id="currentPasswordReauthInput" placeholder="Digite sua senha atual" autocomplete="current-password" />
+      </div>
+
+      <div id="changePasswordErrorBox" class="auth-error-msg hidden"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('changePasswordModal')">Cancelar</button>
+        <button type="submit" class="btn-primary" id="btnSubmitNewPassword">Salvar Nova Senha</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Receipt Modal -->
 <div class="modal-backdrop" id="receiptModal">
   <div class="modal">
     <h2>Comprovante em Papel-Moeda</h2>
@@ -1257,6 +1454,7 @@
   </div>
 </div>
 
+<!-- Report Modal -->
 <div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeModal('reportModal')">
   <div class="modal modal-wide">
     <div class="no-print">
@@ -1303,6 +1501,7 @@
   </div>
 </div>
 
+<!-- Reminders Modal -->
 <div class="modal-backdrop" id="remindersModal" onclick="if(event.target===this) closeModal('remindersModal')">
   <div class="modal">
     <h2>Lembretes & Vencimentos</h2>
@@ -1314,6 +1513,7 @@
   </div>
 </div>
 
+<!-- Form Modal -->
 <div class="modal-backdrop" id="formModal">
   <div class="modal">
     <h2 id="modalTitle">Novo Lançamento</h2>
@@ -1368,6 +1568,7 @@
   </div>
 </div>
 
+<!-- System Alert/Confirm Modal -->
 <div class="modal-backdrop" id="systemDialogModal" style="z-index: 120;">
   <div class="modal" style="max-width: 400px;">
     <h2 id="sysDialogTitle">Aviso</h2>
@@ -1389,11 +1590,14 @@
     onAuthStateChanged,
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
-    signOut
+    signOut,
+    updatePassword,
+    EmailAuthProvider,
+    reauthenticateWithCredential
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "161220260008";
+  const APP_VERSION = "161220260009";
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyA-pzmYjyhKbtHb30UKUPGcMrGSQD5VdYw",
     authDomain: "controle-contas-6fa7e.firebaseapp.com",
@@ -1467,6 +1671,7 @@
     });
   }
 
+  // PWA Install Prompt
   let deferredInstallPrompt = null;
 
   function isRunningStandalone() {
@@ -1523,6 +1728,7 @@
     }
   };
 
+  // Action Icons
   const ICON_RECEIPT = `
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -1552,6 +1758,7 @@
     </svg>
   `;
 
+  // ATM Currency Mask
   const amountInput = document.getElementById('amount');
 
   function formatAtmCurrencyFromNumber(num) {
@@ -1578,6 +1785,7 @@
     amountInput.value = formatAtmInputFromDigits(amountInput.value);
   });
 
+  // Firebase Init
   const app = initializeApp(FIREBASE_CONFIG);
   const auth = getAuth(app);
   const db = getDatabase(app);
@@ -1724,9 +1932,11 @@
     const loginScreen = document.getElementById('loginScreen');
     const homeScreen = document.getElementById('homeScreen');
     const labelEl = document.getElementById('homeUserLabel');
+    const admEmailEl = document.getElementById('admAccountEmailLabel');
 
     if (!session) {
       detachListeners();
+      stopRealtimePolling();
       loginScreen.classList.remove('hidden');
       homeScreen.classList.add('hidden');
       document.getElementById('appScreens').classList.add('hidden');
@@ -1739,12 +1949,14 @@
     labelEl.textContent = session.isOwner
       ? 'PagMemo • estudo.esm@gmail.com'
       : `PagMemo • ${session.email}`;
+    if (admEmailEl) admEmailEl.textContent = session.email;
+
     bindDatabase(session);
     updateInstallBannerVisibility();
-    loadDollarRate();
-    loadLocalWeather();
+    startRealtimePolling();
   }
 
+  // Auth Flow
   let authMode = 'login';
 
   function setAuthError(msg = '') {
@@ -1822,9 +2034,94 @@
     try {
       await signOut(auth);
     } catch {
-      // Ignora erro ao sair
+      // Ignore sign-out error
     }
     setAuthMode('login');
+  };
+
+  // Change Password Flow in ADM
+  function setChangePasswordError(msg = '') {
+    const box = document.getElementById('changePasswordErrorBox');
+    if (!msg) {
+      box.textContent = '';
+      box.classList.add('hidden');
+      return;
+    }
+    box.textContent = msg;
+    box.classList.remove('hidden');
+  }
+
+  window.openChangePasswordModal = function() {
+    if (!auth.currentUser) {
+      showAppAlert('Você precisa estar autenticado para alterar a senha.');
+      return;
+    }
+    document.getElementById('changePasswordForm').reset();
+    document.getElementById('currentPasswordReauthGroup').classList.add('hidden');
+    document.getElementById('currentPasswordReauthInput').required = false;
+    setChangePasswordError('');
+    document.getElementById('changePasswordModal').classList.add('active');
+  };
+
+  window.submitChangePassword = async function(e) {
+    e.preventDefault();
+    setChangePasswordError('');
+
+    const user = auth.currentUser;
+    if (!user || !user.email) {
+      setChangePasswordError('Sessão inválida. Faça login novamente.');
+      return;
+    }
+
+    const newPass = document.getElementById('newPasswordInput').value;
+    const confirmNewPass = document.getElementById('confirmNewPasswordInput').value;
+    const currentPassGroup = document.getElementById('currentPasswordReauthGroup');
+    const currentPassInput = document.getElementById('currentPasswordReauthInput');
+
+    if (newPass.length < 6) {
+      setChangePasswordError('A nova senha deve ter pelo menos 6 caracteres.');
+      return;
+    }
+    if (newPass !== confirmNewPass) {
+      setChangePasswordError('A confirmação da nova senha não coincide.');
+      return;
+    }
+
+    const btn = document.getElementById('btnSubmitNewPassword');
+    btn.disabled = true;
+
+    try {
+      if (!currentPassGroup.classList.contains('hidden')) {
+        const curPass = currentPassInput.value;
+        if (!curPass) {
+          setChangePasswordError('Informe sua senha atual para confirmar a troca.');
+          btn.disabled = false;
+          return;
+        }
+        const credential = EmailAuthProvider.credential(user.email, curPass);
+        await reauthenticateWithCredential(user, credential);
+      }
+
+      await updatePassword(user, newPass);
+      closeModal('changePasswordModal');
+      await showAppAlert('Sua senha foi alterada com sucesso!', 'Senha Atualizada');
+    } catch (err) {
+      const code = err?.code || '';
+      if (code === 'auth/requires-recent-login') {
+        currentPassGroup.classList.remove('hidden');
+        currentPassInput.required = true;
+        currentPassInput.focus();
+        setChangePasswordError('Por segurança, digite sua senha atual abaixo para confirmar a alteração.');
+      } else if (code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+        setChangePasswordError('Senha atual incorreta. Tente novamente.');
+      } else if (code === 'auth/weak-password') {
+        setChangePasswordError('Escolha uma senha mais forte (mínimo de 6 caracteres).');
+      } else {
+        setChangePasswordError(`Não foi possível mudar a senha (${code || 'erro inesperado'}).`);
+      }
+    } finally {
+      btn.disabled = false;
+    }
   };
 
   onAuthStateChanged(auth, (user) => {
@@ -1842,6 +2139,7 @@
     applySessionScreen();
   });
 
+  // System Dialog Helpers (No alert/confirm)
   function openSystemDialog({ title = 'Aviso', message = '', showCancel = false, showInput = false, defaultValue = '' }) {
     return new Promise((resolve) => {
       const modal = document.getElementById('systemDialogModal');
@@ -1879,6 +2177,7 @@
     return openSystemDialog({ title, message, showCancel: true });
   }
 
+  // Theme Management
   const themeToggleBtn = document.getElementById('themeToggle');
 
   function applyTheme(theme) {
@@ -1901,44 +2200,241 @@
     applyTheme(next);
   };
 
-  async function loadDollarRate() {
+  // Real-time Market Indicators & Local Weather Widgets
+  let realtimePollTimer = null;
+  let isRefreshingIndicators = false;
+
+  function formatNowTimeBR() {
+    const now = new Date();
+    return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+
+  function formatBcbDate(bcbDateStr) {
+    // Expected format dd/mm/yyyy
+    if (!bcbDateStr || typeof bcbDateStr !== 'string') return '';
+    return bcbDateStr;
+  }
+
+  function parsePtNumber(val) {
+    if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+    if (!val) return null;
+    const cleaned = String(val).replace(/[^\d,.-]/g, '').replace(',', '.');
+    const num = parseFloat(cleaned);
+    return Number.isFinite(num) ? num : null;
+  }
+
+  async function fetchBcbSeriesLatest(seriesCode) {
+    const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${seriesCode}/dados/ultimos/1?formato=json`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error('Empty BCB series');
+    const last = data[data.length - 1];
+    const numeric = parsePtNumber(last.valor);
+    if (numeric === null) throw new Error('Invalid BCB value');
+    return { value: numeric, date: last.data || '' };
+  }
+
+  async function fetchBcbSeriesRecent(seriesCode, count = 12) {
+    const url = `https://api.bcb.gov.br/dados/serie/bcdata.sgs.${seriesCode}/dados/ultimos/${count}?formato=json`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error('Empty BCB series');
+    return data
+      .map(row => ({ value: parsePtNumber(row.valor), date: row.data || '' }))
+      .filter(r => r.value !== null);
+  }
+
+  async function updateDollarWidget() {
     const valueEl = document.getElementById('dollarValue');
     const subEl = document.getElementById('dollarSub');
     const metaEl = document.getElementById('dollarMeta');
 
     try {
-      const res = await fetch('https://open.er-api.com/v6/latest/USD');
+      const res = await fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
         const rate = Number(data?.rates?.BRL);
         if (rate > 0) {
           valueEl.textContent = rate.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-          subEl.textContent = 'Câmbio atualizado';
+          subEl.textContent = `Câmbio ao vivo • ${formatNowTimeBR()}`;
           metaEl.textContent = '1 USD';
           return;
         }
       }
     } catch {
-      // Tenta fonte reserva
+      // Fallback below
     }
 
     try {
-      const fallbackRes = await fetch('https://api.frankfurter.dev/v2/rate/usd/brl');
+      const fallbackRes = await fetch('https://api.frankfurter.dev/v2/rate/usd/brl', { cache: 'no-store' });
       if (fallbackRes.ok) {
         const fData = await fallbackRes.json();
         const rate = Number(fData?.rate);
         if (rate > 0) {
           valueEl.textContent = rate.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-          subEl.textContent = `Ref. ${fData.date || 'hoje'}`;
+          subEl.textContent = `Ref. ${fData.date || 'hoje'} • ${formatNowTimeBR()}`;
           metaEl.textContent = '1 USD';
           return;
         }
       }
     } catch {
-      // Sem conexão
+      // Fallback below
     }
 
-    subEl.textContent = 'Cotação indisponível no momento';
+    subEl.textContent = `Sem resposta da API • ${formatNowTimeBR()}`;
+  }
+
+  async function updateIpca12mWidget() {
+    const valueEl = document.getElementById('ipcaValue');
+    const subEl = document.getElementById('ipcaSub');
+    const metaEl = document.getElementById('ipcaMeta');
+
+    // First try BCB SGS 13522 (IPCA acumulado 12 meses)
+    try {
+      const latest12m = await fetchBcbSeriesLatest(13522);
+      valueEl.textContent = `${latest12m.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+      subEl.textContent = `BCB SGS (12m) • Ref. ${formatBcbDate(latest12m.date)}`;
+      metaEl.textContent = formatNowTimeBR();
+      return;
+    } catch {
+      // Try computing 12m from monthly IPCA series 433
+    }
+
+    try {
+      const months = await fetchBcbSeriesRecent(433, 12);
+      if (months.length >= 12) {
+        let factor = 1;
+        months.slice(-12).forEach(m => {
+          factor *= (1 + m.value / 100);
+        });
+        const acc12m = (factor - 1) * 100;
+        const lastDate = months[months.length - 1].date;
+        valueEl.textContent = `${acc12m.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+        subEl.textContent = `Acum. 12m (SGS 433) • ${formatBcbDate(lastDate)}`;
+        metaEl.textContent = formatNowTimeBR();
+        return;
+      }
+    } catch {
+      // Fallback below
+    }
+
+    subEl.textContent = `Aguardando BCB • ${formatNowTimeBR()}`;
+  }
+
+  async function updateSelicWidget() {
+    const valueEl = document.getElementById('selicValue');
+    const subEl = document.getElementById('selicSub');
+    const metaEl = document.getElementById('selicMeta');
+
+    try {
+      // BCB SGS 432 = Taxa Selic meta definida pelo Copom (% a.a.)
+      const res = await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json', { cache: 'no-store' });
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length) {
+          const last = rows[rows.length - 1];
+          const val = parsePtNumber(last.valor);
+          if (val !== null) {
+            valueEl.textContent = `${val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+            subEl.textContent = `Meta Copom • Ref. ${formatBcbDate(last.data)}`;
+            metaEl.textContent = `a.a. • ${formatNowTimeBR()}`;
+            return;
+          }
+        }
+      }
+    } catch {
+      // Try BrasilAPI fallback
+    }
+
+    try {
+      const bRes = await fetch('https://brasilapi.com.br/api/taxas/v1/selic', { cache: 'no-store' });
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        const val = parsePtNumber(bData?.valor);
+        if (val !== null) {
+          valueEl.textContent = `${val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+          subEl.textContent = `BrasilAPI • ${formatNowTimeBR()}`;
+          metaEl.textContent = 'a.a.';
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+
+    subEl.textContent = `Aguardando BCB • ${formatNowTimeBR()}`;
+  }
+
+  async function updateCdiWidget() {
+    const valueEl = document.getElementById('cdiValue');
+    const subEl = document.getElementById('cdiSub');
+    const metaEl = document.getElementById('cdiMeta');
+
+    // Try BrasilAPI taxas first
+    try {
+      const bRes = await fetch('https://brasilapi.com.br/api/taxas/v1/cdi', { cache: 'no-store' });
+      if (bRes.ok) {
+        const bData = await bRes.json();
+        const val = parsePtNumber(bData?.valor);
+        if (val !== null) {
+          valueEl.textContent = `${val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+          subEl.textContent = `Taxa DI • ${formatNowTimeBR()}`;
+          metaEl.textContent = 'a.a.';
+          return;
+        }
+      }
+    } catch {
+      // Fallback to BCB SGS 4392 (CDI overnight anualizado)
+    }
+
+    try {
+      const latestCdi = await fetchBcbSeriesLatest(4392);
+      valueEl.textContent = `${latestCdi.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+      subEl.textContent = `BCB SGS 4392 • Ref. ${formatBcbDate(latestCdi.date)}`;
+      metaEl.textContent = `a.a. • ${formatNowTimeBR()}`;
+      return;
+    } catch {
+      // Fallback below
+    }
+
+    subEl.textContent = `Aguardando taxa DI • ${formatNowTimeBR()}`;
+  }
+
+  async function updateIbovespaWidget() {
+    const valueEl = document.getElementById('ibovValue');
+    const subEl = document.getElementById('ibovSub');
+    const metaEl = document.getElementById('ibovMeta');
+
+    // Public Yahoo Finance chart endpoint for ^BVSP (Ibovespa)
+    try {
+      const url = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?interval=1m&range=1d';
+      const res = await fetch(url, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        const meta = data?.chart?.result?.[0]?.meta;
+        const price = Number(meta?.regularMarketPrice);
+        const prevClose = Number(meta?.chartPreviousClose || meta?.previousClose);
+        if (price > 0) {
+          const ptsFormatted = Math.round(price).toLocaleString('pt-BR');
+          valueEl.textContent = `${ptsFormatted} pts`;
+          if (prevClose > 0) {
+            const pct = ((price - prevClose) / prevClose) * 100;
+            const sign = pct >= 0 ? '+' : '';
+            metaEl.textContent = `${sign}${pct.toFixed(2).replace('.', ',')}%`;
+          } else {
+            metaEl.textContent = 'IBOV';
+          }
+          subEl.textContent = `B3 • Atualizado ${formatNowTimeBR()}`;
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+
+    subEl.textContent = `Mercado / cotação • ${formatNowTimeBR()}`;
   }
 
   function weatherCodeInfo(code) {
@@ -1961,7 +2457,7 @@
 
     try {
       const [weatherRes, geoRes] = await Promise.allSettled([
-        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`),
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&timezone=auto`, { cache: 'no-store' }),
         fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=12&addressdetails=1`)
       ]);
 
@@ -1982,13 +2478,13 @@
         placeEl.textContent = locationName;
         descEl.textContent = `${info.text} • Umidade ${cur.relative_humidity_2m ?? '--'}%`;
         tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
-        subEl.textContent = 'Open-Meteo';
+        subEl.textContent = `Tempo real • ${formatNowTimeBR()}`;
         iconEl.textContent = info.icon;
       }
     } catch {
       placeEl.textContent = fallbackLabel;
       descEl.textContent = 'Clima indisponível no momento';
-      subEl.textContent = 'Open-Meteo';
+      subEl.textContent = formatNowTimeBR();
     }
   }
 
@@ -2004,6 +2500,50 @@
     );
   }
 
+  window.refreshAllRealtimeWidgets = async function(includeWeather = true) {
+    if (isRefreshingIndicators) return;
+    isRefreshingIndicators = true;
+    const btn = document.getElementById('btnRefreshIndicators');
+    if (btn) btn.textContent = '⏳ Atualizando...';
+
+    try {
+      await Promise.allSettled([
+        updateDollarWidget(),
+        updateIpca12mWidget(),
+        updateSelicWidget(),
+        updateCdiWidget(),
+        updateIbovespaWidget()
+      ]);
+      if (includeWeather) {
+        loadLocalWeather();
+      }
+      const stampEl = document.getElementById('marketLastUpdateLabel');
+      if (stampEl) stampEl.textContent = `Atualizado às ${formatNowTimeBR()}`;
+    } finally {
+      isRefreshingIndicators = false;
+      if (btn) btn.textContent = '↻ Atualizar';
+    }
+  };
+
+  function startRealtimePolling() {
+    stopRealtimePolling();
+    refreshAllRealtimeWidgets(true);
+    // Auto-refresh indicators every 30 seconds for live tracking
+    realtimePollTimer = setInterval(() => {
+      if (getActiveSession() && currentPage === 'home') {
+        refreshAllRealtimeWidgets(false);
+      }
+    }, 30000);
+  }
+
+  function stopRealtimePolling() {
+    if (realtimePollTimer) {
+      clearInterval(realtimePollTimer);
+      realtimePollTimer = null;
+    }
+  }
+
+  // Navigation & Filters State
   let currentPage = 'home';
   let periodMode = 'month';
   let activeMonthWeekIndex = null;
@@ -2180,6 +2720,7 @@
     updateBellReminders();
     updateHomeMonthCounts();
     updateInstallBannerVisibility();
+    refreshAllRealtimeWidgets(false);
   };
 
   window.switchPage = function(page) {
@@ -2297,6 +2838,7 @@
     }, 120);
   };
 
+  // Month Week Pills
   function renderMonthWeeksButtons() {
     const container = document.getElementById('monthWeeksRow');
     if (!container) return;
@@ -2491,7 +3033,12 @@
   window.closeAllMultiPanels = () => document.querySelectorAll('.multi-panel').forEach(p => p.classList.remove('open'));
   document.addEventListener('click', () => closeAllMultiPanels());
 
+  // ADM Config
   function renderAdmConfig() {
+    const session = getActiveSession();
+    const admEmailEl = document.getElementById('admAccountEmailLabel');
+    if (admEmailEl && session) admEmailEl.textContent = session.email;
+
     const sortedTypes = sortTypesAlpha(customTypes);
     const sortedCats = sortStringsAlpha(customCategories);
     const sortedPays = sortStringsAlpha(customPaymentMethods);
@@ -2584,6 +3131,7 @@
     await set(ref(db, paths.paymentMethodsPath), next);
   };
 
+  // CRUD Modal & Actions
   function populateFormSelects(selectedType = '', selectedCategory = '', selectedPayment = '') {
     const typeSelect = document.getElementById('launchType');
     const catSelect = document.getElementById('category');
@@ -2700,6 +3248,7 @@
     await remove(ref(db, `${source || paths.lancamentosPath}/${id}`));
   };
 
+  // Reports
   window.openReportModal = function() {
     closeDrawer();
     document.getElementById('reportPeriodPreset').value = 'thisMonth';
@@ -2772,6 +3321,7 @@
     `;
   };
 
+  // Banknote Receipt Canvas Generator
   function drawRoundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -2969,6 +3519,7 @@
     document.getElementById('receiptModal').classList.add('active');
   };
 
+  // Backup & Import
   window.exportAllData = function() {
     const items = getAllRecords().map(({ _source, ...rest }) => rest);
     const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
@@ -3020,6 +3571,7 @@
     reader.readAsText(file, 'UTF-8');
   };
 
+  // Formatting Helpers
   function formatCurrency(val) {
     return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   }
@@ -3046,6 +3598,7 @@
     return String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
+  // Main Render
   window.render = function() {
     if (currentPage !== 'financeiro') return;
     renderMonthWeeksButtons();
