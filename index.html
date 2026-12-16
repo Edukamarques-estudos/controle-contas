@@ -278,7 +278,7 @@
 
     .hidden { display: none !important; }
 
-    /* ================= TELA DE LOGIN GOOGLE (EMAIL + SENHA) ================= */
+    /* ================= TELA DE LOGIN ================= */
     #loginScreen {
       min-height: 100vh;
       display: flex;
@@ -1619,14 +1619,14 @@
 </head>
 <body>
 
-<!-- ==================== TELA DE LOGIN GOOGLE (E-MAIL + SENHA) ==================== -->
+<!-- ==================== TELA DE LOGIN FIREBASE AUTH ==================== -->
 <div id="loginScreen">
   <div class="login-card">
     <div class="login-brand-row">
       <span id="loginBagIcon"></span>
       <h1>PagMemo</h1>
     </div>
-    <p id="loginSubtitle">Entre com seu e-mail Google e senha para acessar seu espaço no PagMemo.</p>
+    <p id="loginSubtitle">Entre com seu e-mail e senha para acessar seu espaço no PagMemo.</p>
 
     <div class="auth-mode-tabs">
       <button type="button" class="auth-tab-btn active" id="tabLoginMode" onclick="setAuthMode('login')">Entrar</button>
@@ -1635,12 +1635,12 @@
 
     <form id="authForm" onsubmit="submitAuthForm(event)" style="display:flex; flex-direction:column; gap:10px; text-align:left;">
       <div class="form-group" style="margin-bottom:0;">
-        <label for="googleAccountInput">E-mail Google *</label>
+        <label for="googleAccountInput">E-mail *</label>
         <input type="email" id="googleAccountInput" placeholder="seu.email@gmail.com" required autocomplete="email" />
       </div>
 
       <div class="form-group" style="margin-bottom:0;">
-        <label for="googlePasswordInput">Senha Google *</label>
+        <label for="googlePasswordInput">Senha *</label>
         <input type="password" id="googlePasswordInput" placeholder="Digite sua senha (mín. 6 caracteres)" required minlength="6" autocomplete="current-password" />
       </div>
 
@@ -1652,12 +1652,6 @@
       <div id="authErrorBox" class="auth-error-msg hidden"></div>
 
       <button type="submit" class="btn-primary" id="authSubmitBtn" style="width:100%; padding:10px 14px; font-size:0.88rem; font-weight:700;">
-        <svg width="18" height="18" viewBox="0 0 24 24">
-          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-          <path fill="#FBBC05" d="M5.27 14.29c-.24-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-        </svg>
         <span id="authSubmitText">Entrar com E-mail e Senha</span>
       </button>
     </form>
@@ -1731,7 +1725,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 121220260006</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 161220260007</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1752,7 +1746,6 @@
       </div>
     </button>
 
-    <!-- COTAÇÃO DO DÓLAR ACIMA DA TEMPERATURA -->
     <section class="info-widget-card" id="dollarCard" aria-label="Cotação do Dólar">
       <div class="info-widget-main">
         <span class="info-widget-icon dollar-icon-badge">US$</span>
@@ -1767,7 +1760,6 @@
       </div>
     </section>
 
-    <!-- CLIMA ACIMA DO ADM -->
     <section class="info-widget-card" id="weatherCard" aria-label="Clima local">
       <div class="info-widget-main">
         <span class="info-widget-icon weather-icon-badge" id="weatherIcon">⛅</span>
@@ -1963,13 +1955,13 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">121220260006</span>
+            <span class="version-pill">161220260007</span>
           </div>
           <ul class="changelog-list">
-            <li>Manifesto externo (<code>manifest.json</code>) e Service Worker (<code>sw.js</code>) prontos para GitHub Pages e PWABuilder.</li>
+            <li>Login conectado ao Firebase Authentication (e-mail e senha) com regras protegidas.</li>
+            <li>Envio de comprovante em JPG para escolher contato no WhatsApp.</li>
             <li>Botões automáticos de cada semana do mês selecionado (1ª sem, 2ª sem, etc.) nos filtros.</li>
-            <li>Quantidades do mês exibidas na tela inicial (ex.: a pagar e a receber) com atalho direto ao clicar.</li>
-            <li>Tipos padronizados como "a pagar" e "a receber".</li>
+            <li>Quantidades do mês exibidas na tela inicial com atalho direto ao clicar.</li>
           </ul>
         </div>
       </div>
@@ -2182,10 +2174,22 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, set, update, remove, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import {
+    getAuth,
+    onAuthStateChanged,
+    signInWithEmailAndPassword,
+    createUserWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "121220260006";
-  const FIREBASE_DATABASE_URL = "https://controle-contas-6fa7e-default-rtdb.firebaseio.com";
+  const APP_VERSION = "161220260007";
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyA-pzmYjyhKbtHb30UKUPGcMrGSQD5VdYw",
+    authDomain: "controle-contas-6fa7e.firebaseapp.com",
+    databaseURL: "https://controle-contas-6fa7e-default-rtdb.firebaseio.com",
+    projectId: "controle-contas-6fa7e"
+  };
   const DEFAULT_PAYMENT_METHOD = "Não informado";
   const OWNER_EMAIL = "estudo.esm@gmail.com";
 
@@ -2296,7 +2300,7 @@
 
     if (isAndroid) {
       await showAppAlert(
-        'No Android (Chrome): toque nos 3 pontinhos (⋮) e selecione "Instalar aplicativo". Para gerar o arquivo .APK e instalar direto, use o PWABuilder com a URL do seu GitHub Pages.',
+        'No Android (Chrome): toque nos 3 pontinhos (⋮) e selecione "Instalar aplicativo".',
         'Instalar PagMemo no Android'
       );
     } else if (isWindows) {
@@ -2369,8 +2373,9 @@
     amountInput.value = formatAtmInputFromDigits(amountInput.value);
   });
 
-  // ================= FIREBASE & ISOLAMENTO POR CONTA =================
-  const app = initializeApp({ databaseURL: FIREBASE_DATABASE_URL });
+  // ================= FIREBASE AUTH + REALTIME DATABASE =================
+  const app = initializeApp(FIREBASE_CONFIG);
+  const auth = getAuth(app);
   const db = getDatabase(app);
 
   const DEFAULT_TYPES = sortTypesAlpha([
@@ -2386,54 +2391,15 @@
   let customCategories = [...DEFAULT_CATEGORIES];
   let customPaymentMethods = [...DEFAULT_PAYMENT_METHODS];
   let dbListeners = [];
+  let activeSession = null;
 
   function isOwnerAccount(emailOrInput) {
     const clean = String(emailOrInput || '').trim().toLowerCase();
-    return clean === OWNER_EMAIL || clean === 'estudo.esm';
-  }
-
-  function buildUserKey(emailOrInput) {
-    const clean = String(emailOrInput || '').trim().toLowerCase();
-    if (isOwnerAccount(clean)) return 'owner_estudo_esm';
-    return clean.replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '') || 'usuario';
-  }
-
-  function fallbackHash(str) {
-    let h1 = 0x811c9dc5;
-    let h2 = 0x01000193;
-    const text = String(str || '');
-    for (let i = 0; i < text.length; i++) {
-      const ch = text.charCodeAt(i);
-      h1 ^= ch;
-      h1 = Math.imul(h1, 0x01000193);
-      h2 ^= ch + i;
-      h2 = Math.imul(h2, 0x85ebca6b);
-    }
-    return `fb_${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
-  }
-
-  async function hashPassword(password) {
-    const raw = String(password || '');
-    try {
-      if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
-        const enc = new TextEncoder().encode(raw);
-        const buf = await crypto.subtle.digest('SHA-256', enc);
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-    } catch {
-      // Usa fallback compatível caso crypto.subtle esteja indisponível
-    }
-    return fallbackHash(raw);
+    return clean === OWNER_EMAIL;
   }
 
   function getActiveSession() {
-    const raw = JSON.parse(localStorage.getItem('pagmemo_session') || 'null');
-    if (!raw || !raw.email || !raw.authenticated) return null;
-    return {
-      ...raw,
-      isOwner: isOwnerAccount(raw.email),
-      userKey: raw.userKey || buildUserKey(raw.email)
-    };
+    return activeSession;
   }
 
   function getDbPaths(session) {
@@ -2446,13 +2412,13 @@
         paymentMethodsPath: 'config/paymentMethods'
       };
     }
-    const key = session ? session.userKey : 'guest';
+    const uid = session ? session.uid : 'guest';
     return {
-      lancamentosPath: `users/${key}/lancamentos`,
+      lancamentosPath: `users/${uid}/lancamentos`,
       includeLegacy: false,
-      typesPath: `users/${key}/config/types`,
-      categoriesPath: `users/${key}/config/categories`,
-      paymentMethodsPath: `users/${key}/config/paymentMethods`
+      typesPath: `users/${uid}/config/types`,
+      categoriesPath: `users/${uid}/config/categories`,
+      paymentMethodsPath: `users/${uid}/config/paymentMethods`
     };
   }
 
@@ -2600,8 +2566,8 @@
       ? 'Cadastrar e Entrar com E-mail e Senha'
       : 'Entrar com E-mail e Senha';
     document.getElementById('loginSubtitle').textContent = isRegister
-      ? 'Crie seu acesso com e-mail Google e senha para iniciar seu espaço no PagMemo.'
-      : 'Entre com seu e-mail Google e senha para acessar seu espaço no PagMemo.';
+      ? 'Crie seu acesso com e-mail e senha para iniciar seu espaço no PagMemo.'
+      : 'Entre com seu e-mail e senha para acessar seu espaço no PagMemo.';
     setAuthError('');
   };
 
@@ -2614,7 +2580,7 @@
     const confirmPassword = document.getElementById('googleConfirmPasswordInput').value;
 
     if (!rawEmail || !rawEmail.includes('@')) {
-      setAuthError('Informe um e-mail Google válido.');
+      setAuthError('Informe um e-mail válido.');
       return;
     }
     if (!password || password.length < 6) {
@@ -2622,59 +2588,55 @@
       return;
     }
 
-    const userKey = buildUserKey(rawEmail);
-    const authRef = ref(db, `authAccounts/${userKey}`);
-    const pwHash = await hashPassword(password);
-
     try {
-      const snap = await get(authRef);
-      const existing = snap.val();
-
       if (authMode === 'register') {
         if (password !== confirmPassword) {
           setAuthError('As senhas não conferem.');
           return;
         }
-        if (existing && existing.passwordHash) {
-          setAuthError('Este e-mail já possui cadastro. Mude para "Entrar".');
-          return;
-        }
-        await set(authRef, {
-          email: rawEmail,
-          passwordHash: pwHash,
-          createdAt: new Date().toISOString()
-        });
+        await createUserWithEmailAndPassword(auth, rawEmail, password);
       } else {
-        if (!existing || !existing.passwordHash) {
-          setAuthError('Usuário novo ou sem senha cadastrada. Clique em "Novo usuário (Cadastrar)" para criar sua senha.');
-          return;
-        }
-        if (existing.passwordHash !== pwHash) {
-          setAuthError('E-mail ou senha incorretos.');
-          return;
-        }
+        await signInWithEmailAndPassword(auth, rawEmail, password);
       }
-
-      localStorage.setItem('pagmemo_session', JSON.stringify({
-        provider: 'google-email-password',
-        email: rawEmail,
-        userKey,
-        authenticated: true
-      }));
       document.getElementById('googlePasswordInput').value = '';
       document.getElementById('googleConfirmPasswordInput').value = '';
-      applySessionScreen();
     } catch (err) {
-      const detail = err?.code || err?.message || 'falha de comunicação com o banco';
-      setAuthError(`Erro ao acessar o banco (${detail}). Confira sua conexão ou as regras do Firebase.`);
+      const code = err?.code || '';
+      if (code === 'auth/email-already-in-use') {
+        setAuthError('Este e-mail já está cadastrado. Clique em "Entrar".');
+      } else if (code === 'auth/user-not-found' || code === 'auth/invalid-credential') {
+        setAuthError('E-mail ou senha inválidos (ou clique em "Novo usuário (Cadastrar)" para criar a conta).');
+      } else if (code === 'auth/operation-not-allowed') {
+        setAuthError('Ative "E-mail/senha" no Firebase Console → Authentication → Sign-in method.');
+      } else {
+        setAuthError(`Erro na autenticação (${code || 'falha de conexão'}).`);
+      }
     }
   };
 
-  window.logoutToLogin = function() {
-    localStorage.removeItem('pagmemo_session');
+  window.logoutToLogin = async function() {
+    try {
+      await signOut(auth);
+    } catch {
+      // Ignora erro ao sair
+    }
     setAuthMode('login');
-    applySessionScreen();
   };
+
+  onAuthStateChanged(auth, (user) => {
+    if (user && user.email) {
+      const email = user.email.toLowerCase();
+      activeSession = {
+        uid: user.uid,
+        email,
+        isOwner: isOwnerAccount(email),
+        authenticated: true
+      };
+    } else {
+      activeSession = null;
+    }
+    applySessionScreen();
+  });
 
   // ================= DIÁLOGOS =================
   function openSystemDialog({ title = 'Aviso', message = '', showCancel = false, showInput = false, defaultValue = '' }) {
@@ -2712,10 +2674,6 @@
 
   function showAppConfirm(message, title = 'Confirmação') {
     return openSystemDialog({ title, message, showCancel: true });
-  }
-
-  function showAppPrompt(message, defaultValue = '', title = 'Informar') {
-    return openSystemDialog({ title, message, showCancel: true, showInput: true, defaultValue });
   }
 
   // ================= TEMA CLARO / ESCURO / GRAFITE =================
