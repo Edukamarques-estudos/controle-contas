@@ -1014,7 +1014,7 @@
       <div class="menu-card-text">
         <span class="menu-card-title">MOVIMENTAÇÕES</span>
         <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 161220260009</span>
+        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 171220260001</span>
       </div>
       <div class="menu-card-icon">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
@@ -1320,13 +1320,14 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
-            <span class="version-pill">161220260009</span>
+            <span class="version-pill">171220260001</span>
           </div>
           <ul class="changelog-list">
+            <li>Comprovante em papel-moeda sem o número "50", mantendo a paleta da nota de 50 reais, bordas duplas, linhas onduladas e marca d'água suave do cachorro preto.</li>
+            <li>Novo cartão <strong>Marca d'água do Comprovante</strong> no ADM para enviar/remover a foto e ajustar a opacidade (padrão 0,14).</li>
+            <li>Indicadores em tempo real (Dólar USD/BRL, IPCA 12m, Taxa Selic, CDI via BCB SGS e Ibovespa via brapi.dev) com atualização automática a cada 60s e botão manual.</li>
             <li>Botão e modal de <strong>Mudar Senha</strong> na tela ADM com suporte a reautenticação.</li>
-            <li>Indicadores em tempo real (Dólar USD/BRL, IPCA 12m, Taxa Selic, CDI e Ibovespa) com atualização automática e manual.</li>
             <li>Card de clima e temperatura local posicionado por último na tela inicial.</li>
-            <li>Acesso direto aos lançamentos históricos para estudo.esm@gmail.com via Firebase Auth.</li>
           </ul>
         </div>
       </div>
@@ -1341,6 +1342,24 @@
             <button type="button" class="btn-primary" onclick="openChangePasswordModal()">
               🔑 Mudar Senha
             </button>
+          </div>
+        </div>
+
+        <div class="adm-card">
+          <h2>Marca d'água do Comprovante</h2>
+          <p>Envie a foto do cachorro preto para aparecer bem leve como marca d'água no canto direito do comprovante (padrão: <code>./pantera.jpg</code> se existir na pasta).</p>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <img id="admWatermarkPreview" alt="Prévia da marca d'água" class="hidden" style="width:54px; height:54px; object-fit:cover; border-radius:10px; border:1px solid var(--border); filter:grayscale(1) sepia(0.35);" />
+            <span id="admWatermarkStatus" style="font-size:0.78rem; color:var(--muted);">Nenhuma imagem salva localmente.</span>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="admWatermarkOpacity">Opacidade da marca d'água: <strong id="admWatermarkOpacityVal">0.14</strong></label>
+            <input type="range" id="admWatermarkOpacity" min="0.04" max="0.40" step="0.02" value="0.14" oninput="onWatermarkOpacityChange(this.value)" />
+          </div>
+          <div class="adm-actions">
+            <button type="button" class="btn-primary" onclick="document.getElementById('watermarkFileInput').click()">📷 Escolher Foto</button>
+            <button type="button" class="btn-outline" id="btnRemoveWatermark" onclick="removeWatermarkImage()">Remover</button>
+            <input type="file" id="watermarkFileInput" accept="image/*" style="display:none" onchange="handleWatermarkUpload(event)" />
           </div>
         </div>
 
@@ -1597,7 +1616,10 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "161220260009";
+  const APP_VERSION = "171220260001";
+  const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
+  const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
+  const DEFAULT_WATERMARK_OPACITY = 0.14;
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyA-pzmYjyhKbtHb30UKUPGcMrGSQD5VdYw",
     authDomain: "controle-contas-6fa7e.firebaseapp.com",
@@ -2372,7 +2394,17 @@
     const subEl = document.getElementById('cdiSub');
     const metaEl = document.getElementById('cdiMeta');
 
-    // Try BrasilAPI taxas first
+    // Primary: BCB SGS 4389 (CDI anualizada base 252)
+    try {
+      const latestCdi = await fetchBcbSeriesLatest(4389);
+      valueEl.textContent = `${latestCdi.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+      subEl.textContent = `BCB SGS 4389 • Ref. ${formatBcbDate(latestCdi.date)}`;
+      metaEl.textContent = `a.a. • ${formatNowTimeBR()}`;
+      return;
+    } catch {
+      // Fallback to BrasilAPI
+    }
+
     try {
       const bRes = await fetch('https://brasilapi.com.br/api/taxas/v1/cdi', { cache: 'no-store' });
       if (bRes.ok) {
@@ -2386,16 +2418,6 @@
         }
       }
     } catch {
-      // Fallback to BCB SGS 4392 (CDI overnight anualizado)
-    }
-
-    try {
-      const latestCdi = await fetchBcbSeriesLatest(4392);
-      valueEl.textContent = `${latestCdi.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-      subEl.textContent = `BCB SGS 4392 • Ref. ${formatBcbDate(latestCdi.date)}`;
-      metaEl.textContent = `a.a. • ${formatNowTimeBR()}`;
-      return;
-    } catch {
       // Fallback below
     }
 
@@ -2407,20 +2429,17 @@
     const subEl = document.getElementById('ibovSub');
     const metaEl = document.getElementById('ibovMeta');
 
-    // Public Yahoo Finance chart endpoint for ^BVSP (Ibovespa)
+    // Primary: brapi.dev quote for ^BVSP (Ibovespa)
     try {
-      const url = 'https://query1.finance.yahoo.com/v8/finance/chart/%5EBVSP?interval=1m&range=1d';
-      const res = await fetch(url, { cache: 'no-store' });
+      const res = await fetch('https://brapi.dev/api/quote/%5EBVSP', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-        const meta = data?.chart?.result?.[0]?.meta;
-        const price = Number(meta?.regularMarketPrice);
-        const prevClose = Number(meta?.chartPreviousClose || meta?.previousClose);
+        const quote = data?.results?.[0];
+        const price = Number(quote?.regularMarketPrice);
+        const pct = Number(quote?.regularMarketChangePercent);
         if (price > 0) {
-          const ptsFormatted = Math.round(price).toLocaleString('pt-BR');
-          valueEl.textContent = `${ptsFormatted} pts`;
-          if (prevClose > 0) {
-            const pct = ((price - prevClose) / prevClose) * 100;
+          valueEl.textContent = `${Math.round(price).toLocaleString('pt-BR')} pts`;
+          if (Number.isFinite(pct)) {
             const sign = pct >= 0 ? '+' : '';
             metaEl.textContent = `${sign}${pct.toFixed(2).replace('.', ',')}%`;
           } else {
@@ -2528,12 +2547,12 @@
   function startRealtimePolling() {
     stopRealtimePolling();
     refreshAllRealtimeWidgets(true);
-    // Auto-refresh indicators every 30 seconds for live tracking
+    // Auto-refresh indicators every 60 seconds for live tracking
     realtimePollTimer = setInterval(() => {
       if (getActiveSession() && currentPage === 'home') {
         refreshAllRealtimeWidgets(false);
       }
-    }, 30000);
+    }, 60000);
   }
 
   function stopRealtimePolling() {
@@ -3034,10 +3053,100 @@
   document.addEventListener('click', () => closeAllMultiPanels());
 
   // ADM Config
+  function getWatermarkOpacity() {
+    const raw = parseFloat(localStorage.getItem(WATERMARK_OPACITY_KEY));
+    if (Number.isFinite(raw) && raw >= 0.04 && raw <= 0.40) return raw;
+    return DEFAULT_WATERMARK_OPACITY;
+  }
+
+  function renderAdmWatermarkUI() {
+    const imgEl = document.getElementById('admWatermarkPreview');
+    const statusEl = document.getElementById('admWatermarkStatus');
+    const removeBtn = document.getElementById('btnRemoveWatermark');
+    const slider = document.getElementById('admWatermarkOpacity');
+    const opacityVal = document.getElementById('admWatermarkOpacityVal');
+
+    const saved = localStorage.getItem(WATERMARK_STORAGE_KEY);
+    const op = getWatermarkOpacity();
+
+    if (slider) slider.value = String(op);
+    if (opacityVal) opacityVal.textContent = op.toFixed(2);
+
+    if (saved) {
+      if (imgEl) {
+        imgEl.src = saved;
+        imgEl.classList.remove('hidden');
+      }
+      if (statusEl) statusEl.textContent = 'Foto personalizada salva no dispositivo.';
+      if (removeBtn) removeBtn.classList.remove('hidden');
+    } else {
+      if (imgEl) {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+      }
+      if (statusEl) statusEl.textContent = 'Usando fallback ./pantera.jpg (se disponível).';
+      if (removeBtn) removeBtn.classList.add('hidden');
+    }
+  }
+
+  window.onWatermarkOpacityChange = function(val) {
+    const num = parseFloat(val);
+    if (!Number.isFinite(num)) return;
+    localStorage.setItem(WATERMARK_OPACITY_KEY, String(num));
+    const opacityVal = document.getElementById('admWatermarkOpacityVal');
+    if (opacityVal) opacityVal.textContent = num.toFixed(2);
+  };
+
+  window.handleWatermarkUpload = function(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 520;
+        let w = img.width;
+        let h = img.height;
+        if (w > maxSide || h > maxSide) {
+          if (w >= h) {
+            h = Math.round((h * maxSide) / w);
+            w = maxSide;
+          } else {
+            w = Math.round((w * maxSide) / h);
+            h = maxSide;
+          }
+        }
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const cCtx = c.getContext('2d');
+        cCtx.drawImage(img, 0, 0, w, h);
+        try {
+          const compressed = c.toDataURL('image/jpeg', 0.78);
+          localStorage.setItem(WATERMARK_STORAGE_KEY, compressed);
+          renderAdmWatermarkUI();
+          showAppAlert('Marca d\'água salva com sucesso!', 'Comprovante');
+        } catch {
+          showAppAlert('Imagem muito grande para salvar no navegador. Tente outra foto menor.');
+        }
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+    event.target.value = '';
+  };
+
+  window.removeWatermarkImage = async function() {
+    if (!await showAppConfirm('Remover a foto personalizada da marca d\'água?')) return;
+    localStorage.removeItem(WATERMARK_STORAGE_KEY);
+    renderAdmWatermarkUI();
+  };
+
   function renderAdmConfig() {
     const session = getActiveSession();
     const admEmailEl = document.getElementById('admAccountEmailLabel');
     if (admEmailEl && session) admEmailEl.textContent = session.email;
+    renderAdmWatermarkUI();
 
     const sortedTypes = sortTypesAlpha(customTypes);
     const sortedCats = sortStringsAlpha(customCategories);
@@ -3322,6 +3431,30 @@
   };
 
   // Banknote Receipt Canvas Generator
+  function loadWatermarkImageAsync() {
+    const savedDataUrl = localStorage.getItem(WATERMARK_STORAGE_KEY);
+    const sources = savedDataUrl ? [savedDataUrl] : ['./pantera.jpg'];
+
+    return new Promise((resolve) => {
+      let idx = 0;
+      const tryNext = () => {
+        if (idx >= sources.length) {
+          resolve(null);
+          return;
+        }
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => {
+          idx++;
+          tryNext();
+        };
+        img.src = sources[idx];
+      };
+      tryNext();
+    });
+  }
+
   function drawRoundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -3367,7 +3500,7 @@
           textMain: '#132a1c',
           textMuted: '#3b5c47',
           emblem: 'PAGMEMO • A RECEBER',
-          cornerMark: '50$'
+          sepiaTint: '#2b4f3a'
         }
       : {
           bgStart: '#f8ebd2',
@@ -3380,7 +3513,7 @@
           textMain: '#2e1807',
           textMuted: '#6e4726',
           emblem: 'PAGMEMO • A PAGAR',
-          cornerMark: '50'
+          sepiaTint: '#7a4b21'
         };
 
     const W = 680;
@@ -3397,6 +3530,7 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
+    // Wavy guilloché security lines
     ctx.save();
     ctx.strokeStyle = palette.tintLine;
     ctx.lineWidth = 1;
@@ -3411,11 +3545,52 @@
     }
     ctx.restore();
 
+    // Subtle monochrome watermark on the right side with soft radial fade
+    const watermarkImg = await loadWatermarkImageAsync();
+    if (watermarkImg) {
+      const wmSize = 230;
+      const wmCanvas = document.createElement('canvas');
+      wmCanvas.width = wmSize;
+      wmCanvas.height = wmSize;
+      const wmCtx = wmCanvas.getContext('2d');
+
+      // Crop-cover the uploaded photo into a square
+      const iw = watermarkImg.width || 1;
+      const ih = watermarkImg.height || 1;
+      const side = Math.min(iw, ih);
+      const sx = (iw - side) / 2;
+      const sy = (ih - side) / 2;
+
+      wmCtx.save();
+      wmCtx.filter = isCredit ? 'grayscale(100%) contrast(1.05)' : 'grayscale(100%) sepia(75%) contrast(1.05)';
+      wmCtx.drawImage(watermarkImg, sx, sy, side, side, 0, 0, wmSize, wmSize);
+      wmCtx.restore();
+
+      // Apply soft radial fade so there are no hard box edges
+      wmCtx.globalCompositeOperation = 'destination-in';
+      const fadeGrad = wmCtx.createRadialGradient(
+        wmSize * 0.5, wmSize * 0.5, wmSize * 0.18,
+        wmSize * 0.5, wmSize * 0.5, wmSize * 0.49
+      );
+      fadeGrad.addColorStop(0, 'rgba(0,0,0,1)');
+      fadeGrad.addColorStop(0.68, 'rgba(0,0,0,0.62)');
+      fadeGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      wmCtx.fillStyle = fadeGrad;
+      wmCtx.fillRect(0, 0, wmSize, wmSize);
+
+      ctx.save();
+      ctx.globalAlpha = getWatermarkOpacity();
+      ctx.drawImage(wmCanvas, W - wmSize - 26, H - wmSize - 18);
+      ctx.restore();
+    }
+
+    // Outer decorative frame
     ctx.strokeStyle = palette.frameOuter;
     ctx.lineWidth = 4;
     drawRoundRect(ctx, 14, 14, W - 28, H - 28, 16);
     ctx.stroke();
 
+    // Inner dashed banknote border
     ctx.strokeStyle = palette.frameInner;
     ctx.lineWidth = 1.6;
     ctx.setLineDash([7, 4]);
@@ -3423,6 +3598,7 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
+    // Top-left emblem pill
     ctx.fillStyle = palette.sealBg;
     drawRoundRect(ctx, 36, 34, 215, 28, 14);
     ctx.fill();
@@ -3430,17 +3606,13 @@
     ctx.font = 'bold 12px "Segoe UI", sans-serif';
     ctx.fillText(palette.emblem, 50, 52);
 
-    ctx.fillStyle = palette.frameOuter;
-    ctx.font = '900 22px Georgia, serif';
-    ctx.textAlign = 'right';
-    ctx.fillText(palette.cornerMark, W - 38, 56);
-    ctx.textAlign = 'left';
-
+    // Bold formatted amount (no "50" corner mark)
     const formattedAmt = `${isCredit ? '+ ' : ''}${formatCurrency(bill.amount)}`;
     ctx.fillStyle = palette.amountColor;
     ctx.font = '900 38px Georgia, "Times New Roman", serif';
     ctx.fillText(formattedAmt, 36, 108);
 
+    // Right-side status badge
     const statusLabel = isCredit ? 'RECEBIDO' : 'PAGO';
     ctx.fillStyle = palette.sealBg;
     drawRoundRect(ctx, W - 156, 80, 118, 30, 8);
