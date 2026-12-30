@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1743,7 +1744,7 @@
           <h2 id="greetingTitle">Olá!</h2>
           <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
         </div>
-        <span class="app-version-tag">v301220260008</span>
+        <span class="app-version-tag">v301220260009</span>
       </section>
 
       <!-- Faixa Rápida de Pendências -->
@@ -1814,7 +1815,7 @@
           </div>
           <div class="shortcut-desc">Veja as melhorias, temas e notas da versão atual.</div>
           <div class="shortcut-pill-row">
-            <span class="app-version-tag">301220260008</span>
+            <span class="app-version-tag">301220260009</span>
             <span class="app-version-tag">4 Temas</span>
           </div>
         </button>
@@ -2053,18 +2054,18 @@
         <div class="new-stack">
           <div class="new-hero">
             <h2>PagMemo • Novidades</h2>
-            <p>Versão 301220260008 • Autenticação oficial e layout responsivo.</p>
+            <p>Versão 301220260009 • Títulos legados recuperados e validação obrigatória.</p>
           </div>
 
           <div class="changelog-item">
             <div class="changelog-header">
-              <strong>Conexão Oficial & Histórico Completo</strong>
-              <span class="version-pill">301220260008</span>
+              <strong>Títulos Recuperados & Validação Obrigatória</strong>
+              <span class="version-pill">301220260009</span>
             </div>
             <ul class="changelog-list">
-              <li>Autenticação e banco sincronizados com o projeto <strong>controle-contas-6fa7e</strong>, carregando 100% dos lançamentos recentes e antigos sem duplicatas.</li>
-              <li>Cabeçalho de <strong>Movimentações</strong> organizado em linhas independentes com <strong>← Voltar</strong>, <strong>🏠 Início</strong>, <strong>Resumo do Período</strong> em 100% da largura e filtros compactos sem sobreposição no celular.</li>
-              <li>Ícones de olho (<strong>👁️</strong>) nas senhas, navegação com botão voltar do celular, 4 temas (<strong>Claro</strong>, <strong>Escuro</strong>, <strong>Grafite</strong> e <strong>SaaS Claro</strong>), indicadores em tempo real e comprovante estilo cédula de 50 reais com marca d'água suave.</li>
+              <li>Mapeamento ampliado para ler títulos salvos em diferentes formatos antigos do banco (<strong>descricao, titulo, nome, conta, historico, estabelecimento, fornecedor, item, servico</strong> e outros), eliminando o texto <em>"Lançamento sem título"</em>.</li>
+              <li>Bloqueio automático ao tentar salvar um lançamento novo ou editado com o campo <strong>Descrição / Título</strong> em branco.</li>
+              <li>Mantida toda a sincronização oficial com o projeto <strong>controle-contas-6fa7e</strong>, cabeçalho sem sobreposição, ícones de olho nas senhas, 4 temas e comprovante estilo cédula de 50 reais.</li>
             </ul>
           </div>
         </div>
@@ -2138,7 +2139,7 @@
         </div>
 
         <div class="field-group">
-          <label for="recDesc">Descrição</label>
+          <label for="recDesc">Descrição / Título *</label>
           <input type="text" id="recDesc" placeholder="Ex.: Troca de óleo, Internet, Frete..." required />
         </div>
 
@@ -2304,7 +2305,7 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const APP_VERSION = "301220260008";
+    const APP_VERSION = "301220260009";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -2691,9 +2692,48 @@
 
     function normalizeRecord(id, raw, dbPath) {
       if (!raw || typeof raw !== "object") return null;
-      const desc = String(raw.descricao || raw.description || raw.titulo || raw.title || raw.nome || "").trim();
+
+      const knownTitleKeys = [
+        "descricao", "description", "titulo", "title", "nome", "name",
+        "conta", "historico", "estabelecimento", "fornecedor", "item",
+        "servico", "referencia", "assunto", "label", "texto"
+      ];
+
+      let desc = "";
+      for (const k of knownTitleKeys) {
+        if (typeof raw[k] === "string" && raw[k].trim()) {
+          desc = raw[k].trim();
+          break;
+        }
+      }
+
+      if (!desc) {
+        const excludedKeys = new Set([
+          "id", "_dbPath", "data", "vencimento", "date", "dueDate", "createdAt",
+          "updatedAt", "tipo", "natureza", "type", "nature", "status", "situacao",
+          "categoria", "category", "conta", "account", "carteira", "formaPagamento",
+          "observacao", "obs", "notes", "valor", "amount", "preco", "price", "pago", "paid", "isCredit"
+        ]);
+        for (const [k, v] of Object.entries(raw)) {
+          if (excludedKeys.has(k)) continue;
+          if (typeof v === "string") {
+            const trimmed = v.trim();
+            if (trimmed && trimmed.length >= 2 && !/^\d{4}-\d{2}-\d{2}/.test(trimmed) && !/^\d{1,2}\/\d{1,2}\/\d{4}/.test(trimmed)) {
+              desc = trimmed;
+              break;
+            }
+          }
+        }
+      }
+
+      const obsVal = String(raw.observacao || raw.obs || raw.notes || "").trim();
+      const catVal = String(raw.categoria || raw.category || "Geral").trim() || "Geral";
       const amount = parseAmount(raw.valor ?? raw.amount ?? raw.preco ?? raw.price ?? 0);
-      if (!desc && !amount) return null;
+
+      if (!desc && !obsVal && !amount) return null;
+
+      const finalTitle = desc || obsVal || (catVal !== "Geral" ? catVal : "Movimentação financeira");
+      const finalObs = desc ? obsVal : (obsVal && finalTitle === obsVal ? "" : obsVal);
 
       const dateISO = normalizeDateISO(raw.data || raw.vencimento || raw.date || raw.dueDate || raw.createdAt || "");
       const rawType = String(raw.tipo || raw.natureza || raw.type || raw.nature || "").toLowerCase();
@@ -2705,14 +2745,14 @@
       return {
         id: String(id),
         _dbPath: dbPath,
-        descricao: desc || "Lançamento sem título",
+        descricao: finalTitle,
         valor: Math.abs(amount),
         data: dateISO,
         nature: isCredit ? "credit" : "debit",
         paid: isPaid,
-        categoria: String(raw.categoria || raw.category || "Geral").trim() || "Geral",
+        categoria: catVal,
         conta: String(raw.conta || raw.account || raw.carteira || raw.formaPagamento || "").trim(),
-        observacao: String(raw.observacao || raw.obs || raw.notes || "").trim()
+        observacao: finalObs
       };
     }
 
@@ -3149,6 +3189,14 @@
       e.preventDefault();
       if (!currentUser) return;
 
+      const descInput = document.getElementById("recDesc");
+      const cleanDesc = descInput.value.trim();
+      if (!cleanDesc) {
+        showToast("Informe o título ou descrição do lançamento.");
+        descInput.focus();
+        return;
+      }
+
       const existingId = document.getElementById("recId").value;
       const targetPath = document.getElementById("recDbPath").value || `users/${currentUser.uid}/lancamentos`;
       const nature = document.getElementById("recNature").value;
@@ -3156,7 +3204,8 @@
       const amount = parseAmount(document.getElementById("recAmount").value);
 
       const payload = {
-        descricao: document.getElementById("recDesc").value.trim(),
+        descricao: cleanDesc,
+        titulo: cleanDesc,
         valor: amount,
         data: document.getElementById("recDate").value,
         tipo: nature === "credit" ? "receber" : "pagar",
