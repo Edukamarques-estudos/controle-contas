@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -14,12 +15,17 @@
   <link id="appleTouchIconLink" rel="apple-touch-icon" href="./icon-192.png" />
 
   <style>
-    /* Design Tokens & Theme Palette */
+    /* Design Tokens & Theme Palette (Claro - Default) */
     :root {
       --bg: #f1f5f9;
       --surface: #ffffff;
       --header-home: #1e293b;
       --header-home-text: #ffffff;
+      --hero-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #1d4ed8 100%);
+      --hero-text: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.78);
+      --hero-box-bg: rgba(255, 255, 255, 0.1);
+      --hero-box-border: rgba(255, 255, 255, 0.16);
       --card-contas: #2563eb;
       --card-new: #6d28d9;
 
@@ -65,14 +71,20 @@
       --muted: #4b5563;
       --border: #cbd5e1;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-      --radius: 11px;
+      --radius: 12px;
     }
 
+    /* 2nd Theme: Escuro */
     body.dark {
       --bg: #0b0f17;
       --surface: #131a26;
       --header-home: #090d14;
       --header-home-text: #f8fafc;
+      --hero-bg: linear-gradient(135deg, #111827 0%, #0f172a 55%, #1e3a8a 100%);
+      --hero-text: #f8fafc;
+      --hero-muted: rgba(248, 250, 252, 0.74);
+      --hero-box-bg: rgba(255, 255, 255, 0.06);
+      --hero-box-border: rgba(255, 255, 255, 0.12);
       --card-contas: #2563eb;
       --card-new: #7c3aed;
 
@@ -120,11 +132,17 @@
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
+    /* 3rd Theme: Grafite */
     body.theme-grafite {
       --bg: #121212;
       --surface: #252726;
       --header-home: #1c1d1c;
       --header-home-text: #f3f4f6;
+      --hero-bg: linear-gradient(135deg, #252726 0%, #1c1d1c 60%, #7f1d1d 100%);
+      --hero-text: #f3f4f6;
+      --hero-muted: rgba(243, 244, 246, 0.74);
+      --hero-box-bg: rgba(255, 255, 255, 0.06);
+      --hero-box-border: rgba(255, 255, 255, 0.12);
       --card-contas: #2563eb;
       --card-new: #7c3aed;
 
@@ -178,6 +196,99 @@
     body.theme-grafite .badge-credit-status { background: #22c55e; color: #0b1710; }
     body.theme-grafite .btn-del-corner { background: transparent; color: #e03e3e; }
     body.theme-grafite .bill-notes { border-left-color: #4b4e4d; }
+
+    /* 4th Theme: SaaS Claro */
+    body.theme-saas {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --header-home: #ffffff;
+      --header-home-text: #0f172a;
+      --hero-bg: linear-gradient(135deg, #4f46e5 0%, #3730a3 55%, #0f172a 100%);
+      --hero-text: #ffffff;
+      --hero-muted: rgba(255, 255, 255, 0.82);
+      --hero-box-bg: rgba(255, 255, 255, 0.12);
+      --hero-box-border: rgba(255, 255, 255, 0.2);
+      --card-contas: #4f46e5;
+      --card-new: #0f172a;
+
+      --card-paid-bg: #ecfdf5;
+      --card-paid-accent: #10b981;
+      --card-paid-text: #047857;
+
+      --card-open-bg: #fffbeb;
+      --card-open-accent: #f59e0b;
+      --card-open-text: #b45309;
+
+      --card-overdue-bg: #fef2f2;
+      --card-overdue-accent: #ef4444;
+      --card-overdue-text: #b91c1c;
+
+      --card-credit-bg: #eef2ff;
+      --card-credit-accent: #4f46e5;
+      --card-credit-text: #4338ca;
+
+      --notes-bg: #f1f5f9;
+      --notes-text: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #4338ca;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --whatsapp: #15803d;
+      --whatsapp-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --warning-border: #fde68a;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --edit: #4f46e5;
+      --edit-bg: #e0e7ff;
+      --gain: #4f46e5;
+      --credit-bg: #eef2ff;
+      --credit-border: #c7d2fe;
+      --debit-bg: #fef2f2;
+      --debit-border: #fecaca;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --radius: 13px;
+    }
+
+    body.theme-saas .home-header {
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    body.theme-saas .icon-btn-header:hover {
+      background: #f1f5f9;
+    }
+
+    body.theme-saas .header-install-pill {
+      background: #eef2ff;
+      color: #4f46e5;
+      border-color: #c7d2fe;
+    }
+
+    body.theme-saas .bell-badge {
+      border-color: #ffffff;
+    }
+
+    body.theme-saas .bill-item {
+      border: 1px solid #e2e8f0;
+      border-left-width: 4px;
+    }
+
+    body.theme-saas .badge-type-debit,
+    body.theme-saas .badge-type-credit,
+    body.theme-saas .badge-payment {
+      background: rgba(15, 23, 42, 0.05);
+    }
+
+    body.theme-saas .new-hero {
+      background: linear-gradient(135deg, #4f46e5, #0f172a);
+    }
 
     *, *::before, *::after {
       box-sizing: border-box;
@@ -298,8 +409,8 @@
       word-break: break-word;
     }
 
-    /* Home Screen */
-    #homeScreen { min-height: 100vh; display: flex; flex-direction: column; padding-top: 64px; }
+    /* Home Screen - Modern Compact Dashboard */
+    #homeScreen { min-height: 100vh; display: flex; flex-direction: column; padding-top: 60px; }
 
     .home-header {
       position: fixed;
@@ -309,14 +420,12 @@
       z-index: 50;
       background: var(--header-home);
       color: var(--header-home-text);
-      padding: 11px 18px;
-      border-bottom-left-radius: 16px;
-      border-bottom-right-radius: 16px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+      padding: 10px 16px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
     }
 
-    .home-header-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
-    .home-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .home-header-inner { max-width: 680px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .home-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .home-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .icon-btn-header {
@@ -335,20 +444,33 @@
 
     .icon-btn-header:hover { background: rgba(255, 255, 255, 0.12); }
 
-    .home-username {
-      font-size: 0.98rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+    .header-install-pill {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--header-home-text);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .header-install-pill:hover {
+      filter: brightness(1.08);
+    }
+
+    .home-brand-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
     .bell-badge {
       position: absolute;
       top: 0px;
       right: 0px;
-      background: #e06d7a;
+      background: #ef4444;
       color: #ffffff;
       font-size: 0.65rem;
       font-weight: 800;
@@ -366,133 +488,341 @@
       width: 100%;
       max-width: 680px;
       margin: 0 auto;
-      padding: 14px 16px 14px 16px;
+      padding: 12px 14px 14px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       flex: 1;
     }
 
-    .home-status-bar {
+    /* Greeting & Inline Weather Strip */
+    .greeting-weather-strip {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      font-size: 0.76rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow);
+      flex-wrap: wrap;
+    }
+
+    .greeting-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .greeting-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .greeting-sub {
+      font-size: 0.71rem;
       color: var(--muted);
-      padding: 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .home-sync-pill { font-weight: 700; color: var(--success); }
     .home-sync-pill.offline { color: var(--warning); }
 
-    .month-counts-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 13px;
-      box-shadow: var(--shadow);
-      display: flex;
+    .weather-inline-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 0.8rem;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid var(--credit-border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .month-counts-label { font-weight: 700; color: var(--muted); }
-    .month-counts-pills { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .weather-inline-temp {
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
 
-    .count-action-btn { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; border: 1px solid transparent; }
-    .count-btn-pay { background: var(--danger-bg); color: var(--danger); border-color: var(--debit-border); }
-    .count-btn-receive { background: var(--credit-bg); color: var(--gain); border-color: var(--credit-border); }
-    .count-btn-all { background: var(--bg); color: var(--text); border-color: var(--border); }
-
-    .install-banner {
-      background: linear-gradient(135deg, var(--surface), var(--primary-soft));
-      border: 1.5px solid var(--primary);
-      border-radius: 13px;
-      padding: 11px 14px;
-      box-shadow: var(--shadow);
+    /* Hero Monthly Summary Card */
+    .hero-summary-card {
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .install-banner-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .install-banner-text { display: flex; flex-direction: column; gap: 2px; font-size: 0.8rem; }
-    .install-banner-text strong { font-size: 0.88rem; color: var(--text); }
-    .install-banner-text span { color: var(--muted); font-size: 0.74rem; }
-
-    .btn-install-cta {
-      background: var(--success);
-      color: #ffffff;
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(30, 168, 102, 0.28);
+    .hero-balance-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .btn-install-cta:hover { filter: brightness(1.06); }
+    .hero-balance-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--hero-muted);
+    }
 
-    .menu-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 13px;
-      padding: 13px 17px;
+    .hero-balance-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+
+    .hero-balance-value.negative {
+      color: #fca5a5;
+    }
+
+    .hero-reminder-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
+    }
+
+    .hero-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .hero-metric-box {
+      background: var(--hero-box-bg);
+      border: 1px solid var(--hero-box-border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      color: var(--hero-text);
+      text-align: left;
+      width: 100%;
+    }
+
+    .hero-metric-box:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .hero-metric-head {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--hero-muted);
+    }
+
+    .hero-metric-badge {
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+    }
+
+    .hero-metric-badge.receive {
+      background: rgba(56, 189, 248, 0.25);
+      color: #bae6fd;
+    }
+
+    .hero-metric-badge.pay {
+      background: rgba(248, 113, 113, 0.28);
+      color: #fecaca;
+    }
+
+    .hero-metric-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-metric-val.receive { color: #7dd3fc; }
+    .hero-metric-val.pay { color: #fca5a5; }
+
+    /* Paid Progress Bar */
+    .hero-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hero-progress-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--hero-muted);
+      font-weight: 600;
+    }
+
+    .hero-progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .hero-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      transition: width 0.35s ease;
+    }
+
+    .hero-cta-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .btn-hero-new {
+      background: #10b981;
+      color: #ffffff;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-hero-new:hover { filter: brightness(1.06); }
+
+    .btn-hero-list {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-hero-list:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* 2-Column Shortcut Grid */
+    .shortcuts-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .shortcut-card {
+      border-radius: 13px;
+      padding: 12px 13px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow);
       transition: transform 0.15s ease, filter 0.15s ease;
       text-align: left;
       border: none;
       width: 100%;
+      min-height: 86px;
     }
 
-    .menu-card:hover { transform: translateY(-1px); filter: brightness(1.04); }
-    .menu-card.card-financeiro { background: var(--card-contas); }
-    .menu-card.card-new { background: var(--card-new); }
+    .shortcut-card:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .shortcut-card.card-financeiro { background: var(--card-contas); }
+    .shortcut-card.card-new { background: var(--card-new); }
 
-    .menu-card-text { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 3px; }
-    .menu-card-title { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; }
-    .menu-card-desc { font-size: 0.82rem; color: rgba(255, 255, 255, 0.92); line-height: 1.28; max-width: 360px; }
+    .shortcut-card-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .shortcut-card-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .shortcut-card-desc {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.25;
+    }
+
+    .shortcut-pill-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
 
     .app-version-tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      margin-top: 2px;
-      padding: 2px 8px;
+      gap: 4px;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.24);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: rgba(255, 255, 255, 0.94);
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       width: fit-content;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    /* Real-time Market Header & Info Cards */
+    /* Real-time Market Header & 2-Column Compact Grid */
     .realtime-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 2px 4px 0 4px;
+      padding: 2px 2px 0 2px;
       flex-wrap: wrap;
     }
 
     .realtime-header-title {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
       color: var(--muted);
       text-transform: uppercase;
@@ -503,8 +833,8 @@
     }
 
     .live-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--success);
       box-shadow: 0 0 0 3px rgba(30, 168, 102, 0.22);
@@ -514,8 +844,8 @@
     .realtime-header-right {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.72rem;
+      gap: 6px;
+      font-size: 0.7rem;
       color: var(--muted);
     }
 
@@ -525,7 +855,7 @@
       border: 1px solid var(--border);
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
     }
 
@@ -534,47 +864,91 @@
       color: var(--primary-text);
     }
 
-    .info-widget-card {
+    .indicators-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mini-indicator-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 9px 11px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .mini-indicator-card.span-2 {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-ind-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
     }
 
-    .info-widget-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .info-widget-icon {
-      font-size: 1.25rem;
-      line-height: 1;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+    .mini-ind-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .mini-ind-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 900;
       flex-shrink: 0;
     }
-    .dollar-icon-badge { background: var(--success-bg); color: var(--success); font-weight: 900; font-size: 0.85rem; border: 1px solid rgba(30, 168, 102, 0.28); }
-    .rate-icon-badge { background: var(--primary-soft); color: var(--primary-text); font-weight: 800; font-size: 0.82rem; border: 1px solid var(--credit-border); }
-    .ibov-icon-badge { background: var(--warning-bg); color: var(--warning); font-weight: 900; font-size: 0.78rem; border: 1px solid var(--warning-border); }
-    .weather-icon-badge { background: var(--primary-soft); }
 
-    .info-widget-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-    .info-widget-title { font-size: 0.83rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .info-widget-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .info-widget-right { text-align: right; white-space: nowrap; }
-    .dollar-rate-value { font-size: 1.04rem; font-weight: 800; color: var(--success); }
-    .indicator-rate-value { font-size: 1.02rem; font-weight: 800; color: var(--primary-text); }
-    .ibov-rate-value { font-size: 1.02rem; font-weight: 800; color: var(--text); }
-    .weather-temp { font-size: 1.05rem; font-weight: 800; color: var(--primary-text); }
-    .info-widget-meta { display: block; font-size: 0.67rem; color: var(--muted); }
+    .dollar-icon-badge { background: var(--success-bg); color: var(--success); border: 1px solid rgba(30, 168, 102, 0.28); }
+    .rate-icon-badge { background: var(--primary-soft); color: var(--primary-text); border: 1px solid var(--credit-border); }
+    .ibov-icon-badge { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
 
-    .home-footer { max-width: 680px; width: 100%; margin: 0 auto; padding: 4px 16px 20px 16px; display: flex; justify-content: center; align-items: center; gap: 8px; }
-    .btn-adm-footer { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+    .mini-ind-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-ind-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dollar-rate-value { font-size: 0.98rem; font-weight: 800; color: var(--success); }
+    .indicator-rate-value { font-size: 0.98rem; font-weight: 800; color: var(--primary-text); }
+    .ibov-rate-value { font-size: 0.98rem; font-weight: 800; color: var(--text); }
+
+    .mini-ind-meta {
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-footer { max-width: 680px; width: 100%; margin: 0 auto; padding: 4px 14px 18px 14px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .btn-adm-footer { background: var(--surface); color: var(--muted); border: 1px solid var(--border); padding: 5px 13px; border-radius: 999px; font-size: 0.73rem; font-weight: 600; }
     .btn-adm-footer:hover { border-color: var(--primary); color: var(--text); }
 
     /* Drawer */
@@ -898,6 +1272,14 @@
     .receipt-preview-box { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 8px; }
     .receipt-preview-box img { max-width: 100%; border-radius: 14px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); }
 
+    @media (max-width: 400px) {
+      .hero-balance-value { font-size: 1.42rem; }
+      .hero-cta-row { grid-template-columns: 1fr; }
+      .shortcuts-grid-2 { grid-template-columns: 1fr; }
+      .indicators-grid-2 { grid-template-columns: 1fr; }
+      .mini-indicator-card.span-2 { grid-column: span 1; flex-direction: column; align-items: stretch; }
+    }
+
     @media print {
       body * { visibility: hidden; }
       #printReportContainer, #printReportContainer * { visibility: visible; }
@@ -947,27 +1329,31 @@
   </div>
 </div>
 
-<!-- Home Screen -->
+<!-- Home Screen (Modern Compact Dashboard) -->
 <div id="homeScreen" class="hidden">
   <header class="home-header" id="homeHeader">
     <div class="home-header-inner">
       <div class="home-left">
         <button type="button" class="icon-btn-header" onclick="openDrawer()" title="Menu e Relatórios" aria-label="Menu">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
         <span id="homeBagIcon" style="display:inline-flex; align-items:center; flex-shrink:0;"></span>
-        <span class="home-username" id="homeUserLabel">PagMemo</span>
+        <span class="home-brand-title">PagMemo</span>
       </div>
 
       <div class="home-right">
-        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema Claro / Escuro / Grafite" aria-label="Alternar tema">🌙</button>
+        <button type="button" class="header-install-pill" id="headerInstallBtn" onclick="triggerInstallApp()" title="Instalar aplicativo">
+          📲 Instalar
+        </button>
+
+        <button type="button" class="icon-btn-header" id="themeToggle" onclick="toggleTheme()" title="Alternar tema Claro / Escuro / Grafite / SaaS Claro" aria-label="Alternar tema">🌙</button>
 
         <button type="button" class="icon-btn-header" onclick="openRemindersModal()" title="Lembretes e Vencimentos" aria-label="Lembretes">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6v-5c0-3.07-1.63-5.64-4.5-6.32V4a2.5 2.5 0 0 0-5 0v.68C6.64 5.36 5 7.92 5 11v5l-2 2v1h18v-1l-2-2z"/>
           </svg>
           <span class="bell-badge hidden" id="bellCount">0</span>
@@ -977,63 +1363,103 @@
   </header>
 
   <main class="home-container" id="homeContainer">
-    <div class="home-status-bar">
-      <span id="homeReminderHint">Verificando vencimentos próximos...</span>
-      <span id="syncStatusHome" class="home-sync-pill offline">Conectando...</span>
-    </div>
+    <!-- Greeting + Sync + Inline Weather Strip -->
+    <section class="greeting-weather-strip" aria-label="Saudação e clima local">
+      <div class="greeting-left">
+        <span class="greeting-title" id="homeGreetingTitle">Olá!</span>
+        <div class="greeting-sub">
+          <span id="homeUserLabel">estudo.esm@gmail.com</span>
+          <span>•</span>
+          <span id="syncStatusHome" class="home-sync-pill offline">Conectando...</span>
+        </div>
+      </div>
 
-    <section class="month-counts-bar" aria-label="Quantidades do mês">
-      <span class="month-counts-label" id="homeMonthCountsLabel">Movimentações:</span>
-      <div class="month-counts-pills">
-        <button type="button" class="count-action-btn count-btn-pay" id="homeCountPayBtn" onclick="openMonthByType('a pagar')">
-          0 a pagar
+      <div class="weather-inline-pill" id="weatherInlinePill" title="Temperatura e localização atual">
+        <span id="weatherIcon">⛅</span>
+        <span id="weatherPlace">Localizando...</span>
+        <span class="weather-inline-temp" id="weatherTemp">--°C</span>
+      </div>
+    </section>
+
+    <!-- Hero Monthly Summary Card -->
+    <section class="hero-summary-card" aria-label="Resumo financeiro do mês">
+      <div class="hero-top-row">
+        <div class="hero-balance-block">
+          <span class="hero-balance-label" id="heroMonthTitle">Saldo Previsto do Mês (12/2026)</span>
+          <strong class="hero-balance-value" id="heroBalanceValue">R$ 0,00</strong>
+        </div>
+        <button type="button" class="hero-reminder-chip" id="homeReminderHint" onclick="openRemindersModal()">
+          🔔 Sem alertas
         </button>
-        <button type="button" class="count-action-btn count-btn-receive" id="homeCountReceiveBtn" onclick="openMonthByType('a receber')">
-          0 a receber
+      </div>
+
+      <div class="hero-metrics-grid">
+        <button type="button" class="hero-metric-box" onclick="openMonthByType('a receber')" title="Ver contas a receber do mês">
+          <div class="hero-metric-head">
+            <span>A Receber</span>
+            <span class="hero-metric-badge receive" id="homeCountReceiveBtn">0 itens</span>
+          </div>
+          <strong class="hero-metric-val receive" id="heroReceiveValue">R$ 0,00</strong>
         </button>
-        <button type="button" class="count-action-btn count-btn-all" id="homeCountTotalBtn" onclick="openMonthByType('')">
-          0 total
+
+        <button type="button" class="hero-metric-box" onclick="openMonthByType('a pagar')" title="Ver contas a pagar do mês">
+          <div class="hero-metric-head">
+            <span>A Pagar</span>
+            <span class="hero-metric-badge pay" id="homeCountPayBtn">0 itens</span>
+          </div>
+          <strong class="hero-metric-val pay" id="heroPayValue">R$ 0,00</strong>
+        </button>
+      </div>
+
+      <div class="hero-progress-wrap">
+        <div class="hero-progress-labels">
+          <span id="heroProgressLabel">0% das contas a pagar quitadas</span>
+          <span id="heroPaidCountLabel">0 / 0 pagas</span>
+        </div>
+        <div class="hero-progress-track">
+          <div class="hero-progress-fill" id="heroProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn-hero-new" onclick="openNewModalFromHome()">
+          + Novo Lançamento
+        </button>
+        <button type="button" class="btn-hero-list" onclick="openMonthByType('')">
+          Ver Movimentações
         </button>
       </div>
     </section>
 
-    <div class="install-banner" id="installAppBanner">
-      <div class="install-banner-left">
-        <span id="installBannerLogo" style="display:inline-flex; align-items:center; flex-shrink:0;"></span>
-        <div class="install-banner-text">
-          <strong>Instalar PagMemo</strong>
-          <span>Instale como aplicativo no celular (Android) ou PC (Windows).</span>
+    <!-- 2-Column Compact Shortcuts -->
+    <section class="shortcuts-grid-2" aria-label="Atalhos principais">
+      <button type="button" class="shortcut-card card-financeiro" onclick="switchPage('financeiro')">
+        <div class="shortcut-card-top">
+          <span class="shortcut-card-title">Movimentações</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+          </svg>
         </div>
-      </div>
-      <button type="button" class="btn-install-cta" id="btnInstallApp" onclick="triggerInstallApp()">
-        📲 Instalar
+        <span class="shortcut-card-desc">Contas a pagar e a receber</span>
+        <div class="shortcut-pill-row">
+          <span class="app-version-tag" id="homeCountTotalBtn">0 no mês</span>
+          <span class="app-version-tag" id="homeVersionBadge">301220260001</span>
+        </div>
       </button>
-    </div>
 
-    <button type="button" class="menu-card card-financeiro" onclick="switchPage('financeiro')">
-      <div class="menu-card-text">
-        <span class="menu-card-title">MOVIMENTAÇÕES</span>
-        <span class="menu-card-desc">Controle unificado de <strong>contas a pagar e a receber</strong></span>
-        <span class="app-version-tag" id="homeVersionBadge">PagMemo • 171220260001</span>
-      </div>
-      <div class="menu-card-icon">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
-        </svg>
-      </div>
-    </button>
-
-    <button type="button" class="menu-card card-new" onclick="switchPage('new')">
-      <div class="menu-card-text">
-        <span class="menu-card-title">NEW • NOVIDADES</span>
-        <span class="menu-card-desc">Histórico de <strong>atualizações e informações</strong> do PagMemo</span>
-      </div>
-      <div class="menu-card-icon">
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/>
-        </svg>
-      </div>
-    </button>
+      <button type="button" class="shortcut-card card-new" onclick="switchPage('new')">
+        <div class="shortcut-card-top">
+          <span class="shortcut-card-title">Novidades</span>
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z"/>
+          </svg>
+        </div>
+        <span class="shortcut-card-desc">Atualizações e melhorias do app</span>
+        <div class="shortcut-pill-row">
+          <span class="app-version-tag">NEW • Versões</span>
+        </div>
+      </button>
+    </section>
 
     <!-- Real-time Indicators Header -->
     <div class="realtime-header-bar">
@@ -1049,93 +1475,81 @@
       </div>
     </div>
 
-    <!-- 1. Dólar Comercial (USD/BRL) -->
-    <section class="info-widget-card" id="dollarCard" aria-label="Dólar Comercial (USD/BRL)">
-      <div class="info-widget-main">
-        <span class="info-widget-icon dollar-icon-badge">USD</span>
-        <div class="info-widget-text">
-          <span class="info-widget-title">Dólar Comercial (USD/BRL)</span>
-          <span class="info-widget-sub" id="dollarSub">Consultando câmbio ao vivo...</span>
+    <!-- 2-Column Compact Real-time Market Indicators -->
+    <section class="indicators-grid-2" aria-label="Indicadores econômicos em tempo real">
+      <!-- 1. Dólar Comercial (USD/BRL) -->
+      <div class="mini-indicator-card" id="dollarCard">
+        <div class="mini-ind-top">
+          <div class="mini-ind-label-wrap">
+            <span class="mini-ind-badge dollar-icon-badge">USD</span>
+            <span class="mini-ind-title">Dólar (USD/BRL)</span>
+          </div>
         </div>
+        <div class="mini-ind-val-row">
+          <strong class="dollar-rate-value" id="dollarValue">R$ --,--</strong>
+          <span class="mini-ind-meta" id="dollarMeta">1 USD</span>
+        </div>
+        <span class="mini-ind-meta" id="dollarSub">Câmbio ao vivo...</span>
       </div>
-      <div class="info-widget-right">
-        <span class="dollar-rate-value" id="dollarValue">R$ --,--</span>
-        <span class="info-widget-meta" id="dollarMeta">Tempo real</span>
-      </div>
-    </section>
 
-    <!-- 2. Inflação (IPCA 12m) -->
-    <section class="info-widget-card" id="ipcaCard" aria-label="Inflação (IPCA 12m)">
-      <div class="info-widget-main">
-        <span class="info-widget-icon rate-icon-badge">%</span>
-        <div class="info-widget-text">
-          <span class="info-widget-title">Inflação (IPCA 12m)</span>
-          <span class="info-widget-sub" id="ipcaSub">Consultando BCB SGS...</span>
+      <!-- 2. Taxa Selic (Meta) -->
+      <div class="mini-indicator-card" id="selicCard">
+        <div class="mini-ind-top">
+          <div class="mini-ind-label-wrap">
+            <span class="mini-ind-badge rate-icon-badge">BCB</span>
+            <span class="mini-ind-title">Taxa Selic</span>
+          </div>
         </div>
+        <div class="mini-ind-val-row">
+          <strong class="indicator-rate-value" id="selicValue">--,--%</strong>
+          <span class="mini-ind-meta" id="selicMeta">a.a.</span>
+        </div>
+        <span class="mini-ind-meta" id="selicSub">Meta Copom...</span>
       </div>
-      <div class="info-widget-right">
-        <span class="indicator-rate-value" id="ipcaValue">--,--%</span>
-        <span class="info-widget-meta" id="ipcaMeta">12 meses</span>
-      </div>
-    </section>
 
-    <!-- 3. Taxa Selic (Meta) -->
-    <section class="info-widget-card" id="selicCard" aria-label="Taxa Selic (Meta)">
-      <div class="info-widget-main">
-        <span class="info-widget-icon rate-icon-badge">BCB</span>
-        <div class="info-widget-text">
-          <span class="info-widget-title">Taxa Selic (Meta)</span>
-          <span class="info-widget-sub" id="selicSub">Consultando taxa básica...</span>
+      <!-- 3. CDI (Taxa DI) -->
+      <div class="mini-indicator-card" id="cdiCard">
+        <div class="mini-ind-top">
+          <div class="mini-ind-label-wrap">
+            <span class="mini-ind-badge rate-icon-badge">DI</span>
+            <span class="mini-ind-title">CDI (Taxa DI)</span>
+          </div>
         </div>
+        <div class="mini-ind-val-row">
+          <strong class="indicator-rate-value" id="cdiValue">--,--%</strong>
+          <span class="mini-ind-meta" id="cdiMeta">a.a.</span>
+        </div>
+        <span class="mini-ind-meta" id="cdiSub">BCB SGS 4389...</span>
       </div>
-      <div class="info-widget-right">
-        <span class="indicator-rate-value" id="selicValue">--,--%</span>
-        <span class="info-widget-meta" id="selicMeta">a.a.</span>
-      </div>
-    </section>
 
-    <!-- 4. CDI (Taxa DI) -->
-    <section class="info-widget-card" id="cdiCard" aria-label="CDI (Taxa DI)">
-      <div class="info-widget-main">
-        <span class="info-widget-icon rate-icon-badge">DI</span>
-        <div class="info-widget-text">
-          <span class="info-widget-title">CDI (Taxa DI)</span>
-          <span class="info-widget-sub" id="cdiSub">Consultando taxa DI...</span>
+      <!-- 4. Inflação (IPCA 12m) -->
+      <div class="mini-indicator-card" id="ipcaCard">
+        <div class="mini-ind-top">
+          <div class="mini-ind-label-wrap">
+            <span class="mini-ind-badge rate-icon-badge">%</span>
+            <span class="mini-ind-title">IPCA (12m)</span>
+          </div>
         </div>
+        <div class="mini-ind-val-row">
+          <strong class="indicator-rate-value" id="ipcaValue">--,--%</strong>
+          <span class="mini-ind-meta" id="ipcaMeta">12m</span>
+        </div>
+        <span class="mini-ind-meta" id="ipcaSub">Acumulado 12m...</span>
       </div>
-      <div class="info-widget-right">
-        <span class="indicator-rate-value" id="cdiValue">--,--%</span>
-        <span class="info-widget-meta" id="cdiMeta">Taxa DI</span>
-      </div>
-    </section>
 
-    <!-- 5. Ibovespa (IBOV) -->
-    <section class="info-widget-card" id="ibovCard" aria-label="Ibovespa (IBOV)">
-      <div class="info-widget-main">
-        <span class="info-widget-icon ibov-icon-badge">B3</span>
-        <div class="info-widget-text">
-          <span class="info-widget-title">Ibovespa (IBOV)</span>
-          <span class="info-widget-sub" id="ibovSub">Consultando índice da bolsa...</span>
+      <!-- 5. Ibovespa (IBOV) -->
+      <div class="mini-indicator-card span-2" id="ibovCard">
+        <div class="mini-ind-label-wrap">
+          <span class="mini-ind-badge ibov-icon-badge">B3</span>
+          <div style="display:flex; flex-direction:column; min-width:0;">
+            <span class="mini-ind-title">Ibovespa (IBOV)</span>
+            <span class="mini-ind-meta" id="ibovSub">Consultando índice da bolsa...</span>
+          </div>
         </div>
-      </div>
-      <div class="info-widget-right">
-        <span class="ibov-rate-value" id="ibovValue">---.--- pts</span>
-        <span class="info-widget-meta" id="ibovMeta">IBOV</span>
-      </div>
-    </section>
-
-    <!-- 6. Clima / Temperatura local sempre por último -->
-    <section class="info-widget-card" id="weatherCard" aria-label="Clima e temperatura local">
-      <div class="info-widget-main">
-        <span class="info-widget-icon weather-icon-badge" id="weatherIcon">⛅</span>
-        <div class="info-widget-text">
-          <span class="info-widget-title" id="weatherPlace">Localizando clima...</span>
-          <span class="info-widget-sub" id="weatherDesc">Temperatura e condições locais</span>
+        <div style="text-align:right; flex-shrink:0;">
+          <strong class="ibov-rate-value" id="ibovValue">---.--- pts</strong>
+          <div class="mini-ind-meta" id="ibovMeta">IBOV</div>
         </div>
-      </div>
-      <div class="info-widget-right">
-        <span class="weather-temp" id="weatherTemp">--°C</span>
-        <span class="info-widget-meta" id="weatherSub">Tempo real</span>
       </div>
     </section>
   </main>
@@ -1320,6 +1734,26 @@
         <div class="changelog-item">
           <div class="changelog-header">
             <strong>PagMemo</strong>
+            <span class="version-pill">301220260001</span>
+          </div>
+          <ul class="changelog-list">
+            <li>Nova tela inicial em formato dashboard moderno com saudação automática, clima local integrado em pílula compacta no topo e botão discreto de instalação no cabeçalho.</li>
+            <li>Novo <strong>Cartão Hero de Resumo do Mês</strong> exibindo Saldo Previsto, totais e quantidades clicáveis de A Receber e A Pagar, barra de progresso das contas pagas e botão direto <strong>+ Novo Lançamento</strong>.</li>
+            <li>Atalhos principais e indicadores econômicos em tempo real organizados em grade compacta de 2 colunas para leitura imediata sem rolagem excessiva.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-header">
+            <strong>PagMemo</strong>
+            <span class="version-pill">171220260002</span>
+          </div>
+          <ul class="changelog-list">
+            <li>Novo 4º tema visual <strong>SaaS Claro</strong> (fundo <code>#f8fafc</code>, cabeçalho claro <code>#ffffff</code>, bordas suaves <code>#e2e8f0</code>, acento azul-índigo <code>#4f46e5</code>) integrado ao botão de alternância de temas.</li>
+          </ul>
+        </div>
+        <div class="changelog-item">
+          <div class="changelog-header">
+            <strong>PagMemo</strong>
             <span class="version-pill">171220260001</span>
           </div>
           <ul class="changelog-list">
@@ -1327,7 +1761,6 @@
             <li>Novo cartão <strong>Marca d'água do Comprovante</strong> no ADM para enviar/remover a foto e ajustar a opacidade (padrão 0,14).</li>
             <li>Indicadores em tempo real (Dólar USD/BRL, IPCA 12m, Taxa Selic, CDI via BCB SGS e Ibovespa via brapi.dev) com atualização automática a cada 60s e botão manual.</li>
             <li>Botão e modal de <strong>Mudar Senha</strong> na tela ADM com suporte a reautenticação.</li>
-            <li>Card de clima e temperatura local posicionado por último na tela inicial.</li>
           </ul>
         </div>
       </div>
@@ -1421,10 +1854,11 @@
       <h3>PagMemo</h3>
       <button type="button" class="btn-outline btn-sm" onclick="closeDrawer()">✕</button>
     </div>
+    <button type="button" class="drawer-item" onclick="closeDrawer(); switchPage('financeiro');">💳 Movimentações</button>
     <button type="button" class="drawer-item" onclick="closeDrawer(); switchPage('new');">✨ NEW • Novidades</button>
     <button type="button" class="drawer-item" onclick="openReportModal()">🖨️ Relatórios Periódicos</button>
     <button type="button" class="drawer-item" onclick="closeDrawer(); openRemindersModal();">🔔 Lembretes de Vencimento</button>
-    <button type="button" class="drawer-item" onclick="closeDrawer(); toggleTheme();">🌓 Alternar Claro / Escuro / Grafite</button>
+    <button type="button" class="drawer-item" onclick="closeDrawer(); toggleTheme();">🌓 Alternar Claro / Escuro / Grafite / SaaS Claro</button>
     <button type="button" class="drawer-item" id="drawerInstallBtn" onclick="closeDrawer(); triggerInstallApp();">📲 Instalar Aplicativo</button>
   </aside>
 </div>
@@ -1616,7 +2050,7 @@
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
   import { getDatabase, ref, set, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-  const APP_VERSION = "171220260001";
+  const APP_VERSION = "301220260001";
   const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
   const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
   const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -1684,8 +2118,7 @@
   }
 
   document.getElementById('loginBagIcon').innerHTML = buildOfficialLogoSvg(40, false);
-  document.getElementById('homeBagIcon').innerHTML = buildOfficialLogoSvg(30, false);
-  document.getElementById('installBannerLogo').innerHTML = buildOfficialLogoSvg(34, true);
+  document.getElementById('homeBagIcon').innerHTML = buildOfficialLogoSvg(28, false);
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     window.addEventListener('load', () => {
@@ -1702,10 +2135,10 @@
   }
 
   function updateInstallBannerVisibility() {
-    const banner = document.getElementById('installAppBanner');
+    const headerBtn = document.getElementById('headerInstallBtn');
     const drawerBtn = document.getElementById('drawerInstallBtn');
     const standalone = isRunningStandalone();
-    if (banner) banner.classList.toggle('hidden', standalone);
+    if (headerBtn) headerBtn.classList.toggle('hidden', standalone);
     if (drawerBtn) drawerBtn.classList.toggle('hidden', standalone);
   }
 
@@ -1949,6 +2382,20 @@
     }));
   }
 
+  function updateTimeGreeting() {
+    const hour = new Date().getHours();
+    let greet = 'Boa noite';
+    if (hour >= 5 && hour < 12) greet = 'Bom dia';
+    else if (hour >= 12 && hour < 18) greet = 'Boa tarde';
+
+    const session = getActiveSession();
+    const shortName = session?.isOwner
+      ? 'Eduardo'
+      : (session?.email ? session.email.split('@')[0] : 'Usuário');
+    const titleEl = document.getElementById('homeGreetingTitle');
+    if (titleEl) titleEl.textContent = `${greet}, ${shortName}!`;
+  }
+
   function applySessionScreen() {
     const session = getActiveSession();
     const loginScreen = document.getElementById('loginScreen');
@@ -1968,10 +2415,9 @@
 
     loginScreen.classList.add('hidden');
     homeScreen.classList.remove('hidden');
-    labelEl.textContent = session.isOwner
-      ? 'PagMemo • estudo.esm@gmail.com'
-      : `PagMemo • ${session.email}`;
+    labelEl.textContent = session.email;
     if (admEmailEl) admEmailEl.textContent = session.email;
+    updateTimeGreeting();
 
     bindDatabase(session);
     updateInstallBannerVisibility();
@@ -2201,23 +2647,29 @@
 
   // Theme Management
   const themeToggleBtn = document.getElementById('themeToggle');
+  const VALID_THEMES = ['light', 'dark', 'grafite', 'saas'];
 
   function applyTheme(theme) {
     const isDark = theme === 'dark';
     const isGrafite = theme === 'grafite';
+    const isSaas = theme === 'saas';
     document.body.classList.toggle('dark', isDark);
     document.body.classList.toggle('theme-grafite', isGrafite);
+    document.body.classList.toggle('theme-saas', isSaas);
     if (themeToggleBtn) {
-      themeToggleBtn.textContent = isDark ? '☀️' : (isGrafite ? '🪨' : '🌙');
+      themeToggleBtn.textContent = isDark ? '☀️' : (isGrafite ? '🪨' : (isSaas ? '✨' : '🌙'));
+      const themeNames = { light: 'Claro', dark: 'Escuro', grafite: 'Grafite', saas: 'SaaS Claro' };
+      themeToggleBtn.title = `Tema atual: ${themeNames[theme] || 'Claro'} (clique para alternar)`;
     }
   }
 
   const savedTheme = localStorage.getItem('contas_theme');
-  applyTheme(savedTheme === 'dark' || savedTheme === 'grafite' ? savedTheme : 'light');
+  applyTheme(VALID_THEMES.includes(savedTheme) ? savedTheme : 'light');
 
   window.toggleTheme = function() {
     const current = localStorage.getItem('contas_theme');
-    const next = current === 'light' || !current ? 'dark' : (current === 'dark' ? 'grafite' : 'light');
+    const currentIdx = VALID_THEMES.indexOf(current);
+    const next = VALID_THEMES[(currentIdx === -1 ? 0 : currentIdx + 1) % VALID_THEMES.length];
     localStorage.setItem('contas_theme', next);
     applyTheme(next);
   };
@@ -2228,11 +2680,10 @@
 
   function formatNowTimeBR() {
     const now = new Date();
-    return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    return now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
   }
 
   function formatBcbDate(bcbDateStr) {
-    // Expected format dd/mm/yyyy
     if (!bcbDateStr || typeof bcbDateStr !== 'string') return '';
     return bcbDateStr;
   }
@@ -2280,7 +2731,7 @@
         const rate = Number(data?.rates?.BRL);
         if (rate > 0) {
           valueEl.textContent = rate.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-          subEl.textContent = `Câmbio ao vivo • ${formatNowTimeBR()}`;
+          subEl.textContent = `Ao vivo • ${formatNowTimeBR()}`;
           metaEl.textContent = '1 USD';
           return;
         }
@@ -2296,7 +2747,7 @@
         const rate = Number(fData?.rate);
         if (rate > 0) {
           valueEl.textContent = rate.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-          subEl.textContent = `Ref. ${fData.date || 'hoje'} • ${formatNowTimeBR()}`;
+          subEl.textContent = `Ref. ${fData.date || 'hoje'}`;
           metaEl.textContent = '1 USD';
           return;
         }
@@ -2305,7 +2756,7 @@
       // Fallback below
     }
 
-    subEl.textContent = `Sem resposta da API • ${formatNowTimeBR()}`;
+    subEl.textContent = 'Sem resposta';
   }
 
   async function updateIpca12mWidget() {
@@ -2313,15 +2764,14 @@
     const subEl = document.getElementById('ipcaSub');
     const metaEl = document.getElementById('ipcaMeta');
 
-    // First try BCB SGS 13522 (IPCA acumulado 12 meses)
     try {
       const latest12m = await fetchBcbSeriesLatest(13522);
       valueEl.textContent = `${latest12m.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-      subEl.textContent = `BCB SGS (12m) • Ref. ${formatBcbDate(latest12m.date)}`;
-      metaEl.textContent = formatNowTimeBR();
+      subEl.textContent = `Ref. ${formatBcbDate(latest12m.date)}`;
+      metaEl.textContent = '12m';
       return;
     } catch {
-      // Try computing 12m from monthly IPCA series 433
+      // Fallback below
     }
 
     try {
@@ -2334,15 +2784,15 @@
         const acc12m = (factor - 1) * 100;
         const lastDate = months[months.length - 1].date;
         valueEl.textContent = `${acc12m.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-        subEl.textContent = `Acum. 12m (SGS 433) • ${formatBcbDate(lastDate)}`;
-        metaEl.textContent = formatNowTimeBR();
+        subEl.textContent = `Ref. ${formatBcbDate(lastDate)}`;
+        metaEl.textContent = '12m';
         return;
       }
     } catch {
       // Fallback below
     }
 
-    subEl.textContent = `Aguardando BCB • ${formatNowTimeBR()}`;
+    subEl.textContent = 'Aguardando BCB';
   }
 
   async function updateSelicWidget() {
@@ -2351,7 +2801,6 @@
     const metaEl = document.getElementById('selicMeta');
 
     try {
-      // BCB SGS 432 = Taxa Selic meta definida pelo Copom (% a.a.)
       const res = await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json', { cache: 'no-store' });
       if (res.ok) {
         const rows = await res.json();
@@ -2360,14 +2809,14 @@
           const val = parsePtNumber(last.valor);
           if (val !== null) {
             valueEl.textContent = `${val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-            subEl.textContent = `Meta Copom • Ref. ${formatBcbDate(last.data)}`;
-            metaEl.textContent = `a.a. • ${formatNowTimeBR()}`;
+            subEl.textContent = `Copom • ${formatBcbDate(last.data)}`;
+            metaEl.textContent = 'a.a.';
             return;
           }
         }
       }
     } catch {
-      // Try BrasilAPI fallback
+      // Fallback below
     }
 
     try {
@@ -2377,7 +2826,7 @@
         const val = parsePtNumber(bData?.valor);
         if (val !== null) {
           valueEl.textContent = `${val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-          subEl.textContent = `BrasilAPI • ${formatNowTimeBR()}`;
+          subEl.textContent = 'Meta anual';
           metaEl.textContent = 'a.a.';
           return;
         }
@@ -2386,7 +2835,7 @@
       // Fallback below
     }
 
-    subEl.textContent = `Aguardando BCB • ${formatNowTimeBR()}`;
+    subEl.textContent = 'Aguardando BCB';
   }
 
   async function updateCdiWidget() {
@@ -2394,15 +2843,14 @@
     const subEl = document.getElementById('cdiSub');
     const metaEl = document.getElementById('cdiMeta');
 
-    // Primary: BCB SGS 4389 (CDI anualizada base 252)
     try {
       const latestCdi = await fetchBcbSeriesLatest(4389);
       valueEl.textContent = `${latestCdi.value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-      subEl.textContent = `BCB SGS 4389 • Ref. ${formatBcbDate(latestCdi.date)}`;
-      metaEl.textContent = `a.a. • ${formatNowTimeBR()}`;
+      subEl.textContent = `Ref. ${formatBcbDate(latestCdi.date)}`;
+      metaEl.textContent = 'a.a.';
       return;
     } catch {
-      // Fallback to BrasilAPI
+      // Fallback below
     }
 
     try {
@@ -2412,7 +2860,7 @@
         const val = parsePtNumber(bData?.valor);
         if (val !== null) {
           valueEl.textContent = `${val.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
-          subEl.textContent = `Taxa DI • ${formatNowTimeBR()}`;
+          subEl.textContent = 'Taxa DI anual';
           metaEl.textContent = 'a.a.';
           return;
         }
@@ -2421,7 +2869,7 @@
       // Fallback below
     }
 
-    subEl.textContent = `Aguardando taxa DI • ${formatNowTimeBR()}`;
+    subEl.textContent = 'Aguardando DI';
   }
 
   async function updateIbovespaWidget() {
@@ -2429,7 +2877,6 @@
     const subEl = document.getElementById('ibovSub');
     const metaEl = document.getElementById('ibovMeta');
 
-    // Primary: brapi.dev quote for ^BVSP (Ibovespa)
     try {
       const res = await fetch('https://brapi.dev/api/quote/%5EBVSP', { cache: 'no-store' });
       if (res.ok) {
@@ -2442,10 +2889,11 @@
           if (Number.isFinite(pct)) {
             const sign = pct >= 0 ? '+' : '';
             metaEl.textContent = `${sign}${pct.toFixed(2).replace('.', ',')}%`;
+            metaEl.style.color = pct >= 0 ? 'var(--success)' : 'var(--danger)';
           } else {
             metaEl.textContent = 'IBOV';
           }
-          subEl.textContent = `B3 • Atualizado ${formatNowTimeBR()}`;
+          subEl.textContent = `B3 • Atualizado às ${formatNowTimeBR()}`;
           return;
         }
       }
@@ -2453,7 +2901,7 @@
       // Fallback below
     }
 
-    subEl.textContent = `Mercado / cotação • ${formatNowTimeBR()}`;
+    subEl.textContent = `B3 • Aguardando cotação`;
   }
 
   function weatherCodeInfo(code) {
@@ -2464,15 +2912,14 @@
     if ([51, 53, 55, 61, 63, 80].includes(code)) return { icon: '🌧️', text: 'Chuva' };
     if ([65, 81, 82].includes(code)) return { icon: '⛈️', text: 'Chuva forte' };
     if ([95, 96, 99].includes(code)) return { icon: '⚡', text: 'Trovoadas' };
-    return { icon: '🌡️', text: 'Condição variável' };
+    return { icon: '🌡️', text: 'Clima local' };
   }
 
-  async function fetchWeatherByCoords(lat, lon, fallbackLabel = 'Sua localização') {
+  async function fetchWeatherByCoords(lat, lon, fallbackLabel = 'Sua região') {
     const placeEl = document.getElementById('weatherPlace');
-    const descEl = document.getElementById('weatherDesc');
     const tempEl = document.getElementById('weatherTemp');
-    const subEl = document.getElementById('weatherSub');
     const iconEl = document.getElementById('weatherIcon');
+    const pillEl = document.getElementById('weatherInlinePill');
 
     try {
       const [weatherRes, geoRes] = await Promise.allSettled([
@@ -2495,26 +2942,23 @@
         const cur = wData.current || {};
         const info = weatherCodeInfo(cur.weather_code);
         placeEl.textContent = locationName;
-        descEl.textContent = `${info.text} • Umidade ${cur.relative_humidity_2m ?? '--'}%`;
         tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
-        subEl.textContent = `Tempo real • ${formatNowTimeBR()}`;
         iconEl.textContent = info.icon;
+        if (pillEl) pillEl.title = `${locationName} • ${info.text} (Umidade ${cur.relative_humidity_2m ?? '--'}%)`;
       }
     } catch {
       placeEl.textContent = fallbackLabel;
-      descEl.textContent = 'Clima indisponível no momento';
-      subEl.textContent = formatNowTimeBR();
     }
   }
 
   function loadLocalWeather() {
     if (!navigator.geolocation) {
-      fetchWeatherByCoords(-23.5505, -46.6333, 'São Paulo - SP');
+      fetchWeatherByCoords(-23.3556, -47.8569, 'Tatuí - SP');
       return;
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => fetchWeatherByCoords(pos.coords.latitude, pos.coords.longitude, 'Local atual'),
-      () => fetchWeatherByCoords(-23.5505, -46.6333, 'São Paulo - SP'),
+      () => fetchWeatherByCoords(-23.3556, -47.8569, 'Tatuí - SP'),
       { timeout: 6000 }
     );
   }
@@ -2523,9 +2967,10 @@
     if (isRefreshingIndicators) return;
     isRefreshingIndicators = true;
     const btn = document.getElementById('btnRefreshIndicators');
-    if (btn) btn.textContent = '⏳ Atualizando...';
+    if (btn) btn.textContent = '⏳...';
 
     try {
+      updateTimeGreeting();
       await Promise.allSettled([
         updateDollarWidget(),
         updateIpca12mWidget(),
@@ -2537,7 +2982,7 @@
         loadLocalWeather();
       }
       const stampEl = document.getElementById('marketLastUpdateLabel');
-      if (stampEl) stampEl.textContent = `Atualizado às ${formatNowTimeBR()}`;
+      if (stampEl) stampEl.textContent = formatNowTimeBR();
     } finally {
       isRefreshingIndicators = false;
       if (btn) btn.textContent = '↻ Atualizar';
@@ -2547,7 +2992,6 @@
   function startRealtimePolling() {
     stopRealtimePolling();
     refreshAllRealtimeWidgets(true);
-    // Auto-refresh indicators every 60 seconds for live tracking
     realtimePollTimer = setInterval(() => {
       if (getActiveSession() && currentPage === 'home') {
         refreshAllRealtimeWidgets(false);
@@ -2574,7 +3018,7 @@
 
   const WEEKDAYS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   const monthFilter = document.getElementById('monthFilter');
-  document.getElementById('homeVersionBadge').textContent = `PagMemo • ${APP_VERSION}`;
+  document.getElementById('homeVersionBadge').textContent = APP_VERSION;
 
   function getTodayLocalStr() {
     const now = new Date();
@@ -2684,17 +3128,40 @@
   function updateHomeMonthCounts() {
     const currentMonth = getCurrentMonthStr();
     const [y, m] = currentMonth.split('-');
-    document.getElementById('homeMonthCountsLabel').textContent = `Movimentações (${m}/${y}):`;
+    document.getElementById('heroMonthTitle').textContent = `Saldo Previsto do Mês (${m}/${y})`;
 
     const monthItems = getAllRecords().filter(r => r.dueDate && r.dueDate.startsWith(currentMonth));
-    const payCount = monthItems.filter(r => r.nature !== 'credit').length;
-    const receiveCount = monthItems.filter(r => r.nature === 'credit').length;
-    const totalCount = monthItems.length;
+    const payItems = monthItems.filter(r => r.nature !== 'credit');
+    const receiveItems = monthItems.filter(r => r.nature === 'credit');
 
-    document.getElementById('homeCountPayBtn').textContent = `${payCount} a pagar`;
-    document.getElementById('homeCountReceiveBtn').textContent = `${receiveCount} a receber`;
-    document.getElementById('homeCountTotalBtn').textContent = `${totalCount} total`;
+    const totalPay = payItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+    const totalReceive = receiveItems.reduce((s, r) => s + Number(r.amount || 0), 0);
+    const balance = totalReceive - totalPay;
+
+    const paidPayItems = payItems.filter(r => r.paid);
+    const pctPaid = payItems.length > 0 ? Math.round((paidPayItems.length / payItems.length) * 100) : 100;
+
+    const balEl = document.getElementById('heroBalanceValue');
+    balEl.textContent = formatCurrency(balance);
+    balEl.classList.toggle('negative', balance < 0);
+
+    document.getElementById('heroReceiveValue').textContent = formatCurrency(totalReceive);
+    document.getElementById('heroPayValue').textContent = formatCurrency(totalPay);
+
+    document.getElementById('homeCountReceiveBtn').textContent = `${receiveItems.length} ${receiveItems.length === 1 ? 'item' : 'itens'}`;
+    document.getElementById('homeCountPayBtn').textContent = `${payItems.length} ${payItems.length === 1 ? 'item' : 'itens'}`;
+    document.getElementById('homeCountTotalBtn').textContent = `${monthItems.length} no mês`;
+
+    document.getElementById('heroProgressLabel').textContent = payItems.length > 0
+      ? `${pctPaid}% das contas do mês pagas`
+      : 'Nenhuma conta a pagar neste mês';
+    document.getElementById('heroPaidCountLabel').textContent = `${paidPayItems.length} / ${payItems.length} pagas`;
+    document.getElementById('heroProgressFill').style.width = `${payItems.length > 0 ? pctPaid : 0}%`;
   }
+
+  window.openNewModalFromHome = function() {
+    openNewModal();
+  };
 
   window.openMonthByType = function(typeName) {
     const currentMonth = getCurrentMonthStr();
@@ -2798,10 +3265,10 @@
     if (upcoming.length > 0) {
       badge.textContent = upcoming.length;
       badge.classList.remove('hidden');
-      hint.textContent = `🔔 ${upcoming.length} vencimento(s) próximo(s)`;
+      hint.textContent = `🔔 ${upcoming.length} alerta(s)`;
     } else {
       badge.classList.add('hidden');
-      hint.textContent = 'Nenhum vencimento nos próximos 5 dias';
+      hint.textContent = '✓ Em dia (5d)';
     }
   }
 
@@ -3554,7 +4021,6 @@
       wmCanvas.height = wmSize;
       const wmCtx = wmCanvas.getContext('2d');
 
-      // Crop-cover the uploaded photo into a square
       const iw = watermarkImg.width || 1;
       const ih = watermarkImg.height || 1;
       const side = Math.min(iw, ih);
@@ -3566,7 +4032,6 @@
       wmCtx.drawImage(watermarkImg, sx, sy, side, side, 0, 0, wmSize, wmSize);
       wmCtx.restore();
 
-      // Apply soft radial fade so there are no hard box edges
       wmCtx.globalCompositeOperation = 'destination-in';
       const fadeGrad = wmCtx.createRadialGradient(
         wmSize * 0.5, wmSize * 0.5, wmSize * 0.18,
