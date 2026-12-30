@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -26,12 +27,11 @@
       --danger-bg: #fef2f2;
       --warning: #d97706;
       --warning-bg: #fffbeb;
-      --header-bg: rgba(255, 255, 255, 0.94);
+      --header-bg: rgba(255, 255, 255, 0.95);
       --hero-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
       --hero-text: #ffffff;
       --hero-muted: rgba(255, 255, 255, 0.85);
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-      --radius: 16px;
     }
 
     body.theme-dark {
@@ -51,7 +51,7 @@
       --danger-bg: rgba(239, 68, 68, 0.15);
       --warning: #fbbf24;
       --warning-bg: rgba(245, 158, 11, 0.15);
-      --header-bg: rgba(17, 24, 39, 0.94);
+      --header-bg: rgba(17, 24, 39, 0.95);
       --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0369a1 100%);
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
@@ -131,6 +131,11 @@
       transform: scale(0.97);
     }
 
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     input, select, textarea {
       font-family: inherit;
       color: var(--text);
@@ -138,7 +143,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       outline: none;
       width: 100%;
     }
@@ -279,31 +284,41 @@
       position: relative;
       display: flex;
       align-items: center;
+      width: 100%;
     }
 
     .password-wrap input {
-      padding-right: 42px;
+      padding-right: 46px;
     }
 
-    .btn-eye {
+    .pwd-eye-btn {
       position: absolute;
-      right: 6px;
+      right: 4px;
       top: 50%;
       transform: translateY(-50%);
-      width: 32px;
-      height: 32px;
+      width: 38px;
+      height: 36px;
       border-radius: 9px;
       background: transparent;
       color: var(--muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      z-index: 5;
+      touch-action: manipulation;
     }
 
-    .btn-eye:hover {
+    .pwd-eye-btn:hover,
+    .pwd-eye-btn:active {
       background: var(--surface-2);
       color: var(--text);
+      transform: translateY(-50%);
+    }
+
+    .pwd-eye-btn svg {
+      width: 20px;
+      height: 20px;
+      pointer-events: none;
     }
 
     .auth-error {
@@ -315,6 +330,7 @@
       font-size: 0.8rem;
       font-weight: 600;
       text-align: center;
+      line-height: 1.35;
     }
 
     .btn-primary {
@@ -1482,6 +1498,45 @@
       flex-shrink: 0;
     }
 
+    .select-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .select-wrapper select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 34px;
+      cursor: pointer;
+    }
+
+    .select-wrapper::after {
+      content: "▼";
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.68rem;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .custom-inline-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .btn-back-to-select {
+      align-self: flex-end;
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 4px;
+    }
+
     .modal-actions {
       display: flex;
       justify-content: flex-end;
@@ -1527,22 +1582,24 @@
       </div>
       <div class="login-body">
         <div class="auth-tabs">
-          <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">Entrar</button>
-          <button type="button" class="auth-tab" id="tabRegisterBtn" onclick="switchAuthTab('register')">Criar Conta</button>
+          <button type="button" class="auth-tab active" id="tabLoginBtn">Entrar</button>
+          <button type="button" class="auth-tab" id="tabRegisterBtn">Criar Conta</button>
         </div>
 
-        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+        <form id="authForm" novalidate>
           <div style="display:flex;flex-direction:column;gap:11px;">
             <div class="field-group">
               <label for="authEmail">E-mail</label>
-              <input type="email" id="authEmail" placeholder="seu@email.com" required autocomplete="email" />
+              <input type="email" id="authEmail" value="estudo.esm@gmail.com" placeholder="seu@email.com" required autocomplete="email" />
             </div>
 
             <div class="field-group">
               <label for="authPass">Senha</label>
               <div class="password-wrap">
                 <input type="password" id="authPass" placeholder="••••••••" required autocomplete="current-password" />
-                <button type="button" class="btn-eye" onclick="togglePasswordVisibility('authPass', this)" aria-label="Mostrar ou ocultar senha">👁️</button>
+                <button type="button" class="pwd-eye-btn" data-target="authPass" aria-label="Mostrar ou ocultar senha">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
               </div>
             </div>
 
@@ -1550,7 +1607,9 @@
               <label for="authPassConfirm">Confirmar Senha</label>
               <div class="password-wrap">
                 <input type="password" id="authPassConfirm" placeholder="••••••••" autocomplete="new-password" />
-                <button type="button" class="btn-eye" onclick="togglePasswordVisibility('authPassConfirm', this)" aria-label="Mostrar ou ocultar senha">👁️</button>
+                <button type="button" class="pwd-eye-btn" data-target="authPassConfirm" aria-label="Mostrar ou ocultar senha">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
               </div>
             </div>
 
@@ -1610,7 +1669,7 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v301220260011</span>
+          <span class="app-version-tag">v301220260013</span>
         </section>
 
         <div class="quick-alert-strip" onclick="openDueAlerts()">
@@ -1675,7 +1734,7 @@
             </div>
             <p>Veja as melhorias, temas e notas da versão atual.</p>
             <div class="shortcut-pill-row">
-              <span class="app-version-tag">301220260011</span>
+              <span class="app-version-tag">301220260013</span>
               <span class="app-version-tag">4 Temas</span>
             </div>
           </div>
@@ -1905,19 +1964,18 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 301220260011 • Cópia rápida de lançamentos, atalho +1 Mês e encapsulamento blindado.</p>
+          <p>Versão 301220260013 • Login autenticado e visualização de senha corrigidos.</p>
         </div>
 
         <div class="changelog-item">
           <div class="changelog-header">
-            <strong>Opção "Copiar" nos Lançamentos &amp; Atalho +1 Mês</strong>
-            <span class="version-pill">301220260011</span>
+            <strong>Autenticação Firebase &amp; Botão de Ver Senha Corrigidos</strong>
+            <span class="version-pill">301220260013</span>
           </div>
           <ul class="changelog-list">
-            <li>Botão <strong>📋 Copiar</strong> em cada cartão de movimentação para duplicar lançamentos com 1 toque (já preenchido com descrição, tipo, valor, categoria, conta e observação, como pendente e data de hoje).</li>
-            <li>Atalho rápido <strong>+1 Mês</strong> ao lado da data de vencimento no modal para facilitar contas mensais recorrentes.</li>
-            <li>Recuperação completa de títulos e registros antigos no Firebase sem "Lançamento sem título".</li>
-            <li>Cabeçalho sem sobreposição no celular, setas de voltar integradas ao botão Voltar do Android, 4 temas e comprovante estilo cédula de 50 reais com marca d'água suave.</li>
+            <li>Corrigida a inicialização do script modular do Firebase para permitir entrar imediatamente com sua conta no banco <code>controle-contas-6fa7e</code>.</li>
+            <li>Botão de olho (mostrar/ocultar senha) com resposta instantânea ao toque em todos os campos de senha (Login, Criar Conta e Mudar Senha).</li>
+            <li>Seletores nativos de <strong>Conta / Forma</strong> e <strong>Categoria</strong>, botão <strong>📋 Copiar</strong> e comprovante estilo cédula preservados.</li>
           </ul>
         </div>
       </div>
@@ -1975,30 +2033,24 @@
 
           <div class="modal-grid-2">
             <div class="field-group">
-              <label for="recCategory">Categoria</label>
-              <input type="text" id="recCategory" list="categorySuggestions" placeholder="Ex.: Casa, Impostos, Vendas..." />
-              <datalist id="categorySuggestions">
-                <option value="Casa"></option>
-                <option value="Carro (manutenção)"></option>
-                <option value="Alimentação"></option>
-                <option value="PJ (impostos)"></option>
-                <option value="Saúde"></option>
-                <option value="Serviços"></option>
-                <option value="Compra de ativos"></option>
-                <option value="Outros"></option>
-              </datalist>
+              <label for="recCategorySelect">Categoria</label>
+              <div class="select-wrapper" id="recCategorySelectWrap">
+                <select id="recCategorySelect" onchange="handleSelectWithNew('recCategory', this.value)"></select>
+              </div>
+              <div class="custom-inline-box hidden" id="recCategoryCustomWrap">
+                <input type="text" id="recCategoryCustom" placeholder="Digite a nova categoria..." />
+                <button type="button" class="btn-back-to-select" onclick="restoreDropdownSelect('recCategory')">↺ Voltar à lista</button>
+              </div>
             </div>
             <div class="field-group">
-              <label for="recAccount">Conta / Forma</label>
-              <input type="text" id="recAccount" list="accountSuggestions" placeholder="Ex.: Pix, Saldo MP, Cartão..." />
-              <datalist id="accountSuggestions">
-                <option value="Pix"></option>
-                <option value="Saldo MP"></option>
-                <option value="Saldo Conta Uber"></option>
-                <option value="Boleto"></option>
-                <option value="Cartão de Crédito"></option>
-                <option value="Dinheiro"></option>
-              </datalist>
+              <label for="recAccountSelect">Conta / Forma</label>
+              <div class="select-wrapper" id="recAccountSelectWrap">
+                <select id="recAccountSelect" onchange="handleSelectWithNew('recAccount', this.value)"></select>
+              </div>
+              <div class="custom-inline-box hidden" id="recAccountCustomWrap">
+                <input type="text" id="recAccountCustom" placeholder="Digite a nova conta ou forma..." />
+                <button type="button" class="btn-back-to-select" onclick="restoreDropdownSelect('recAccount')">↺ Voltar à lista</button>
+              </div>
             </div>
           </div>
 
@@ -2046,21 +2098,27 @@
             <label for="curPassInput">Senha Atual</label>
             <div class="password-wrap">
               <input type="password" id="curPassInput" required />
-              <button type="button" class="btn-eye" onclick="togglePasswordVisibility('curPassInput', this)">👁️</button>
+              <button type="button" class="pwd-eye-btn" data-target="curPassInput" aria-label="Mostrar ou ocultar senha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
           <div class="field-group">
             <label for="newPassInput">Nova Senha (mín. 6 caracteres)</label>
             <div class="password-wrap">
               <input type="password" id="newPassInput" minlength="6" required />
-              <button type="button" class="btn-eye" onclick="togglePasswordVisibility('newPassInput', this)">👁️</button>
+              <button type="button" class="pwd-eye-btn" data-target="newPassInput" aria-label="Mostrar ou ocultar senha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
           <div class="field-group">
             <label for="confNewPassInput">Confirmar Nova Senha</label>
             <div class="password-wrap">
               <input type="password" id="confNewPassInput" minlength="6" required />
-              <button type="button" class="btn-eye" onclick="togglePasswordVisibility('confNewPassInput', this)">👁️</button>
+              <button type="button" class="pwd-eye-btn" data-target="confNewPassInput" aria-label="Mostrar ou ocultar senha">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
           <div class="modal-actions">
@@ -2087,6 +2145,28 @@
     </div>
   </div>
 
+  <!-- IMMEDIATE PASSWORD EYE TOGGLE SCRIPT (WORKS EVEN BEFORE NETWORK LOADS) -->
+  <script>
+    (function () {
+      const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+      document.addEventListener("click", function (ev) {
+        const btn = ev.target.closest(".pwd-eye-btn");
+        if (!btn) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        const targetId = btn.getAttribute("data-target");
+        const input = document.getElementById(targetId);
+        if (!input) return;
+        const showText = input.type === "password";
+        input.type = showText ? "text" : "password";
+        btn.innerHTML = showText ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      });
+    })();
+  </script>
+
+  <!-- FIREBASE & APP LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -2108,11 +2188,37 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const APP_VERSION = "301220260011";
+    const APP_VERSION = "301220260013";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
     const PROJECT_ID = "controle-contas-6fa7e";
+    const OWNER_EMAIL = "estudo.esm@gmail.com";
+
+    const DEFAULT_CATEGORIES = [
+      "Alimentação",
+      "Carro (manutenção)",
+      "Casa",
+      "Compra de ativos",
+      "Geral",
+      "Outros",
+      "PJ (impostos)",
+      "Refeição",
+      "Saúde",
+      "Serviços"
+    ];
+
+    const DEFAULT_ACCOUNTS = [
+      "Boleto",
+      "Cartão de Crédito",
+      "Cartão de Débito",
+      "Dinheiro",
+      "Não informado",
+      "Pix",
+      "Saldo Conta Uber",
+      "Saldo MP",
+      "Transferência"
+    ];
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyA-pzmYjyhKbtHb30UKUPGcMrGSQD5VdYw",
@@ -2155,7 +2261,7 @@
     // ========================================================================
     // UTILITIES
     // ========================================================================
-    window.showToast = function(msg) {
+    window.showToast = function (msg) {
       const box = document.getElementById("toastBox");
       if (!box) return;
       box.textContent = msg;
@@ -2190,6 +2296,12 @@
 
     function getCurrentMonthISO() {
       return getTodayISO().slice(0, 7);
+    }
+
+    function offsetDaysISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     function normalizeDateISO(raw) {
@@ -2228,10 +2340,19 @@
         .replace(/"/g, "&quot;");
     }
 
+    function encodeId(id) {
+      return encodeURIComponent(String(id || ""));
+    }
+
+    function findRecordByEncodedId(encId) {
+      const target = decodeURIComponent(String(encId || ""));
+      return allRecords.find((r) => r.firebaseKey === target || r.id === target);
+    }
+
     // ========================================================================
     // THEMES & PWA INSTALL
     // ========================================================================
-    window.setTheme = function(themeName) {
+    window.setTheme = function (themeName) {
       const t = THEMES.includes(themeName) ? themeName : "light";
       document.body.classList.remove("theme-dark", "theme-grafite", "theme-saas");
       if (t === "dark") document.body.classList.add("theme-dark");
@@ -2250,7 +2371,7 @@
       });
     };
 
-    window.cycleTheme = function() {
+    window.cycleTheme = function () {
       const current = localStorage.getItem("pagmemo_theme") || "light";
       const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
       setTheme(next);
@@ -2264,7 +2385,7 @@
       if (btn) btn.classList.remove("hidden");
     });
 
-    window.triggerInstallPwa = async function() {
+    window.triggerInstallPwa = async function () {
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
       await deferredInstallPrompt.userChoice;
@@ -2273,7 +2394,7 @@
     };
 
     // ========================================================================
-    // NAVIGATION & HISTORY BACK BUTTON HANDLING
+    // NAVIGATION & MOBILE BACK BUTTON HANDLING
     // ========================================================================
     function pushHistoryState(stateObj) {
       try {
@@ -2281,7 +2402,7 @@
       } catch (_) {}
     }
 
-    window.navigateTo = function(view, skipPush = false) {
+    window.navigateTo = function (view, skipPush = false) {
       currentView = view;
       document.getElementById("viewHome").classList.toggle("hidden", view !== "home");
       document.getElementById("viewMov").classList.toggle("hidden", view !== "mov");
@@ -2295,7 +2416,7 @@
       }
     };
 
-    window.goBackNavigation = function() {
+    window.goBackNavigation = function () {
       if (currentView !== "home") {
         navigateTo("home", true);
       }
@@ -2322,18 +2443,18 @@
       }
     });
 
-    window.openDrawer = function() {
+    window.openDrawer = function () {
       document.getElementById("drawerBackdrop").classList.remove("hidden");
       document.getElementById("sideDrawer").classList.remove("hidden");
       pushHistoryState({ drawer: true });
     };
 
-    window.closeDrawer = function() {
+    window.closeDrawer = function () {
       document.getElementById("drawerBackdrop").classList.add("hidden");
       document.getElementById("sideDrawer").classList.add("hidden");
     };
 
-    window.closeModalById = function(id) {
+    window.closeModalById = function (id) {
       document.getElementById(id)?.classList.add("hidden");
       if (id === "changePassModal") {
         ["curPassInput", "newPassInput", "confNewPassInput"].forEach((inpId) => {
@@ -2344,17 +2465,9 @@
     };
 
     // ========================================================================
-    // AUTHENTICATION & PASSWORD VISIBILITY
+    // AUTHENTICATION HANDLERS
     // ========================================================================
-    window.togglePasswordVisibility = function(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const isPass = inp.type === "password";
-      inp.type = isPass ? "text" : "password";
-      if (btn) btn.textContent = isPass ? "🙈" : "👁️";
-    };
-
-    window.switchAuthTab = function(mode) {
+    function switchAuthTab(mode) {
       authMode = mode;
       document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
       document.getElementById("tabRegisterBtn").classList.toggle("active", mode === "register");
@@ -2363,17 +2476,33 @@
       document.getElementById("authErrorMsg").classList.add("hidden");
       document.getElementById("authPass").type = "password";
       document.getElementById("authPassConfirm").type = "password";
-    };
+    }
 
-    window.handleAuthSubmit = async function(e) {
-      e.preventDefault();
+    document.getElementById("tabLoginBtn").addEventListener("click", () => switchAuthTab("login"));
+    document.getElementById("tabRegisterBtn").addEventListener("click", () => switchAuthTab("register"));
+
+    async function handleAuthSubmit(e) {
+      if (e) e.preventDefault();
       const email = document.getElementById("authEmail").value.trim();
       const pass = document.getElementById("authPass").value;
       const errBox = document.getElementById("authErrorMsg");
       const btn = document.getElementById("authSubmitBtn");
 
       errBox.classList.add("hidden");
+
+      if (!email) {
+        errBox.textContent = "Digite seu e-mail para continuar.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (!pass) {
+        errBox.textContent = "Digite sua senha para continuar.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
       btn.disabled = true;
+      btn.textContent = authMode === "login" ? "Entrando..." : "Criando conta...";
 
       try {
         if (authMode === "register") {
@@ -2385,6 +2514,7 @@
           showToast("Conta criada com sucesso!");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
+          showToast("Bem-vindo ao PagMemo!");
         }
       } catch (err) {
         let msg = "Não foi possível entrar. Verifique e-mail e senha.";
@@ -2392,19 +2522,27 @@
         else if (err.code === "auth/email-already-in-use") msg = "Este e-mail já está cadastrado.";
         else if (err.code === "auth/weak-password") msg = "A senha deve ter pelo menos 6 caracteres.";
         else if (err.code === "auth/invalid-email") msg = "E-mail inválido.";
+        else if (err.code === "auth/too-many-requests") msg = "Muitas tentativas. Aguarde alguns instantes e tente novamente.";
+        else if (err.code === "auth/network-request-failed") msg = "Sem conexão com a internet para autenticar.";
+        else if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
+          msg = "E-mail ou senha incorretos. Use o ícone de olho para conferir a senha digitada.";
+        }
         errBox.textContent = msg;
         errBox.classList.remove("hidden");
       } finally {
         btn.disabled = false;
+        btn.textContent = authMode === "login" ? "Entrar no PagMemo" : "Criar Conta";
       }
-    };
+    }
 
-    window.handleLogout = async function() {
+    document.getElementById("authForm").addEventListener("submit", handleAuthSubmit);
+
+    window.handleLogout = async function () {
       closeDrawer();
       await signOut(auth);
     };
 
-    window.openChangePassModal = function() {
+    window.openChangePassModal = function () {
       document.getElementById("curPassInput").value = "";
       document.getElementById("newPassInput").value = "";
       document.getElementById("confNewPassInput").value = "";
@@ -2412,7 +2550,7 @@
       pushHistoryState({ modal: "changePass" });
     };
 
-    window.submitChangePassword = async function(e) {
+    window.submitChangePassword = async function (e) {
       e.preventDefault();
       if (!currentUser || !currentUser.email) return;
       const cur = document.getElementById("curPassInput").value;
@@ -2523,11 +2661,12 @@
       }
 
       updateCategoryFilterOptions();
+      populateModalDropdowns();
       updateHomeDashboard();
       if (currentView === "mov") renderRecords();
     }
 
-    window.reloadAllFromFirebase = function() {
+    window.reloadAllFromFirebase = function () {
       activeListeners.forEach((unsub) => {
         try { unsub(); } catch (_) {}
       });
@@ -2578,32 +2717,26 @@
     };
 
     // ========================================================================
-    // DASHBOARD & ALERTS
+    // HOME DASHBOARD, FILTERS & RENDERING
     // ========================================================================
+    const ptCollator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+
     function updateHomeDashboard() {
-      const hour = new Date().getHours();
-      const greet = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
-      const namePart = currentUser && currentUser.email ? currentUser.email.split("@")[0] : "";
-      document.getElementById("greetingTitle").textContent = `${greet}, ${namePart}!`;
-
+      const today = getTodayISO();
       const curMonth = getCurrentMonthISO();
-      const [yy, mm] = curMonth.split("-");
-      const monthNames = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
-      document.getElementById("heroMonthLabel").textContent = `${monthNames[Number(mm) - 1]}/${yy}`;
+      const monthRecs = allRecords.filter((r) => r.data.startsWith(curMonth));
 
-      const monthItems = allRecords.filter((r) => r.data.startsWith(curMonth));
       let recTotal = 0, recCount = 0;
-      let payTotal = 0, payCount = 0;
-      let paidOutTotal = 0;
+      let payTotal = 0, payCount = 0, payPaid = 0;
 
-      monthItems.forEach((r) => {
+      monthRecs.forEach((r) => {
         if (r.nature === "receber") {
           recTotal += r.valor;
           recCount++;
         } else {
           payTotal += r.valor;
           payCount++;
-          if (r.paid) paidOutTotal += r.valor;
+          if (r.paid) payPaid += r.valor;
         }
       });
 
@@ -2614,84 +2747,97 @@
       document.getElementById("heroPayTotal").textContent = formatBRL(payTotal);
       document.getElementById("heroPayCount").textContent = `${payCount} lançamento(s)`;
 
-      const pct = payTotal > 0 ? Math.min(100, Math.round((paidOutTotal / payTotal) * 100)) : 100;
-      document.getElementById("heroPaidLabel").textContent = `Pago: ${formatBRL(paidOutTotal)} de ${formatBRL(payTotal)}`;
+      const pct = payTotal > 0 ? Math.min(100, Math.round((payPaid / payTotal) * 100)) : 100;
+      document.getElementById("heroPaidLabel").textContent = `Pago: ${formatBRL(payPaid)} de ${formatBRL(payTotal)}`;
       document.getElementById("heroPaidPercent").textContent = `${pct}%`;
       document.getElementById("heroProgressFill").style.width = `${pct}%`;
 
-      document.getElementById("shortcutMonthCount").textContent = `${monthItems.length} no mês`;
+      const [yy, mm] = curMonth.split("-");
+      const monthNames = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+      document.getElementById("heroMonthLabel").textContent = `${monthNames[Number(mm) - 1]}/${yy}`;
+
+      document.getElementById("shortcutMonthCount").textContent = `${monthRecs.length} no mês`;
       document.getElementById("shortcutAllCount").textContent = `${allRecords.length} total`;
 
-      // Alerts (overdue or due within 3 days)
-      const today = getTodayISO();
-      const in3Days = new Date();
-      in3Days.setDate(in3Days.getDate() + 3);
-      const limitISO = `${in3Days.getFullYear()}-${String(in3Days.getMonth() + 1).padStart(2, "0")}-${String(in3Days.getDate()).padStart(2, "0")}`;
+      // Pending / Overdue alerts
+      const pendingPay = allRecords.filter((r) => r.nature === "pagar" && !r.paid);
+      const overdueCount = pendingPay.filter((r) => r.data < today).length;
+      const dueSoonCount = pendingPay.filter((r) => r.data >= today && r.data <= offsetDaysISO(7)).length;
+      const totalAlert = overdueCount + dueSoonCount;
 
-      const dueItems = allRecords.filter((r) => !r.paid && r.nature === "pagar" && r.data <= limitISO);
-      const bellBadge = document.getElementById("bellAlertCount");
-      const quickBadge = document.getElementById("quickAlertBadge");
-      const quickText = document.getElementById("quickAlertText");
+      const bell = document.getElementById("bellAlertCount");
+      if (bell) {
+        bell.textContent = String(totalAlert);
+        bell.classList.toggle("hidden", totalAlert === 0);
+      }
 
-      if (dueItems.length > 0) {
-        bellBadge.textContent = String(dueItems.length);
-        bellBadge.classList.remove("hidden");
-        quickBadge.textContent = `${dueItems.length} alerta(s)`;
-        quickBadge.classList.add("has-due");
-        const overdueCount = dueItems.filter((r) => r.data < today).length;
-        quickText.textContent = overdueCount > 0
-          ? `Você tem ${overdueCount} conta(s) atrasada(s) e ${dueItems.length - overdueCount} vencendo em breve.`
-          : `Você tem ${dueItems.length} conta(s) vencendo nos próximos 3 dias.`;
+      const qText = document.getElementById("quickAlertText");
+      const qBadge = document.getElementById("quickAlertBadge");
+      if (overdueCount > 0) {
+        qText.textContent = `⚠️ ${overdueCount} conta(s) atrasada(s) e ${dueSoonCount} vencendo em 7 dias`;
+        qBadge.textContent = `${totalAlert} alerta(s)`;
+        qBadge.classList.add("has-due");
+      } else if (dueSoonCount > 0) {
+        qText.textContent = `📅 ${dueSoonCount} conta(s) a pagar nos próximos 7 dias`;
+        qBadge.textContent = `${dueSoonCount} próxima(s)`;
+        qBadge.classList.remove("has-due");
       } else {
-        bellBadge.classList.add("hidden");
-        quickBadge.textContent = "Tudo em dia";
-        quickBadge.classList.remove("has-due");
-        quickText.textContent = "Nenhuma conta atrasada ou vencendo nos próximos 3 dias.";
+        qText.textContent = "✅ Nenhuma conta atrasada ou vencendo nos próximos 7 dias";
+        qBadge.textContent = "Em dia";
+        qBadge.classList.remove("has-due");
       }
     }
 
-    window.openDueAlerts = function() {
+    window.openDueAlerts = function () {
       navigateTo("mov");
-      activeQuickFilter = "all";
-      updateQuickChipUI("chipAll");
-      document.getElementById("filterMonth").value = "";
+      applyQuickFilter("all");
       document.getElementById("filterType").value = "pagar";
       document.getElementById("filterStatus").value = "pending";
       renderRecords();
     };
 
-    window.openFilteredMov = function(natureType) {
+    window.openFilteredMov = function (nature) {
       navigateTo("mov");
-      activeQuickFilter = "month";
-      updateQuickChipUI("chipMonth");
-      document.getElementById("filterMonth").value = getCurrentMonthISO();
-      document.getElementById("filterType").value = natureType;
+      applyQuickFilter("month");
+      document.getElementById("filterType").value = nature;
       document.getElementById("filterStatus").value = "all";
       renderRecords();
     };
 
-    // ========================================================================
-    // MOVIMENTAÇÕES FILTERS & RENDERING
-    // ========================================================================
     function updateCategoryFilterOptions() {
       const sel = document.getElementById("filterCategory");
       if (!sel) return;
       const current = sel.value;
-      const cats = Array.from(new Set(allRecords.map((r) => r.categoria).filter(Boolean))).sort();
-      sel.innerHTML = `<option value="all">Todas categorias</option>` +
-        cats.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
-      if (cats.includes(current)) sel.value = current;
-    }
-
-    function updateQuickChipUI(activeId) {
-      ["chipMonth", "chipAll", "chipYesterday", "chipToday", "chipTomorrow", "chipWeek"].forEach((id) => {
-        document.getElementById(id)?.classList.toggle("active", id === activeId);
+      const cats = new Set(DEFAULT_CATEGORIES);
+      allRecords.forEach((r) => {
+        if (r.categoria) cats.add(r.categoria);
       });
+      const sorted = Array.from(cats).sort((a, b) => ptCollator.compare(a, b));
+      sel.innerHTML = `<option value="all">Todas categorias</option>` +
+        sorted.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
+      if (Array.from(sel.options).some((o) => o.value === current)) {
+        sel.value = current;
+      }
     }
 
-    window.applyQuickFilter = function(mode) {
+    window.toggleSummaryDetails = function () {
+      summaryExpanded = !summaryExpanded;
+      document.getElementById("summaryColsBox").classList.toggle("hidden", !summaryExpanded);
+      document.getElementById("btnToggleSummary").textContent = summaryExpanded ? "Ver menos ▲" : "Ver mais ▼";
+    };
+
+    window.toggleFiltersBody = function () {
+      filtersExpanded = !filtersExpanded;
+      document.getElementById("filtersGridBody").classList.toggle("hidden", !filtersExpanded);
+      document.getElementById("btnToggleFilters").textContent = filtersExpanded ? "Ocultar ▴" : "Abrir ▾";
+    };
+
+    window.applyQuickFilter = function (mode) {
       activeQuickFilter = mode;
-      const mapIds = {
+      ["chipMonth", "chipAll", "chipYesterday", "chipToday", "chipTomorrow", "chipWeek"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("active");
+      });
+      const map = {
         month: "chipMonth",
         all: "chipAll",
         yesterday: "chipYesterday",
@@ -2699,52 +2845,34 @@
         tomorrow: "chipTomorrow",
         week: "chipWeek"
       };
-      updateQuickChipUI(mapIds[mode]);
+      if (map[mode]) document.getElementById(map[mode])?.classList.add("active");
+
+      const monthInp = document.getElementById("filterMonth");
       if (mode === "month") {
-        document.getElementById("filterMonth").value = getCurrentMonthISO();
+        monthInp.value = getCurrentMonthISO();
       } else {
-        document.getElementById("filterMonth").value = "";
+        monthInp.value = "";
       }
       renderRecords();
     };
 
-    window.onMonthInputChange = function() {
-      const val = document.getElementById("filterMonth").value;
-      activeQuickFilter = val ? "customMonth" : "all";
-      updateQuickChipUI(val ? "" : "chipAll");
+    window.onMonthInputChange = function () {
+      activeQuickFilter = "customMonth";
+      ["chipMonth", "chipAll", "chipYesterday", "chipToday", "chipTomorrow", "chipWeek"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("active");
+      });
       renderRecords();
     };
 
-    window.resetFilters = function() {
-      document.getElementById("filterMonth").value = getCurrentMonthISO();
+    window.resetFilters = function () {
       document.getElementById("filterType").value = "all";
       document.getElementById("filterStatus").value = "all";
       document.getElementById("filterCategory").value = "all";
       document.getElementById("filterSearch").value = "";
-      activeQuickFilter = "month";
-      updateQuickChipUI("chipMonth");
-      renderRecords();
+      applyQuickFilter("month");
     };
 
-    window.toggleSummaryDetails = function() {
-      summaryExpanded = !summaryExpanded;
-      document.getElementById("summaryColsBox").classList.toggle("hidden", !summaryExpanded);
-      document.getElementById("btnToggleSummary").textContent = summaryExpanded ? "Ver menos ▲" : "Ver mais ▼";
-    };
-
-    window.toggleFiltersBody = function() {
-      filtersExpanded = !filtersExpanded;
-      document.getElementById("filtersGridBody").classList.toggle("hidden", !filtersExpanded);
-      document.getElementById("btnToggleFilters").textContent = filtersExpanded ? "Ocultar ▴" : "Abrir ▾";
-    };
-
-    function getOffsetDateISO(daysOffset) {
-      const d = new Date();
-      d.setDate(d.getDate() + daysOffset);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    window.renderRecords = function() {
+    window.renderRecords = function () {
       const today = getTodayISO();
       const monthVal = document.getElementById("filterMonth").value;
       const typeVal = document.getElementById("filterType").value;
@@ -2753,16 +2881,16 @@
       const searchVal = document.getElementById("filterSearch").value.trim().toLowerCase();
 
       const filtered = allRecords.filter((r) => {
-        if (activeQuickFilter === "yesterday" && r.data !== getOffsetDateISO(-1)) return false;
-        if (activeQuickFilter === "today" && r.data !== today) return false;
-        if (activeQuickFilter === "tomorrow" && r.data !== getOffsetDateISO(1)) return false;
-        if (activeQuickFilter === "week") {
-          const start = getOffsetDateISO(0);
-          const end = getOffsetDateISO(7);
-          if (r.data < start || r.data > end) return false;
-        }
-        if ((activeQuickFilter === "month" || activeQuickFilter === "customMonth") && monthVal) {
-          if (!r.data.startsWith(monthVal)) return false;
+        if (activeQuickFilter === "month" || activeQuickFilter === "customMonth") {
+          if (monthVal && !r.data.startsWith(monthVal)) return false;
+        } else if (activeQuickFilter === "yesterday") {
+          if (r.data !== offsetDaysISO(-1)) return false;
+        } else if (activeQuickFilter === "today") {
+          if (r.data !== today) return false;
+        } else if (activeQuickFilter === "tomorrow") {
+          if (r.data !== offsetDaysISO(1)) return false;
+        } else if (activeQuickFilter === "week") {
+          if (r.data < today || r.data > offsetDaysISO(7)) return false;
         }
 
         if (typeVal !== "all" && r.nature !== typeVal) return false;
@@ -2778,67 +2906,71 @@
           const hay = `${r.descricao} ${r.categoria} ${r.conta} ${r.observacao}`.toLowerCase();
           if (!hay.includes(searchVal)) return false;
         }
+
         return true;
       });
 
-      // Summary Calculation
-      let sumRec = 0, cntRec = 0;
-      let sumPay = 0, pendingPay = 0;
+      // Update Period Summary
+      let recSum = 0, recCnt = 0;
+      let paySum = 0, payCnt = 0, payPending = 0;
+
       filtered.forEach((r) => {
         if (r.nature === "receber") {
-          sumRec += r.valor;
-          cntRec++;
+          recSum += r.valor;
+          recCnt++;
         } else {
-          sumPay += r.valor;
-          if (!r.paid) pendingPay += r.valor;
+          paySum += r.valor;
+          payCnt++;
+          if (!r.paid) payPending += r.valor;
         }
       });
 
-      const saldo = sumRec - sumPay;
-      document.getElementById("sumRecVal").textContent = formatBRL(sumRec);
-      document.getElementById("sumRecSub").textContent = `${cntRec} reg.`;
-      document.getElementById("sumPayVal").textContent = formatBRL(sumPay);
-      document.getElementById("sumPaySub").textContent = pendingPay > 0 ? `Falta: ${formatBRL(pendingPay)}` : "Tudo pago";
-
+      const bal = recSum - paySum;
+      document.getElementById("sumRecVal").textContent = formatBRL(recSum);
+      document.getElementById("sumRecSub").textContent = `${recCnt} reg.`;
+      document.getElementById("sumPayVal").textContent = formatBRL(paySum);
+      document.getElementById("sumPaySub").textContent = payPending > 0 ? `Falta: ${formatBRL(payPending)}` : "Tudo pago";
       const balEl = document.getElementById("sumBalVal");
-      balEl.textContent = `${saldo < 0 ? "-" : ""}${formatBRL(Math.abs(saldo))}`;
-      balEl.className = `sum-col-val ${saldo < 0 ? "neg" : "pos"}`;
+      balEl.textContent = formatBRL(bal);
+      balEl.className = `sum-col-val ${bal >= 0 ? "pos" : "neg"}`;
       document.getElementById("sumBalSub").textContent = `${filtered.length} reg.`;
-      document.getElementById("filterCountPill").textContent = `${filtered.length}`;
+
+      document.getElementById("filterCountPill").textContent =
+        activeQuickFilter === "all" ? `Histórico (${filtered.length})` : String(filtered.length);
 
       const container = document.getElementById("recordsListContainer");
-      if (filtered.length === 0) {
+      if (!filtered.length) {
         container.innerHTML = `<div class="empty-state-box">Nenhuma movimentação encontrada para este filtro.</div>`;
         return;
       }
 
       container.innerHTML = filtered.map((r) => {
         const isOverdue = !r.paid && r.data < today;
-        const cardCls = r.paid ? "paid" : isOverdue ? "overdue" : "";
-        const badgeCls = r.paid ? "paid" : isOverdue ? "overdue" : "pending";
-        const badgeTxt = r.paid ? "PAGO" : isOverdue ? "ATRASADO" : "PENDENTE";
+        const cardClass = r.paid ? "paid" : isOverdue ? "overdue" : "";
+        const badgeClass = r.paid ? "paid" : isOverdue ? "overdue" : "pending";
+        const badgeText = r.paid ? "PAGO" : isOverdue ? "ATRASADO" : "PENDENTE";
         const sign = r.nature === "receber" ? "+" : "-";
-        const amtCls = r.nature === "receber" ? "rec" : "pay";
-        const safeId = encodeURIComponent(r.id);
+        const amtClass = r.nature === "receber" ? "rec" : "pay";
+        const eid = encodeId(r.firebaseKey);
 
         return `
-          <article class="record-card ${cardCls}">
+          <article class="record-card ${cardClass}">
             <div class="record-top-row">
               <div class="record-title">${escapeHTML(r.descricao)}</div>
-              <span class="status-badge ${badgeCls}">${badgeTxt}</span>
+              <span class="status-badge ${badgeClass}">${badgeText}</span>
             </div>
             <div class="record-meta">
               Data: <strong>${formatDateBR(r.data)}</strong> • ${escapeHTML(r.categoria)} • ${escapeHTML(r.conta)}
             </div>
             ${r.observacao ? `<div class="record-obs">${escapeHTML(r.observacao)}</div>` : ""}
             <div class="record-bottom-row">
-              <div class="record-amount ${amtCls}">${sign} ${formatBRL(r.valor)}</div>
+              <div class="record-amount ${amtClass}">${sign} ${formatBRL(r.valor)}</div>
               <div class="record-actions">
-                <button type="button" class="btn-rec-action receipt" onclick="openReceiptModal('${safeId}')">🧾 Recibo</button>
-                <button type="button" class="btn-rec-action pay" onclick="togglePaidStatus('${safeId}')">${r.paid ? "↺ Reabrir" : "✓ Quitar"}</button>
-                <button type="button" class="btn-rec-action" onclick="copyRecordToModal('${safeId}')" title="Copiar lançamento">📋 Copiar</button>
-                <button type="button" class="btn-rec-action" onclick="openEditModal('${safeId}')" title="Editar">✏️</button>
-                <button type="button" class="btn-rec-action del" onclick="askDeleteRecord('${safeId}')" title="Excluir">🗑️</button>
+                <button type="button" class="btn-rec-action receipt" onclick="openReceiptModal('${eid}')">🧾 Recibo</button>
+                <button type="button" class="btn-rec-action pay" onclick="togglePaidStatus('${eid}')">${r.paid ? "↺ Reabrir" : "✓ Quitar"}</button>
+                <button type="button" class="btn-rec-action" onclick="copyRecordToModal('${eid}')" title="Copiar lançamento">📋 Copiar</button>
+                <button type="button" class="btn-rec-action" onclick="openEditModal('${eid}')" title="Editar">✏️</button>
+                <button type="button" class="btn-rec-action del" onclick="askDeleteRecord('${eid}')" title="Excluir">🗑️</button>
               </div>
             </div>
           </article>
@@ -2846,15 +2978,74 @@
       }).join("");
     };
 
-    function findRecordByEncodedId(encId) {
-      const id = decodeURIComponent(encId);
-      return allRecords.find((r) => r.id === id);
+    // ========================================================================
+    // CRUD OPERATIONS, NATIVE DROPDOWNS & COPY / +1 MONTH SHORTCUT
+    // ========================================================================
+    function populateModalDropdowns(selectedCat = "", selectedAcc = "") {
+      const catSet = new Set(DEFAULT_CATEGORIES);
+      const accSet = new Set(DEFAULT_ACCOUNTS);
+
+      allRecords.forEach((r) => {
+        if (r.categoria && r.categoria.trim()) catSet.add(r.categoria.trim());
+        if (r.conta && r.conta.trim()) accSet.add(r.conta.trim());
+      });
+
+      if (selectedCat && selectedCat.trim()) catSet.add(selectedCat.trim());
+      if (selectedAcc && selectedAcc.trim()) accSet.add(selectedAcc.trim());
+
+      const sortedCats = Array.from(catSet).sort((a, b) => ptCollator.compare(a, b));
+      const sortedAccs = Array.from(accSet).sort((a, b) => ptCollator.compare(a, b));
+
+      const catSel = document.getElementById("recCategorySelect");
+      if (catSel) {
+        catSel.innerHTML =
+          sortedCats.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("") +
+          `<option value="__NEW__">+ Nova categoria...</option>`;
+        catSel.value = selectedCat && sortedCats.includes(selectedCat) ? selectedCat : "Geral";
+      }
+
+      const accSel = document.getElementById("recAccountSelect");
+      if (accSel) {
+        accSel.innerHTML =
+          sortedAccs.map((a) => `<option value="${escapeHTML(a)}">${escapeHTML(a)}</option>`).join("") +
+          `<option value="__NEW__">+ Nova conta / forma...</option>`;
+        accSel.value = selectedAcc && sortedAccs.includes(selectedAcc) ? selectedAcc : "Não informado";
+      }
     }
 
-    // ========================================================================
-    // CRUD OPERATIONS & COPY / +1 MONTH SHORTCUT
-    // ========================================================================
-    window.addOneMonthToModalDate = function() {
+    window.handleSelectWithNew = function (prefix, value) {
+      if (value === "__NEW__") {
+        document.getElementById(`${prefix}SelectWrap`)?.classList.add("hidden");
+        document.getElementById(`${prefix}CustomWrap`)?.classList.remove("hidden");
+        const inp = document.getElementById(`${prefix}Custom`);
+        if (inp) {
+          inp.value = "";
+          inp.focus();
+        }
+      }
+    };
+
+    window.restoreDropdownSelect = function (prefix) {
+      document.getElementById(`${prefix}CustomWrap`)?.classList.add("hidden");
+      document.getElementById(`${prefix}SelectWrap`)?.classList.remove("hidden");
+      const sel = document.getElementById(`${prefix}Select`);
+      if (sel && sel.value === "__NEW__") {
+        sel.value = prefix === "recCategory" ? "Geral" : "Não informado";
+      }
+    };
+
+    function getFieldDropdownOrCustomValue(prefix, fallback) {
+      const customWrap = document.getElementById(`${prefix}CustomWrap`);
+      if (customWrap && !customWrap.classList.contains("hidden")) {
+        const typed = document.getElementById(`${prefix}Custom`)?.value.trim();
+        return typed || fallback;
+      }
+      const selVal = document.getElementById(`${prefix}Select`)?.value;
+      if (!selVal || selVal === "__NEW__") return fallback;
+      return selVal.trim() || fallback;
+    }
+
+    window.addOneMonthToModalDate = function () {
       const dateEl = document.getElementById("recDate");
       if (!dateEl) return;
       const base = dateEl.value || getTodayISO();
@@ -2866,7 +3057,7 @@
       dateEl.value = `${nextFirst.getFullYear()}-${String(nextFirst.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
     };
 
-    window.openNewModal = function() {
+    window.openNewModal = function () {
       document.getElementById("recordModalTitle").textContent = "Novo Lançamento";
       document.getElementById("recId").value = "";
       document.getElementById("recDbPath").value = currentUser ? `users/${currentUser.uid}/lancamentos` : "lancamentos";
@@ -2875,14 +3066,15 @@
       document.getElementById("recDesc").value = "";
       document.getElementById("recAmount").value = "";
       document.getElementById("recDate").value = getTodayISO();
-      document.getElementById("recCategory").value = "";
-      document.getElementById("recAccount").value = "";
+      restoreDropdownSelect("recCategory");
+      restoreDropdownSelect("recAccount");
+      populateModalDropdowns("Geral", "Não informado");
       document.getElementById("recObs").value = "";
       document.getElementById("recordModal").classList.remove("hidden");
       pushHistoryState({ modal: "record" });
     };
 
-    window.copyRecordToModal = function(encId) {
+    window.copyRecordToModal = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
       document.getElementById("recordModalTitle").textContent = "Copiar Lançamento";
@@ -2893,14 +3085,15 @@
       document.getElementById("recDesc").value = r.descricao;
       document.getElementById("recAmount").value = r.valor.toFixed(2).replace(".", ",");
       document.getElementById("recDate").value = getTodayISO();
-      document.getElementById("recCategory").value = r.categoria === "Geral" ? "" : r.categoria;
-      document.getElementById("recAccount").value = r.conta === "Não informado" ? "" : r.conta;
+      restoreDropdownSelect("recCategory");
+      restoreDropdownSelect("recAccount");
+      populateModalDropdowns(r.categoria || "Geral", r.conta || "Não informado");
       document.getElementById("recObs").value = r.observacao;
       document.getElementById("recordModal").classList.remove("hidden");
       pushHistoryState({ modal: "record" });
     };
 
-    window.openEditModal = function(encId) {
+    window.openEditModal = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
       document.getElementById("recordModalTitle").textContent = "Editar Lançamento";
@@ -2911,14 +3104,15 @@
       document.getElementById("recDesc").value = r.descricao;
       document.getElementById("recAmount").value = r.valor.toFixed(2).replace(".", ",");
       document.getElementById("recDate").value = r.data;
-      document.getElementById("recCategory").value = r.categoria;
-      document.getElementById("recAccount").value = r.conta;
+      restoreDropdownSelect("recCategory");
+      restoreDropdownSelect("recAccount");
+      populateModalDropdowns(r.categoria || "Geral", r.conta || "Não informado");
       document.getElementById("recObs").value = r.observacao;
       document.getElementById("recordModal").classList.remove("hidden");
       pushHistoryState({ modal: "record" });
     };
 
-    window.saveRecordSubmit = async function(e) {
+    window.saveRecordSubmit = async function (e) {
       e.preventDefault();
       if (!currentUser) return;
 
@@ -2943,8 +3137,8 @@
         nature: document.getElementById("recNature").value,
         tipo: document.getElementById("recNature").value,
         pago: document.getElementById("recStatus").value === "paid",
-        categoria: document.getElementById("recCategory").value.trim() || "Geral",
-        conta: document.getElementById("recAccount").value.trim() || "Não informado",
+        categoria: getFieldDropdownOrCustomValue("recCategory", "Geral"),
+        conta: getFieldDropdownOrCustomValue("recAccount", "Não informado"),
         observacao: document.getElementById("recObs").value.trim(),
         updatedAt: Date.now()
       };
@@ -2958,7 +3152,7 @@
       }
     };
 
-    window.togglePaidStatus = async function(encId) {
+    window.togglePaidStatus = async function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
       const nextPaid = !r.paid;
@@ -2975,7 +3169,7 @@
       }
     };
 
-    window.askDeleteRecord = function(encId) {
+    window.askDeleteRecord = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
       pendingDeleteId = r;
@@ -2984,7 +3178,7 @@
       pushHistoryState({ modal: "delete" });
     };
 
-    window.confirmDeleteRecord = async function() {
+    window.confirmDeleteRecord = async function () {
       if (!pendingDeleteId) return;
       const target = pendingDeleteId;
       pendingDeleteId = null;
@@ -3024,14 +3218,12 @@
       const darkInk = isReceber ? "#14532d" : "#451a03";
       const waveColor = isReceber ? "rgba(22, 101, 52, 0.08)" : "rgba(146, 64, 14, 0.09)";
 
-      // Base Gradient
       const grad = ctx.createLinearGradient(0, 0, W, H);
       grad.addColorStop(0, bgStart);
       grad.addColorStop(1, bgEnd);
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // Guilloche Wavy Security Lines
       ctx.strokeStyle = waveColor;
       ctx.lineWidth = 2;
       for (let y = 26; y < H - 20; y += 22) {
@@ -3044,7 +3236,6 @@
         ctx.stroke();
       }
 
-      // Outer Banknote Frames
       ctx.strokeStyle = accent;
       ctx.lineWidth = 5;
       ctx.strokeRect(24, 24, W - 48, H - 48);
@@ -3055,7 +3246,6 @@
       ctx.strokeRect(38, 38, W - 76, H - 76);
       ctx.restore();
 
-      // Soft Monochrome Radial-Faded Watermark on Right Side
       const customWm = localStorage.getItem(WATERMARK_STORAGE_KEY);
       const wmOpacity = parseFloat(localStorage.getItem(WATERMARK_OPACITY_KEY) || String(DEFAULT_WATERMARK_OPACITY));
       const wmImg = (await loadImageElement(customWm)) || (await loadImageElement("./pantera.jpg"));
@@ -3086,7 +3276,6 @@
         ctx.restore();
       }
 
-      // Top Header Pill
       ctx.fillStyle = accent;
       ctx.beginPath();
       ctx.roundRect(64, 68, 360, 48, 24);
@@ -3096,7 +3285,6 @@
       ctx.font = "800 22px Inter, sans-serif";
       ctx.fillText(`PAGMEMO • ${isReceber ? "A RECEBER" : "A PAGAR"}`, 92, 100);
 
-      // Status Pill on Top Right
       const statusText = rec.paid ? "✓ PAGO" : "⏳ PENDENTE";
       ctx.fillStyle = rec.paid ? accent : "#b45309";
       ctx.beginPath();
@@ -3109,12 +3297,10 @@
       ctx.fillText(statusText, W - 174, 185);
       ctx.textAlign = "left";
 
-      // Main Amount
       ctx.fillStyle = darkInk;
       ctx.font = "800 74px Inter, sans-serif";
       ctx.fillText(formatBRL(rec.valor), 64, 205);
 
-      // Divider
       ctx.strokeStyle = accent;
       ctx.globalAlpha = 0.35;
       ctx.lineWidth = 2;
@@ -3124,30 +3310,26 @@
       ctx.stroke();
       ctx.globalAlpha = 1;
 
-      // Title / Description
       ctx.fillStyle = darkInk;
       ctx.font = "800 38px Inter, sans-serif";
       const titleTrunc = rec.descricao.length > 36 ? rec.descricao.slice(0, 35) + "…" : rec.descricao;
       ctx.fillText(titleTrunc, 64, 298);
 
-      // Metadata Line
       ctx.font = "600 25px Inter, sans-serif";
       ctx.fillText(`Data: ${formatDateBR(rec.data)} • ${rec.categoria} • ${rec.conta}`, 64, 352);
 
-      // Observation
       if (rec.observacao) {
         ctx.font = "italic 22px Inter, sans-serif";
         const obsTrunc = rec.observacao.length > 62 ? rec.observacao.slice(0, 61) + "…" : rec.observacao;
         ctx.fillText(`Obs.: ${obsTrunc}`, 64, 404);
       }
 
-      // Footer Authentication Line
       ctx.font = "700 20px monospace";
       ctx.fillStyle = darkInk;
       ctx.fillText(`PAGMEMO • AUTENTICADO EM ${formatDateBR(rec.data)}`, 64, H - 64);
     }
 
-    window.openReceiptModal = async function(encId) {
+    window.openReceiptModal = async function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
       activeReceiptRecord = r;
@@ -3156,7 +3338,7 @@
       await drawBanknoteReceipt(r);
     };
 
-    window.downloadReceiptImage = function() {
+    window.downloadReceiptImage = function () {
       const canvas = document.getElementById("receiptCanvas");
       const link = document.createElement("a");
       link.download = `comprovante-pagmemo-${Date.now()}.png`;
@@ -3164,7 +3346,7 @@
       link.click();
     };
 
-    window.shareReceiptWhatsApp = async function() {
+    window.shareReceiptWhatsApp = async function () {
       if (!activeReceiptRecord) return;
       const r = activeReceiptRecord;
       const statusTxt = r.paid ? "PAGO" : "PENDENTE";
@@ -3186,13 +3368,13 @@
     // ========================================================================
     // WATERMARK SETTINGS IN ADM
     // ========================================================================
-    window.handleWatermarkUpload = function(e) {
+    window.handleWatermarkUpload = function (e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function(ev) {
+      reader.onload = function (ev) {
         const img = new Image();
-        img.onload = function() {
+        img.onload = function () {
           const maxDim = 480;
           const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
           const c = document.createElement("canvas");
@@ -3211,12 +3393,12 @@
       reader.readAsDataURL(file);
     };
 
-    window.handleWatermarkOpacity = function(val) {
+    window.handleWatermarkOpacity = function (val) {
       localStorage.setItem(WATERMARK_OPACITY_KEY, String(val));
       document.getElementById("wmOpacityLabel").textContent = `${Math.round(Number(val) * 100)}%`;
     };
 
-    window.removeCustomWatermark = function() {
+    window.removeCustomWatermark = function () {
       localStorage.removeItem(WATERMARK_STORAGE_KEY);
       localStorage.setItem(WATERMARK_OPACITY_KEY, String(DEFAULT_WATERMARK_OPACITY));
       document.getElementById("wmOpacityRange").value = String(DEFAULT_WATERMARK_OPACITY);
@@ -3242,10 +3424,9 @@
     // ========================================================================
     // REAL-TIME MARKET INDICATORS (60s POLLING) & WEATHER
     // ========================================================================
-    window.fetchMarketIndicators = async function(manual = false) {
+    window.fetchMarketIndicators = async function (manual = false) {
       if (manual) showToast("Atualizando indicadores...");
 
-      // 1. Dólar Comercial (AwesomeAPI)
       try {
         const r = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL");
         const j = await r.json();
@@ -3261,7 +3442,6 @@
         }
       } catch (_) {}
 
-      // 2. IPCA 12m (BCB 13522)
       try {
         const r = await fetch("https://api.bcb.gov.br/dados/serie/bcdata.sgs.13522/dados/ultimos/1?formato=json");
         const j = await r.json();
@@ -3271,7 +3451,6 @@
         }
       } catch (_) {}
 
-      // 3. Selic Meta (BCB 432)
       try {
         const r = await fetch("https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados/ultimos/1?formato=json");
         const j = await r.json();
@@ -3281,7 +3460,6 @@
         }
       } catch (_) {}
 
-      // 4. CDI (BCB 4389)
       try {
         const r = await fetch("https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json");
         const j = await r.json();
@@ -3291,7 +3469,6 @@
         }
       } catch (_) {}
 
-      // 5. Ibovespa (brapi.dev)
       try {
         const r = await fetch("https://brapi.dev/api/quote/%5EBVSP");
         const j = await r.json();
@@ -3310,7 +3487,6 @@
 
     async function fetchLocalWeather() {
       try {
-        // Tatuí - SP coordinates (-23.3556, -47.8569)
         const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-23.3556&longitude=-47.8569&current=temperature_2m,weather_code&timezone=America%2FSao_Paulo");
         const j = await r.json();
         if (j && j.current) {
@@ -3340,6 +3516,8 @@
         document.getElementById("loginScreen").classList.add("hidden");
         document.getElementById("appShell").classList.remove("hidden");
         document.getElementById("drawerUserEmail").textContent = user.email || "Usuário";
+        const greetingName = (user.email || "").toLowerCase() === OWNER_EMAIL ? "Olá, Eduardo!" : "Olá!";
+        document.getElementById("greetingTitle").textContent = greetingName;
         pushHistoryState({ view: "home" });
         reloadAllFromFirebase();
         fetchMarketIndicators(false);
