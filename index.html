@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -415,11 +415,11 @@
 
     .bell-badge {
       position: absolute;
-      top: -4px;
-      right: -4px;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 4px;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
       border-radius: 999px;
       background: var(--danger);
       color: #ffffff;
@@ -428,6 +428,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
     }
 
     /* Side Drawer */
@@ -554,7 +555,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -564,8 +565,12 @@
       cursor: pointer;
     }
 
+    .quick-alert-strip:hover {
+      border-color: var(--primary);
+    }
+
     .quick-alert-badge {
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.68rem;
       font-weight: 800;
@@ -1438,7 +1443,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -1554,6 +1559,122 @@
       font-weight: 700;
     }
 
+    /* Notifications Bell Center Styles */
+    .notif-device-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .notif-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .notif-perm-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .notif-perm-pill.granted {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .notif-perm-pill.denied {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .notif-perm-pill.default {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .notif-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .notif-section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .notif-section-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .notif-section-title.overdue {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .notif-section-title.today {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .notif-section-title.upcoming {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .notif-item-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .notif-item-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .notif-item-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .notif-item-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .notif-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
     .receipt-canvas-wrap {
       width: 100%;
       border-radius: 12px;
@@ -1634,6 +1755,7 @@
         </div>
         <button type="button" class="drawer-item" onclick="navigateTo('home'); closeDrawer();">🏠 Início (Dashboard)</button>
         <button type="button" class="drawer-item" onclick="navigateTo('mov'); closeDrawer();">📋 Movimentações</button>
+        <button type="button" class="drawer-item" onclick="openBellCenter(); closeDrawer();">🔔 Central de Notificações</button>
         <button type="button" class="drawer-item" onclick="openNewModal(); closeDrawer();">➕ Novo Lançamento</button>
         <button type="button" class="drawer-item" onclick="navigateTo('adm'); closeDrawer();">⚙️ ADM &amp; Configurações</button>
         <button type="button" class="drawer-item" onclick="navigateTo('new'); closeDrawer();">✨ Novidades (NEW)</button>
@@ -1655,7 +1777,7 @@
           <div class="header-actions">
             <button type="button" class="btn-install-pill hidden" id="btnInstallPwa" onclick="triggerInstallPwa()">📲 Instalar</button>
             <button type="button" class="icon-btn" id="btnThemeCycle" onclick="cycleTheme()" title="Alternar tema">🌙</button>
-            <button type="button" class="icon-btn" onclick="openDueAlerts()" title="Vencimentos próximos">
+            <button type="button" class="icon-btn" id="btnBellHeader" onclick="openBellCenter()" title="Central de Notificações">
               🔔
               <span class="bell-badge hidden" id="bellAlertCount">0</span>
             </button>
@@ -1669,12 +1791,13 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v301220260013</span>
+          <span class="app-version-tag">v301220260014</span>
         </section>
 
-        <div class="quick-alert-strip" onclick="openDueAlerts()">
+        <!-- UNIFIED QUICK ALERT STRIP -->
+        <div class="quick-alert-strip" onclick="openBellCenter()">
           <span id="quickAlertText">Verificando vencimentos próximos...</span>
-          <span class="quick-alert-badge" id="quickAlertBadge">0 pendentes</span>
+          <span class="quick-alert-badge" id="quickAlertBadge">0 alertas</span>
         </div>
 
         <!-- HERO MONTHLY SUMMARY -->
@@ -1734,7 +1857,7 @@
             </div>
             <p>Veja as melhorias, temas e notas da versão atual.</p>
             <div class="shortcut-pill-row">
-              <span class="app-version-tag">301220260013</span>
+              <span class="app-version-tag">301220260014</span>
               <span class="app-version-tag">4 Temas</span>
             </div>
           </div>
@@ -1916,6 +2039,18 @@
           </div>
         </div>
 
+        <!-- Notifications & Alerts in ADM -->
+        <div class="adm-card">
+          <h3>🔔 Notificações e Alertas</h3>
+          <p id="admNotifStatusText">Configure os alertas de vencimento na barra de notificações do aparelho e o toque sonoro.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-primary" onclick="requestDeviceNotificationPermission()">🔔 Ativar no Celular</button>
+            <button type="button" class="btn-secondary" onclick="triggerTestNotification()">🔊 Testar Alerta</button>
+            <button type="button" class="btn-secondary" id="btnAdmToggleSound" onclick="toggleNotificationSound()">Som: Ativado</button>
+            <button type="button" class="btn-secondary" onclick="openBellCenter()">Abrir Sino</button>
+          </div>
+        </div>
+
         <!-- Receipt Watermark Config -->
         <div class="adm-card">
           <h3>💵 Marca d'água do Comprovante</h3>
@@ -1964,21 +2099,45 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 301220260013 • Login autenticado e visualização de senha corrigidos.</p>
+          <p>Versão 301220260014 • Central de Notificações do Sino unificada e alertas no celular.</p>
         </div>
 
         <div class="changelog-item">
           <div class="changelog-header">
-            <strong>Autenticação Firebase &amp; Botão de Ver Senha Corrigidos</strong>
-            <span class="version-pill">301220260013</span>
+            <strong>Central de Notificações do Sino (🔔) Consistente</strong>
+            <span class="version-pill">301220260014</span>
           </div>
           <ul class="changelog-list">
-            <li>Corrigida a inicialização do script modular do Firebase para permitir entrar imediatamente com sua conta no banco <code>controle-contas-6fa7e</code>.</li>
-            <li>Botão de olho (mostrar/ocultar senha) com resposta instantânea ao toque em todos os campos de senha (Login, Criar Conta e Mudar Senha).</li>
-            <li>Seletores nativos de <strong>Conta / Forma</strong> e <strong>Categoria</strong>, botão <strong>📋 Copiar</strong> e comprovante estilo cédula preservados.</li>
+            <li>Unificada a contagem de alertas entre o badge do <strong>Sino (🔔)</strong>, a faixa rápida da tela inicial e a <strong>Central de Notificações</strong> (<em>Atrasados</em>, <em>Vencem Hoje</em> e <em>Próximos 3 Dias</em>).</li>
+            <li>Botões diretos dentro do Sino para <strong>✓ Quitar</strong> na hora (atualizando os contadores ao vivo) ou <strong>Abrir</strong> o lançamento em Movimentações.</li>
+            <li>Suporte a <strong>Notificações Nativas no Celular</strong> via Service Worker + botão de teste e toque sonoro configurável.</li>
           </ul>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: BELL NOTIFICATIONS CENTER -->
+  <div id="bellCenterModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="bellModalTitle">🔔 Central de Notificações (0)</h3>
+        <button type="button" class="icon-btn" onclick="closeModalById('bellCenterModal')">✕</button>
+      </div>
+
+      <div class="notif-device-card">
+        <div class="notif-status-row">
+          <span>Notificações no Aparelho</span>
+          <span class="notif-perm-pill default" id="notifPermBadge">Desativadas</span>
+        </div>
+        <div class="notif-btn-row">
+          <button type="button" class="btn-rec-action receipt" onclick="requestDeviceNotificationPermission()">🔔 Ativar no Celular</button>
+          <button type="button" class="btn-rec-action" onclick="triggerTestNotification()">🔊 Testar Alerta</button>
+          <button type="button" class="btn-rec-action" id="btnModalToggleSound" onclick="toggleNotificationSound()">Som: Ativado</button>
+        </div>
+      </div>
+
+      <div id="bellSectionsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
   </div>
 
@@ -2145,7 +2304,7 @@
     </div>
   </div>
 
-  <!-- IMMEDIATE PASSWORD EYE TOGGLE SCRIPT (WORKS EVEN BEFORE NETWORK LOADS) -->
+  <!-- STANDALONE PASSWORD EYE TOGGLE SCRIPT -->
   <script>
     (function () {
       const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -2188,10 +2347,12 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const APP_VERSION = "301220260013";
+    const APP_VERSION = "301220260014";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
+    const NOTIF_SOUND_KEY = "pagmemo_notif_sound";
+    const LAST_NOTIF_DATE_KEY = "pagmemo_last_notif_date";
     const PROJECT_ID = "controle-contas-6fa7e";
     const OWNER_EMAIL = "estudo.esm@gmail.com";
 
@@ -2222,8 +2383,8 @@
 
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyA-pzmYjyhKbtHb30UKUPGcMrGSQD5VdYw",
-      authDomain: `${PROJECT_ID}.firebaseapp.com`,
-      databaseURL: `https://${PROJECT_ID}-default-rtdb.firebaseio.com`,
+      authDomain: PROJECT_ID + ".firebaseapp.com",
+      databaseURL: "https://" + PROJECT_ID + "-default-rtdb.firebaseio.com",
       projectId: PROJECT_ID
     };
 
@@ -2243,6 +2404,7 @@
     let pendingDeleteId = null;
     let activeReceiptRecord = null;
     let deferredInstallPrompt = null;
+    let swRegistration = null;
 
     const THEMES = ["light", "dark", "grafite", "saas"];
     const THEME_LABELS = {
@@ -2257,6 +2419,34 @@
       grafite: "🪨",
       saas: "✨"
     };
+
+    // ========================================================================
+    // INLINE SERVICE WORKER REGISTRATION FOR PWA NOTIFICATIONS
+    // ========================================================================
+    async function registerInlineServiceWorker() {
+      if (!("serviceWorker" in navigator)) return null;
+      try {
+        const swCode = `
+          self.addEventListener('install', (e) => self.skipWaiting());
+          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+          self.addEventListener('notificationclick', (e) => {
+            e.notification.close();
+            e.waitUntil(
+              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+                if (clients.length > 0) return clients[0].focus();
+                return self.clients.openWindow('./');
+              })
+            );
+          });
+        `;
+        const blob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(blob);
+        swRegistration = await navigator.serviceWorker.register(swUrl);
+        return swRegistration;
+      } catch (_) {
+        return null;
+      }
+    }
 
     // ========================================================================
     // UTILITIES
@@ -2324,8 +2514,9 @@
       return getTodayISO();
     }
 
-    function formatDateBR(iso) {
+    function formatDateBR(iso, withWeekday = true) {
       const [y, m, d] = normalizeDateISO(iso).split("-");
+      if (!withWeekday) return `${d}/${m}/${y}`;
       const dt = new Date(Number(y), Number(m) - 1, Number(d));
       const days = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
       const wd = isNaN(dt.getTime()) ? "" : ` (${days[dt.getDay()]})`;
@@ -2348,6 +2539,251 @@
       const target = decodeURIComponent(String(encId || ""));
       return allRecords.find((r) => r.firebaseKey === target || r.id === target);
     }
+
+    // ========================================================================
+    // UNIFIED BELL ALERTS ENGINE & MOBILE NOTIFICATIONS
+    // ========================================================================
+    function getPendingAlertsData() {
+      const today = getTodayISO();
+      const plus3 = offsetDaysISO(3);
+
+      const unpaid = allRecords
+        .filter((r) => !r.paid)
+        .sort((a, b) => a.data.localeCompare(b.data));
+
+      const overdue = unpaid.filter((r) => r.data < today);
+      const dueToday = unpaid.filter((r) => r.data === today);
+      const upcoming3Days = unpaid.filter((r) => r.data > today && r.data <= plus3);
+      const allAlerts = [...overdue, ...dueToday, ...upcoming3Days];
+
+      return {
+        overdue,
+        dueToday,
+        upcoming3Days,
+        allAlerts,
+        totalCount: allAlerts.length
+      };
+    }
+
+    function isSoundEnabled() {
+      return localStorage.getItem(NOTIF_SOUND_KEY) !== "off";
+    }
+
+    function playAlertChime() {
+      if (!isSoundEnabled()) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(784, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (_) {}
+    }
+
+    async function sendSystemNotification(title, body) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      try {
+        const reg = swRegistration || (await navigator.serviceWorker?.getRegistration?.());
+        if (reg && typeof reg.showNotification === "function") {
+          await reg.showNotification(title, {
+            body,
+            tag: "pagmemo-alerts",
+            renotify: true
+          });
+          return true;
+        }
+      } catch (_) {}
+      try {
+        new Notification(title, { body, tag: "pagmemo-alerts" });
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function updateNotificationPermissionUI() {
+      const supported = "Notification" in window;
+      const perm = supported ? Notification.permission : "unsupported";
+      const badge = document.getElementById("notifPermBadge");
+      const admText = document.getElementById("admNotifStatusText");
+
+      if (badge) {
+        badge.classList.remove("granted", "denied", "default");
+        if (perm === "granted") {
+          badge.textContent = "Ativadas no aparelho";
+          badge.classList.add("granted");
+        } else if (perm === "denied") {
+          badge.textContent = "Bloqueadas no navegador";
+          badge.classList.add("denied");
+        } else if (perm === "unsupported") {
+          badge.textContent = "Não suportadas neste modo";
+          badge.classList.add("denied");
+        } else {
+          badge.textContent = "Desativadas";
+          badge.classList.add("default");
+        }
+      }
+
+      if (admText) {
+        if (perm === "granted") {
+          admText.textContent = "✅ Alertas do celular ativados. Você receberá avisos de contas vencendo hoje ou atrasadas.";
+        } else if (perm === "denied") {
+          admText.textContent = "⚠️ As notificações estão bloqueadas nas permissões do navegador/site. Libere no cadeado da barra de endereço.";
+        } else {
+          admText.textContent = "Ative as notificações para receber alertas de vencimentos na barra superior do celular.";
+        }
+      }
+
+      const soundLabel = `Som: ${isSoundEnabled() ? "Ativado" : "Mudo"}`;
+      const btn1 = document.getElementById("btnModalToggleSound");
+      const btn2 = document.getElementById("btnAdmToggleSound");
+      if (btn1) btn1.textContent = soundLabel;
+      if (btn2) btn2.textContent = soundLabel;
+    }
+
+    window.toggleNotificationSound = function () {
+      const next = isSoundEnabled() ? "off" : "on";
+      localStorage.setItem(NOTIF_SOUND_KEY, next);
+      updateNotificationPermissionUI();
+      if (next === "on") playAlertChime();
+      showToast(next === "on" ? "Som de alerta ativado!" : "Som de alerta silenciado.");
+    };
+
+    window.requestDeviceNotificationPermission = async function () {
+      if (!("Notification" in window)) {
+        showToast("Este navegador não suporta notificações do sistema.");
+        return;
+      }
+      if (Notification.permission === "denied") {
+        updateNotificationPermissionUI();
+        showToast("Permissão bloqueada. Libere nas configurações do navegador.");
+        return;
+      }
+      const res = await Notification.requestPermission();
+      updateNotificationPermissionUI();
+      if (res === "granted") {
+        await registerInlineServiceWorker();
+        const { overdue, dueToday, totalCount } = getPendingAlertsData();
+        playAlertChime();
+        await sendSystemNotification(
+          "PagMemo • Alertas Ativados!",
+          totalCount > 0
+            ? `Você tem ${overdue.length} atrasada(s) e ${dueToday.length} vencendo hoje.`
+            : "Tudo em dia! Avisaremos quando houver contas próximas."
+        );
+        showToast("Notificações ativadas no aparelho!");
+      } else {
+        showToast("Permissão de notificação não concedida.");
+      }
+    };
+
+    window.triggerTestNotification = async function () {
+      const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
+      playAlertChime();
+      const summaryMsg = totalCount > 0
+        ? `${overdue.length} atrasada(s) • ${dueToday.length} vence(m) hoje • ${upcoming3Days.length} nos próximos 3 dias.`
+        : "Nenhuma pendência urgente nos próximos 3 dias.";
+
+      const sentNative = await sendSystemNotification("PagMemo • Teste de Alerta", summaryMsg);
+      showToast(sentNative ? `🔔 Notificação enviada: ${summaryMsg}` : `🔔 Alerta: ${summaryMsg}`);
+    };
+
+    function maybeSendDailyAutomaticNotification() {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const today = getTodayISO();
+      if (localStorage.getItem(LAST_NOTIF_DATE_KEY) === today) return;
+
+      const { overdue, dueToday } = getPendingAlertsData();
+      if (overdue.length === 0 && dueToday.length === 0) return;
+
+      localStorage.setItem(LAST_NOTIF_DATE_KEY, today);
+      sendSystemNotification(
+        "PagMemo • Lembrete de Vencimentos",
+        `Você possui ${overdue.length} conta(s) atrasada(s) e ${dueToday.length} vencendo hoje.`
+      );
+    }
+
+    function renderBellCenterModal() {
+      const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
+      document.getElementById("bellModalTitle").textContent = `🔔 Central de Notificações (${totalCount})`;
+      updateNotificationPermissionUI();
+
+      const container = document.getElementById("bellSectionsContainer");
+      if (totalCount === 0) {
+        container.innerHTML = `<div class="empty-state-box">🎉 Tudo em dia! Nenhum lançamento atrasado ou vencendo nos próximos 3 dias.</div>`;
+        return;
+      }
+
+      const renderGroup = (title, cssClass, items) => {
+        if (!items.length) return "";
+        const rows = items.map((r) => {
+          const eid = encodeId(r.firebaseKey);
+          const typeLabel = r.nature === "receber" ? "A Receber (+)" : "A Pagar (-)";
+          const valColor = r.nature === "receber" ? "var(--success)" : "var(--danger)";
+          return `
+            <div class="notif-item-row">
+              <div class="notif-item-info">
+                <div class="notif-item-title">${escapeHTML(r.descricao)}</div>
+                <div class="notif-item-sub">
+                  ${typeLabel} • Venc.: <strong>${formatDateBR(r.data, false)}</strong> •
+                  <strong style="color:${valColor};">${formatBRL(r.valor)}</strong>
+                </div>
+              </div>
+              <div class="notif-item-actions">
+                <button type="button" class="btn-rec-action pay" onclick="quickPayFromBell('${eid}')">✓ Quitar</button>
+                <button type="button" class="btn-rec-action" onclick="openRecordFromBell('${eid}')">Abrir</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="notif-section-group">
+            <div class="notif-section-title ${cssClass}">
+              <span>${title}</span>
+              <span>${items.length}</span>
+            </div>
+            ${rows}
+          </div>
+        `;
+      };
+
+      container.innerHTML =
+        renderGroup(`🚨 Atrasados (${overdue.length})`, "overdue", overdue) +
+        renderGroup(`⏰ Vencem Hoje (${dueToday.length})`, "today", dueToday) +
+        renderGroup(`📅 Próximos 3 Dias (${upcoming3Days.length})`, "upcoming", upcoming3Days);
+    }
+
+    window.openBellCenter = function () {
+      renderBellCenterModal();
+      document.getElementById("bellCenterModal").classList.remove("hidden");
+      pushHistoryState({ modal: "bellCenter" });
+    };
+
+    window.quickPayFromBell = async function (encId) {
+      await togglePaidStatus(encId);
+    };
+
+    window.openRecordFromBell = function (encId) {
+      const r = findRecordByEncodedId(encId);
+      closeModalById("bellCenterModal");
+      navigateTo("mov");
+      applyQuickFilter("all");
+      document.getElementById("filterType").value = "all";
+      document.getElementById("filterStatus").value = "all";
+      document.getElementById("filterCategory").value = "all";
+      document.getElementById("filterSearch").value = r ? r.descricao : "";
+      renderRecords();
+    };
 
     // ========================================================================
     // THEMES & PWA INSTALL
@@ -2411,6 +2847,7 @@
       window.scrollTo({ top: 0, behavior: "instant" });
 
       if (view === "mov") renderRecords();
+      if (view === "adm") updateNotificationPermissionUI();
       if (!skipPush && view !== "home") {
         pushHistoryState({ view });
       }
@@ -2423,7 +2860,7 @@
     };
 
     window.addEventListener("popstate", () => {
-      const openModal = ["recordModal", "receiptModal", "changePassModal", "deleteConfirmModal"]
+      const openModal = ["bellCenterModal", "recordModal", "receiptModal", "changePassModal", "deleteConfirmModal"]
         .find((id) => !document.getElementById(id).classList.contains("hidden"));
       if (openModal) {
         document.getElementById(openModal).classList.add("hidden");
@@ -2663,7 +3100,11 @@
       updateCategoryFilterOptions();
       populateModalDropdowns();
       updateHomeDashboard();
+      if (!document.getElementById("bellCenterModal").classList.contains("hidden")) {
+        renderBellCenterModal();
+      }
       if (currentView === "mov") renderRecords();
+      maybeSendDailyAutomaticNotification();
     }
 
     window.reloadAllFromFirebase = function () {
@@ -2722,7 +3163,6 @@
     const ptCollator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
 
     function updateHomeDashboard() {
-      const today = getTodayISO();
       const curMonth = getCurrentMonthISO();
       const monthRecs = allRecords.filter((r) => r.data.startsWith(curMonth));
 
@@ -2759,42 +3199,27 @@
       document.getElementById("shortcutMonthCount").textContent = `${monthRecs.length} no mês`;
       document.getElementById("shortcutAllCount").textContent = `${allRecords.length} total`;
 
-      // Pending / Overdue alerts
-      const pendingPay = allRecords.filter((r) => r.nature === "pagar" && !r.paid);
-      const overdueCount = pendingPay.filter((r) => r.data < today).length;
-      const dueSoonCount = pendingPay.filter((r) => r.data >= today && r.data <= offsetDaysISO(7)).length;
-      const totalAlert = overdueCount + dueSoonCount;
+      // UNIFIED BELL ALERTS SYNC (Bell Badge + Quick Alert Strip + Bell Center Modal)
+      const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
 
       const bell = document.getElementById("bellAlertCount");
       if (bell) {
-        bell.textContent = String(totalAlert);
-        bell.classList.toggle("hidden", totalAlert === 0);
+        bell.textContent = String(totalCount);
+        bell.classList.toggle("hidden", totalCount === 0);
       }
 
       const qText = document.getElementById("quickAlertText");
       const qBadge = document.getElementById("quickAlertBadge");
-      if (overdueCount > 0) {
-        qText.textContent = `⚠️ ${overdueCount} conta(s) atrasada(s) e ${dueSoonCount} vencendo em 7 dias`;
-        qBadge.textContent = `${totalAlert} alerta(s)`;
-        qBadge.classList.add("has-due");
-      } else if (dueSoonCount > 0) {
-        qText.textContent = `📅 ${dueSoonCount} conta(s) a pagar nos próximos 7 dias`;
-        qBadge.textContent = `${dueSoonCount} próxima(s)`;
-        qBadge.classList.remove("has-due");
+      if (totalCount > 0) {
+        qText.textContent = `🔔 ${overdue.length} atrasada(s) • ${dueToday.length} vence(m) hoje • ${upcoming3Days.length} próxima(s)`;
+        qBadge.textContent = `${totalCount} alerta(s)`;
+        qBadge.classList.toggle("has-due", overdue.length > 0 || dueToday.length > 0);
       } else {
-        qText.textContent = "✅ Nenhuma conta atrasada ou vencendo nos próximos 7 dias";
+        qText.textContent = "✅ Nenhuma pendência atrasada ou vencendo nos próximos 3 dias";
         qBadge.textContent = "Em dia";
         qBadge.classList.remove("has-due");
       }
     }
-
-    window.openDueAlerts = function () {
-      navigateTo("mov");
-      applyQuickFilter("all");
-      document.getElementById("filterType").value = "pagar";
-      document.getElementById("filterStatus").value = "pending";
-      renderRecords();
-    };
 
     window.openFilteredMov = function (nature) {
       navigateTo("mov");
@@ -3508,6 +3933,8 @@
     // ========================================================================
     setTheme(localStorage.getItem("pagmemo_theme") || "light");
     initWatermarkSettingsUI();
+    updateNotificationPermissionUI();
+    registerInlineServiceWorker();
     document.getElementById("filterMonth").value = getCurrentMonthISO();
 
     onAuthStateChanged(auth, (user) => {
