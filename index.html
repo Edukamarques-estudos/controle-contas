@@ -179,7 +179,7 @@
     }
 
     button:disabled {
-      opacity: 0.45;
+      opacity: 0.42;
       cursor: not-allowed;
       transform: none;
     }
@@ -1182,6 +1182,84 @@
       border-radius: 9px;
     }
 
+    /* Description Filter Combobox with Dropdown Arrow */
+    .desc-combo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .desc-combo-wrap input {
+      padding-right: 32px;
+    }
+
+    .desc-arrow-btn {
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .desc-arrow-btn:hover,
+    .desc-arrow-btn:active {
+      background: var(--surface-2);
+      color: var(--text);
+      transform: translateY(-50%);
+    }
+
+    .desc-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      max-height: 190px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      padding: 4px;
+    }
+
+    .desc-dropdown-item {
+      width: 100%;
+      text-align: left;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desc-dropdown-item:hover {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .desc-dropdown-empty {
+      padding: 8px 9px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     .btn-clear-all {
       padding: 7px 10px;
       border-radius: 9px;
@@ -2039,7 +2117,7 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v010120270003</span>
+          <span class="app-version-tag">v010120270004</span>
         </section>
 
         <!-- UNIFIED QUICK ALERT STRIP -->
@@ -2125,9 +2203,9 @@
               <div class="shortcut-icon">
                 <svg class="line-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </div>
-              <strong>Novidades (NEW) • v010120270003</strong>
+              <strong>Novidades (NEW) • v010120270004</strong>
             </div>
-            <p>Lembretes automáticos 3 dias antes, 1 dia antes e no dia do vencimento, parcelamentos, Google Agenda e Resumo com gráficos.</p>
+            <p>Filtro de descrição inteligente sem distinção de acentos/maiúsculas com seta de seleção rápida, lembretes 3d/1d/hoje e parcelamentos.</p>
           </div>
         </section>
 
@@ -2259,7 +2337,7 @@
               <input type="month" id="filterMonth" onchange="onMonthInputChange()" title="Selecionar Mês" />
             </div>
 
-            <!-- Row 3: Período (Início/Fim), Situação, Categoria, Descrição e Limpar Filtros -->
+            <!-- Row 3: Período (Início/Fim), Situação, Categoria, Descrição (com seta) e Limpar Filtros -->
             <div class="filters-row-3">
               <div class="date-labeled-box">
                 <span>Período • Início</span>
@@ -2278,7 +2356,27 @@
               <select id="filterCategory" onchange="renderRecords()">
                 <option value="all">Categoria: Todas</option>
               </select>
-              <input type="text" id="filterSearch" placeholder="Descrição..." oninput="renderRecords()" />
+              <div class="desc-combo-wrap" id="descFilterComboWrap">
+                <input
+                  type="text"
+                  id="filterSearch"
+                  placeholder="Descrição..."
+                  autocomplete="off"
+                  oninput="onDescriptionFilterInput()"
+                  onfocus="renderDescriptionDropdown(false)"
+                />
+                <button
+                  type="button"
+                  class="desc-arrow-btn"
+                  id="btnToggleDescDropdown"
+                  onclick="toggleDescriptionDropdown(event)"
+                  title="Selecionar descrição cadastrada"
+                  aria-label="Selecionar descrição cadastrada"
+                >
+                  <svg class="line-icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="desc-dropdown-menu hidden" id="descDropdownMenu"></div>
+              </div>
               <button type="button" class="btn-clear-all" onclick="resetFilters()">
                 <svg class="line-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 Limpar Filtros
@@ -2475,7 +2573,18 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 010120270003 • Lembretes de vencimento por notificação (3 dias antes, 1 dia antes e no dia).</p>
+          <p>Versão 010120270004 • Busca sem acento/caixa e seleção rápida das descrições já cadastradas.</p>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-header">
+            <strong>Filtro de Descrição Inteligente</strong>
+            <span class="version-pill">010120270004</span>
+          </div>
+          <ul class="changelog-list">
+            <li><strong>Busca Normalizada:</strong> Não diferencia acentos nem letras maiúsculas/minúsculas (ex.: digitar <em>agua</em> encontra <em>Conta de Água</em>).</li>
+            <li><strong>Seta de Seleção Rápida:</strong> Clique na seta ao lado do campo <em>Descrição</em> para escolher diretamente qualquer item já lançado anteriormente.</li>
+          </ul>
         </div>
 
         <div class="changelog-item">
@@ -2485,18 +2594,7 @@
           </div>
           <ul class="changelog-list">
             <li><strong>Notificações nos 3 Marcos Exatos:</strong> Dispara alertas nativos no Android WebAPK <strong>3 dias antes</strong>, <strong>1 dia antes (amanhã)</strong> e <strong>no dia do vencimento (hoje)</strong> para lançamentos em aberto.</li>
-            <li><strong>Sem Repetição Indevida:</strong> Controla cada alerta enviado por lançamento e marco, mantendo a Central do Sino organizada por urgência.</li>
-          </ul>
-        </div>
-
-        <div class="changelog-item">
-          <div class="changelog-header">
-            <strong>Parcelamentos &amp; Google Agenda</strong>
-            <span class="version-pill">010120270002</span>
-          </div>
-          <ul class="changelog-list">
-            <li><strong>Gerador de Parcelas (1x a 60x):</strong> Permite dividir o valor total ou repetir o valor da parcela mês a mês automaticamente.</li>
-            <li><strong>Google Agenda &amp; Resumo com Gráficos:</strong> Ícone de calendário em linha fina em cada lançamento e tela dedicada de análise de caixa realizado.</li>
+            <li><strong>Parcelamentos &amp; Google Agenda:</strong> Gerador de parcelas (1x a 60x), ícone de agenda em cada lançamento e tela dedicada de Resumo com gráficos.</li>
           </ul>
         </div>
       </div>
@@ -2763,7 +2861,7 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const APP_VERSION = "010120270003";
+    const APP_VERSION = "010120270004";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -2830,7 +2928,7 @@
     };
 
     // ========================================================================
-    // UTILITIES
+    // UTILITIES (INCLUDING ACCENT & CASE INSENSITIVE NORMALIZER)
     // ========================================================================
     window.showToast = function (msg) {
       const box = document.getElementById("toastBox");
@@ -2840,6 +2938,14 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => box.classList.remove("show"), 2800);
     };
+
+    function normalizeSearchText(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
 
     function formatBRL(val) {
       const num = Number(val) || 0;
@@ -3654,9 +3760,81 @@
     };
 
     // ========================================================================
-    // HOME DASHBOARD & 3-ROW FILTERS
+    // HOME DASHBOARD, DESCRIPTION DROPDOWN & 3-ROW FILTERS
     // ========================================================================
     const ptCollator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
+
+    function getUniqueDescriptionsList() {
+      const seen = new Map();
+      allRecords.forEach((r) => {
+        const raw = String(r.descricao || "").trim();
+        if (!raw) return;
+        const cleanTitle = raw.replace(/\s*\(\d+\/\d+\)\s*$/, "").trim() || raw;
+        const norm = normalizeSearchText(cleanTitle);
+        if (norm && !seen.has(norm)) {
+          seen.set(norm, cleanTitle);
+        }
+      });
+      return Array.from(seen.values()).sort((a, b) => ptCollator.compare(a, b));
+    }
+
+    window.renderDescriptionDropdown = function (showAll = false) {
+      const menu = document.getElementById("descDropdownMenu");
+      const inp = document.getElementById("filterSearch");
+      if (!menu || !inp) return;
+
+      const allDescs = getUniqueDescriptionsList();
+      const queryNorm = showAll ? "" : normalizeSearchText(inp.value);
+      const matches = queryNorm
+        ? allDescs.filter((d) => normalizeSearchText(d).includes(queryNorm))
+        : allDescs;
+
+      if (!matches.length) {
+        menu.innerHTML = `<div class="desc-dropdown-empty">Nenhuma descrição encontrada</div>`;
+      } else {
+        menu.innerHTML = matches
+          .map(
+            (d) =>
+              `<button type="button" class="desc-dropdown-item" onclick="selectDescriptionOption('${encodeURIComponent(d)}')">${escapeHTML(d)}</button>`
+          )
+          .join("");
+      }
+      menu.classList.remove("hidden");
+    };
+
+    window.toggleDescriptionDropdown = function (ev) {
+      if (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+      const menu = document.getElementById("descDropdownMenu");
+      if (!menu) return;
+      if (menu.classList.contains("hidden")) {
+        renderDescriptionDropdown(true);
+      } else {
+        menu.classList.add("hidden");
+      }
+    };
+
+    window.selectDescriptionOption = function (encodedDesc) {
+      const val = decodeURIComponent(encodedDesc || "");
+      const inp = document.getElementById("filterSearch");
+      if (inp) inp.value = val;
+      document.getElementById("descDropdownMenu")?.classList.add("hidden");
+      renderRecords();
+    };
+
+    window.onDescriptionFilterInput = function () {
+      renderRecords();
+      renderDescriptionDropdown(false);
+    };
+
+    document.addEventListener("click", (ev) => {
+      const wrap = document.getElementById("descFilterComboWrap");
+      if (wrap && !wrap.contains(ev.target)) {
+        document.getElementById("descDropdownMenu")?.classList.add("hidden");
+      }
+    });
 
     function updateHomeDashboard() {
       const curMonth = getCurrentMonthISO();
@@ -3874,6 +4052,7 @@
       document.getElementById("filterStatus").value = "all";
       document.getElementById("filterCategory").value = "all";
       document.getElementById("filterSearch").value = "";
+      document.getElementById("descDropdownMenu")?.classList.add("hidden");
       updateWeekButtonsAvailability();
       renderRecords();
       showToast("Todos os filtros foram limpos.");
@@ -3886,7 +4065,7 @@
       const endVal = document.getElementById("filterEndDate").value;
       const statusVal = document.getElementById("filterStatus").value;
       const catVal = document.getElementById("filterCategory").value;
-      const searchVal = document.getElementById("filterSearch").value.trim().toLowerCase();
+      const searchNorm = normalizeSearchText(document.getElementById("filterSearch").value);
 
       const filtered = allRecords.filter((r) => {
         if (window._forcedNatureFilter && r.nature !== window._forcedNatureFilter) return false;
@@ -3918,9 +4097,9 @@
 
         if (catVal !== "all" && r.categoria !== catVal) return false;
 
-        if (searchVal) {
-          const hay = `${r.descricao} ${r.categoria} ${r.conta} ${r.observacao}`.toLowerCase();
-          if (!hay.includes(searchVal)) return false;
+        if (searchNorm) {
+          const hayNorm = normalizeSearchText(`${r.descricao} ${r.categoria} ${r.conta} ${r.observacao}`);
+          if (!hayNorm.includes(searchNorm)) return false;
         }
 
         return true;
@@ -3985,17 +4164,13 @@
       const curMonth = today.slice(0, 7);
       const [cy, cm] = curMonth.split("-").map(Number);
 
-      if (mode === "currentMonth") {
-        return { prefix: curMonth, label: curMonth };
-      }
+      if (mode === "currentMonth") return { prefix: curMonth, label: curMonth };
       if (mode === "prevMonth") {
         const d = new Date(cy, cm - 2, 1);
         const pm = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
         return { prefix: pm, label: pm };
       }
-      if (mode === "currentYear") {
-        return { prefix: String(cy), label: String(cy) };
-      }
+      if (mode === "currentYear") return { prefix: String(cy), label: String(cy) };
       return { prefix: "", label: "Todo o histórico" };
     }
 
