@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -2055,6 +2056,21 @@
       height: auto;
       display: block;
     }
+
+    /* Installment Generator Preview Pill */
+    .installment-preview-pill {
+      padding: 8px 11px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      color: var(--primary-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
   </style>
 </head>
 <body>
@@ -2198,7 +2214,7 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v010120270001</span>
+          <span class="app-version-tag">v010120270002</span>
         </section>
 
         <!-- UNIFIED QUICK ALERT STRIP -->
@@ -2710,7 +2726,19 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 010120270001 • Integração direta com Google Agenda nos lançamentos e ícones 100% em linha fina.</p>
+          <p>Versão 010120270002 • Lançamentos parcelados automáticos (1x a 60x) com divisão exata em centavos.</p>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-header">
+            <strong>Gerador de Lançamentos Parcelados</strong>
+            <span class="version-pill">010120270002</span>
+          </div>
+          <ul class="changelog-list">
+            <li><strong>Parcelamento Automático (1x a 60x):</strong> Escolha a quantidade de parcelas ao criar ou copiar um lançamento, definindo se o valor digitado é o <em>Valor de cada parcela</em> ou o <em>Valor total a dividir</em>.</li>
+            <li><strong>Prévia Instantânea &amp; Divisão Exata:</strong> Exibe quantos lançamentos serão gerados e o valor exato de cada um antes de salvar, ajustando diferenças de centavos na última parcela.</li>
+            <li><strong>Numeração &amp; Datas Mensais:</strong> Cria todas as parcelas de uma só vez no banco já numeradas (ex.: <em>Descrição (1/12)</em>) avançando mês a mês no mesmo dia de vencimento.</li>
+          </ul>
         </div>
 
         <div class="changelog-item">
@@ -2719,9 +2747,8 @@
             <span class="version-pill">010120270001</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Botão Google Agenda nos Cartões:</strong> Adicionado ícone monocromático em linha fina de calendário em todos os lançamentos para agendar o vencimento com 1 toque.</li>
-            <li><strong>Preenchimento Automático:</strong> Abre o Google Agenda já com título (<em>[A Pagar / A Receber] Descrição - Valor</em>), data exata do vencimento e detalhes completos (categoria, conta/forma, situação e observação).</li>
-            <li><strong>Mantidas Todas as Melhorias:</strong> Tela de Novidades isolada, filtros em 3 linhas, Resumo &amp; Gráficos baseado em caixa realizado, 4 temas e comprovante estilo cédula.</li>
+            <li><strong>Botão Google Agenda nos Cartões:</strong> Ícone monocromático em linha fina de calendário em todos os lançamentos para agendar o vencimento com 1 toque.</li>
+            <li><strong>Preenchimento Automático:</strong> Abre o Google Agenda já com título, data exata do vencimento e detalhes completos (categoria, conta/forma, situação e observação).</li>
           </ul>
         </div>
       </div>
@@ -2797,7 +2824,7 @@
           <div class="modal-grid-2">
             <div class="field-group">
               <label for="recAmount">Valor (R$) *</label>
-              <input type="text" id="recAmount" inputmode="decimal" placeholder="0,00" required />
+              <input type="text" id="recAmount" inputmode="decimal" placeholder="0,00" oninput="updateInstallmentPreview()" required />
             </div>
             <div class="field-group">
               <label for="recDate">Vencimento *</label>
@@ -2807,6 +2834,27 @@
               </div>
             </div>
           </div>
+
+          <!-- INSTALLMENT ("PARCELAMENTO") CONTROLS -->
+          <div class="modal-grid-2" id="installmentControlsRow">
+            <div class="field-group">
+              <label for="recInstallments">Parcelas</label>
+              <div class="select-wrapper">
+                <select id="recInstallments" onchange="onInstallmentsChange()"></select>
+              </div>
+            </div>
+            <div class="field-group hidden" id="recInstallmentModeGroup">
+              <label for="recInstallmentMode">Modo do Valor</label>
+              <div class="select-wrapper">
+                <select id="recInstallmentMode" onchange="updateInstallmentPreview()">
+                  <option value="parcela">Valor de cada parcela</option>
+                  <option value="total">Valor total a dividir</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="installment-preview-pill hidden" id="installmentPreviewPill"></div>
 
           <div class="modal-grid-2">
             <div class="field-group">
@@ -2976,7 +3024,7 @@
       remove,
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    const APP_VERSION = "010120270001";
+    const APP_VERSION = "010120270002";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -4474,19 +4522,102 @@
       return selVal.trim() || fallback;
     }
 
+    function advanceDateByMonths(baseISO, monthsToAdd) {
+      const normalized = normalizeDateISO(baseISO || getTodayISO());
+      const [y, m, d] = normalized.split("-").map(Number);
+      if (!y || !m || !d) return getTodayISO();
+      const targetFirst = new Date(y, m - 1 + monthsToAdd, 1);
+      const lastDay = new Date(targetFirst.getFullYear(), targetFirst.getMonth() + 1, 0).getDate();
+      const clampedDay = Math.min(d, lastDay);
+      return `${targetFirst.getFullYear()}-${String(targetFirst.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+    }
+
+    function populateInstallmentsDropdown() {
+      const sel = document.getElementById("recInstallments");
+      if (!sel || sel.options.length > 0) return;
+      const opts = [];
+      for (let i = 1; i <= 60; i++) {
+        opts.push(`<option value="${i}">${i === 1 ? "1x (À vista / Único)" : `${i}x parcelas mensais`}</option>`);
+      }
+      sel.innerHTML = opts.join("");
+    }
+
+    function computeInstallmentAmounts(rawAmount, count, mode) {
+      const totalOrUnitCents = Math.round((Number(rawAmount) || 0) * 100);
+      if (count <= 1) {
+        return {
+          amounts: [totalOrUnitCents / 100],
+          unitVal: totalOrUnitCents / 100,
+          lastVal: totalOrUnitCents / 100,
+          totalVal: totalOrUnitCents / 100
+        };
+      }
+      if (mode === "total") {
+        const baseCents = Math.floor(totalOrUnitCents / count);
+        const remainderCents = totalOrUnitCents - baseCents * count;
+        const amounts = [];
+        for (let i = 0; i < count; i++) {
+          const cents = i === count - 1 ? baseCents + remainderCents : baseCents;
+          amounts.push(cents / 100);
+        }
+        return {
+          amounts,
+          unitVal: baseCents / 100,
+          lastVal: (baseCents + remainderCents) / 100,
+          totalVal: totalOrUnitCents / 100
+        };
+      }
+      const unitVal = totalOrUnitCents / 100;
+      const amounts = Array.from({ length: count }, () => unitVal);
+      return {
+        amounts,
+        unitVal,
+        lastVal: unitVal,
+        totalVal: (totalOrUnitCents * count) / 100
+      };
+    }
+
+    window.onInstallmentsChange = function () {
+      const count = parseInt(document.getElementById("recInstallments")?.value || "1", 10) || 1;
+      const modeGroup = document.getElementById("recInstallmentModeGroup");
+      const previewPill = document.getElementById("installmentPreviewPill");
+      if (count > 1) {
+        modeGroup?.classList.remove("hidden");
+        previewPill?.classList.remove("hidden");
+        updateInstallmentPreview();
+      } else {
+        modeGroup?.classList.add("hidden");
+        previewPill?.classList.add("hidden");
+      }
+    };
+
+    window.updateInstallmentPreview = function () {
+      const count = parseInt(document.getElementById("recInstallments")?.value || "1", 10) || 1;
+      const previewPill = document.getElementById("installmentPreviewPill");
+      if (!previewPill) return;
+      if (count <= 1) {
+        previewPill.classList.add("hidden");
+        return;
+      }
+      const mode = document.getElementById("recInstallmentMode")?.value || "parcela";
+      const rawVal = parseAmount(document.getElementById("recAmount")?.value);
+      const calc = computeInstallmentAmounts(rawVal, count, mode);
+      const centDiffNote =
+        mode === "total" && Math.abs(calc.lastVal - calc.unitVal) >= 0.009
+          ? ` (última: ${formatBRL(calc.lastVal)})`
+          : "";
+      previewPill.innerHTML = `<svg class="line-svg sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Serão gerados <strong>${count} lançamentos mensais</strong> de <strong>${formatBRL(calc.unitVal)}</strong>${centDiffNote} (Total: <strong>${formatBRL(calc.totalVal)}</strong>)</span>`;
+      previewPill.classList.remove("hidden");
+    };
+
     window.addOneMonthToModalDate = function () {
       const dateEl = document.getElementById("recDate");
       if (!dateEl) return;
-      const base = dateEl.value || getTodayISO();
-      const [y, m, d] = base.split("-").map(Number);
-      if (!y || !m || !d) return;
-      const nextFirst = new Date(y, m, 1);
-      const lastDay = new Date(nextFirst.getFullYear(), nextFirst.getMonth() + 1, 0).getDate();
-      const clampedDay = Math.min(d, lastDay);
-      dateEl.value = `${nextFirst.getFullYear()}-${String(nextFirst.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+      dateEl.value = advanceDateByMonths(dateEl.value || getTodayISO(), 1);
     };
 
     window.openNewModal = function () {
+      populateInstallmentsDropdown();
       document.getElementById("recordModalTitle").textContent = "Novo Lançamento";
       document.getElementById("recId").value = "";
       document.getElementById("recDbPath").value = currentUser ? `users/${currentUser.uid}/lancamentos` : "lancamentos";
@@ -4495,6 +4626,10 @@
       document.getElementById("recDesc").value = "";
       document.getElementById("recAmount").value = "";
       document.getElementById("recDate").value = getTodayISO();
+      document.getElementById("installmentControlsRow").classList.remove("hidden");
+      document.getElementById("recInstallments").value = "1";
+      document.getElementById("recInstallmentMode").value = "parcela";
+      onInstallmentsChange();
       restoreDropdownSelect("recCategory");
       restoreDropdownSelect("recAccount");
       populateModalDropdowns("Geral", "Não informado");
@@ -4506,14 +4641,19 @@
     window.copyRecordToModal = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
+      populateInstallmentsDropdown();
       document.getElementById("recordModalTitle").textContent = "Copiar Lançamento";
       document.getElementById("recId").value = "";
       document.getElementById("recDbPath").value = currentUser ? `users/${currentUser.uid}/lancamentos` : "lancamentos";
       document.getElementById("recNature").value = r.nature;
       document.getElementById("recStatus").value = "pending";
-      document.getElementById("recDesc").value = r.descricao;
+      document.getElementById("recDesc").value = r.descricao.replace(/\s*\(\d+\/\d+\)\s*$/, "").trim();
       document.getElementById("recAmount").value = r.valor.toFixed(2).replace(".", ",");
       document.getElementById("recDate").value = getTodayISO();
+      document.getElementById("installmentControlsRow").classList.remove("hidden");
+      document.getElementById("recInstallments").value = "1";
+      document.getElementById("recInstallmentMode").value = "parcela";
+      onInstallmentsChange();
       restoreDropdownSelect("recCategory");
       restoreDropdownSelect("recAccount");
       populateModalDropdowns(r.categoria || "Geral", r.conta || "Não informado");
@@ -4525,6 +4665,7 @@
     window.openEditModal = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
+      populateInstallmentsDropdown();
       document.getElementById("recordModalTitle").textContent = "Editar Lançamento";
       document.getElementById("recId").value = r.firebaseKey;
       document.getElementById("recDbPath").value = r._dbPath;
@@ -4533,6 +4674,10 @@
       document.getElementById("recDesc").value = r.descricao;
       document.getElementById("recAmount").value = r.valor.toFixed(2).replace(".", ",");
       document.getElementById("recDate").value = r.data;
+      document.getElementById("recInstallments").value = "1";
+      document.getElementById("installmentControlsRow").classList.add("hidden");
+      document.getElementById("recInstallmentModeGroup").classList.add("hidden");
+      document.getElementById("installmentPreviewPill").classList.add("hidden");
       restoreDropdownSelect("recCategory");
       restoreDropdownSelect("recAccount");
       populateModalDropdowns(r.categoria || "Geral", r.conta || "Não informado");
@@ -4555,27 +4700,78 @@
 
       const existingKey = document.getElementById("recId").value;
       const targetPath = document.getElementById("recDbPath").value || `users/${currentUser.uid}/lancamentos`;
-      const key = existingKey || `rec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      const baseAmount = parseAmount(document.getElementById("recAmount").value);
+      const baseDate = normalizeDateISO(document.getElementById("recDate").value);
+      const nature = document.getElementById("recNature").value;
+      const firstPaid = document.getElementById("recStatus").value === "paid";
+      const categoria = getFieldDropdownOrCustomValue("recCategory", "Geral");
+      const conta = getFieldDropdownOrCustomValue("recAccount", "Não informado");
+      const observacao = document.getElementById("recObs").value.trim();
 
-      const payload = {
-        id: key,
-        descricao,
-        titulo: descricao,
-        valor: parseAmount(document.getElementById("recAmount").value),
-        data: normalizeDateISO(document.getElementById("recDate").value),
-        nature: document.getElementById("recNature").value,
-        tipo: document.getElementById("recNature").value,
-        pago: document.getElementById("recStatus").value === "paid",
-        categoria: getFieldDropdownOrCustomValue("recCategory", "Geral"),
-        conta: getFieldDropdownOrCustomValue("recAccount", "Não informado"),
-        observacao: document.getElementById("recObs").value.trim(),
-        updatedAt: Date.now()
-      };
+      const installmentsCount = existingKey
+        ? 1
+        : Math.min(60, Math.max(1, parseInt(document.getElementById("recInstallments")?.value || "1", 10) || 1));
 
       try {
-        await set(ref(db, `${targetPath}/${key}`), payload);
-        closeModalById("recordModal");
-        showToast(existingKey ? "Lançamento atualizado!" : "Lançamento salvo!");
+        if (installmentsCount > 1) {
+          const mode = document.getElementById("recInstallmentMode")?.value || "parcela";
+          const calc = computeInstallmentAmounts(baseAmount, installmentsCount, mode);
+          const nowTs = Date.now();
+          const groupId = `grp_${nowTs}`;
+          const updatesObj = {};
+
+          for (let i = 1; i <= installmentsCount; i++) {
+            const key = `rec_${nowTs}_${i}_${Math.random().toString(36).slice(2, 6)}`;
+            const instTitle = `${descricao} (${i}/${installmentsCount})`;
+            const instPaid = i === 1 ? firstPaid : false;
+
+            updatesObj[`${targetPath}/${key}`] = {
+              id: key,
+              descricao: instTitle,
+              titulo: instTitle,
+              valor: calc.amounts[i - 1],
+              data: advanceDateByMonths(baseDate, i - 1),
+              nature,
+              tipo: nature,
+              pago: instPaid,
+              paid: instPaid,
+              status: instPaid ? "paid" : "pending",
+              categoria,
+              conta,
+              observacao,
+              parcelaAtual: i,
+              totalParcelas: installmentsCount,
+              grupoParcelamento: groupId,
+              updatedAt: nowTs
+            };
+          }
+
+          await update(ref(db), updatesObj);
+          closeModalById("recordModal");
+          showToast(`${installmentsCount} parcelas lançadas com sucesso!`);
+        } else {
+          const key = existingKey || `rec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+          const payload = {
+            id: key,
+            descricao,
+            titulo: descricao,
+            valor: baseAmount,
+            data: baseDate,
+            nature,
+            tipo: nature,
+            pago: firstPaid,
+            paid: firstPaid,
+            status: firstPaid ? "paid" : "pending",
+            categoria,
+            conta,
+            observacao,
+            updatedAt: Date.now()
+          };
+
+          await set(ref(db, `${targetPath}/${key}`), payload);
+          closeModalById("recordModal");
+          showToast(existingKey ? "Lançamento atualizado!" : "Lançamento salvo!");
+        }
       } catch (err) {
         showToast("Erro ao salvar no banco de dados.");
       }
@@ -4942,6 +5138,7 @@
     setTheme(localStorage.getItem("pagmemo_theme") || "light");
     initWatermarkSettingsUI();
     updateNotificationPermissionUI();
+    populateInstallmentsDropdown();
     document.getElementById("filterMonth").value = getCurrentMonthISO();
     document.getElementById("summaryMonthInput").value = getCurrentMonthISO();
     window.addEventListener("resize", () => {
