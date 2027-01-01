@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -132,7 +132,7 @@
     }
 
     button:disabled {
-      opacity: 0.65;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -1059,7 +1059,7 @@
       margin-top: 1px;
     }
 
-    /* Filters Card */
+    /* Filters Card (3-Row Structured Layout) */
     .filters-box {
       width: 100%;
       background: var(--surface);
@@ -1094,12 +1094,7 @@
       color: var(--primary-text);
       font-size: 0.7rem;
       font-weight: 800;
-    }
-
-    .quick-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+      cursor: pointer;
     }
 
     .chip-btn {
@@ -1110,12 +1105,69 @@
       color: var(--text);
       font-size: 0.72rem;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .chip-btn.active {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
+    }
+
+    .filter-row-weeks {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .week-btns-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .week-btn {
+      width: 31px;
+      height: 29px;
+      padding: 0;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .week-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .week-range-hint {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .filter-row-date-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .filter-row-date-chips input[type="month"] {
+      flex: 1;
+      min-width: 122px;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      border-radius: 10px;
     }
 
     .filters-grid {
@@ -1131,8 +1183,45 @@
       border-radius: 10px;
     }
 
+    .period-pair {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .period-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .period-field span {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding-left: 2px;
+    }
+
     .filters-grid .full-span {
       grid-column: 1 / -1;
+    }
+
+    .btn-clear-all {
+      grid-column: 1 / -1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      border: 1px solid rgba(220, 38, 38, 0.24);
+      color: var(--danger);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .btn-clear-all:hover {
+      border-color: var(--danger);
     }
 
     /* Records List */
@@ -1241,36 +1330,73 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6px;
     }
 
+    /* Monochrome Thin-Line Icon-Only Action Buttons */
     .btn-rec-action {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-rec-action:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
+
+    .btn-rec-action svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+
+    /* Bell Center Modal Action Buttons */
+    .notif-item-actions .btn-rec-action {
+      width: auto;
+      height: auto;
       padding: 6px 9px;
       border-radius: 9px;
       background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
       font-size: 0.74rem;
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
       gap: 4px;
     }
 
-    .btn-rec-action.receipt {
-      background: var(--primary-soft);
-      color: var(--primary-text);
-      border-color: rgba(37, 99, 235, 0.2);
-    }
-
-    .btn-rec-action.pay {
+    .notif-item-actions .btn-rec-action.pay {
       background: var(--success-bg);
       color: var(--success);
       border-color: rgba(5, 150, 105, 0.2);
     }
 
-    .btn-rec-action.del {
-      color: var(--danger);
+    .notif-btn-row .btn-rec-action {
+      width: auto;
+      height: auto;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      font-size: 0.74rem;
+      font-weight: 700;
+      gap: 4px;
+    }
+
+    .notif-btn-row .btn-rec-action.receipt {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border-color: rgba(37, 99, 235, 0.2);
     }
 
     .empty-state-box {
@@ -1791,7 +1917,7 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v301220260014</span>
+          <span class="app-version-tag">v301220260016</span>
         </section>
 
         <!-- UNIFIED QUICK ALERT STRIP -->
@@ -1843,7 +1969,7 @@
               <div class="shortcut-icon">📋</div>
               <strong>Movimentações</strong>
             </div>
-            <p>Contas a pagar, receber, histórico completo, cópia rápida e recibo WhatsApp.</p>
+            <p>Contas a pagar, receber, semanas do mês, cópia rápida e recibo WhatsApp.</p>
             <div class="shortcut-pill-row">
               <span class="app-version-tag" id="shortcutMonthCount">0 no mês</span>
               <span class="app-version-tag" id="shortcutAllCount">0 total</span>
@@ -1857,7 +1983,7 @@
             </div>
             <p>Veja as melhorias, temas e notas da versão atual.</p>
             <div class="shortcut-pill-row">
-              <span class="app-version-tag">301220260014</span>
+              <span class="app-version-tag">301220260016</span>
               <span class="app-version-tag">4 Temas</span>
             </div>
           </div>
@@ -1968,43 +2094,68 @@
           </div>
         </div>
 
-        <!-- Row 3: Collapsible Filters -->
+        <!-- Row 3: Collapsible 3-Row Filters (No "Histórico" button) -->
         <div class="filters-box">
           <div class="filters-head">
             <div class="filters-title-group">
               <span>🔍 Filtros</span>
               <span class="filter-count-pill" id="filterCountPill">0</span>
+              <span class="filter-count-pill hidden" id="activeNatureBadge" onclick="clearNatureFilter()" title="Toque para mostrar Pagar e Receber"></span>
             </div>
             <button type="button" class="chip-btn" id="btnToggleFilters" onclick="toggleFiltersBody()">Ocultar ▴</button>
           </div>
 
-          <div class="quick-chips">
-            <button type="button" class="chip-btn active" id="chipMonth" onclick="applyQuickFilter('month')">Mês Atual</button>
-            <button type="button" class="chip-btn" id="chipAll" onclick="applyQuickFilter('all')">Histórico</button>
-            <button type="button" class="chip-btn" id="chipYesterday" onclick="applyQuickFilter('yesterday')">Ontem</button>
-            <button type="button" class="chip-btn" id="chipToday" onclick="applyQuickFilter('today')">Hoje</button>
-            <button type="button" class="chip-btn" id="chipTomorrow" onclick="applyQuickFilter('tomorrow')">Amanhã</button>
-            <button type="button" class="chip-btn" id="chipWeek" onclick="applyQuickFilter('week')">Semana</button>
-            <button type="button" class="chip-btn" onclick="resetFilters()">Limpar</button>
-          </div>
+          <div id="filtersCollapsibleArea" style="display:flex;flex-direction:column;gap:7px;">
+            <!-- Linha 1: Semanas do mês (1 2 3 4 5) -->
+            <div class="filter-row-weeks">
+              <div class="week-btns-group">
+                <span style="font-size:0.7rem;font-weight:800;color:var(--muted);">Sem.:</span>
+                <button type="button" class="week-btn" id="weekBtn1" onclick="toggleWeekFilter(1)">1</button>
+                <button type="button" class="week-btn" id="weekBtn2" onclick="toggleWeekFilter(2)">2</button>
+                <button type="button" class="week-btn" id="weekBtn3" onclick="toggleWeekFilter(3)">3</button>
+                <button type="button" class="week-btn" id="weekBtn4" onclick="toggleWeekFilter(4)">4</button>
+                <button type="button" class="week-btn" id="weekBtn5" onclick="toggleWeekFilter(5)">5</button>
+              </div>
+              <span class="week-range-hint" id="weekRangeHint">Semanas do mês</span>
+            </div>
 
-          <div class="filters-grid" id="filtersGridBody">
-            <input type="month" id="filterMonth" onchange="onMonthInputChange()" />
-            <select id="filterType" onchange="renderRecords()">
-              <option value="all">Todos (Pagar/Receber)</option>
-              <option value="pagar">Somente A Pagar</option>
-              <option value="receber">Somente A Receber</option>
-            </select>
-            <select id="filterStatus" onchange="renderRecords()">
-              <option value="all">Todas situações</option>
-              <option value="pending">Pendentes</option>
-              <option value="overdue">Atrasados</option>
-              <option value="paid">Pagos / Quitados</option>
-            </select>
-            <select id="filterCategory" onchange="renderRecords()">
-              <option value="all">Todas categorias</option>
-            </select>
-            <input type="text" id="filterSearch" class="full-span" placeholder="Buscar descrição, categoria ou observação..." oninput="renderRecords()" />
+            <!-- Linha 2: Ontem, Hoje, Amanhã, Mês -->
+            <div class="filter-row-date-chips">
+              <button type="button" class="chip-btn" id="chipYesterday" onclick="applyQuickFilter('yesterday')">Ontem</button>
+              <button type="button" class="chip-btn" id="chipToday" onclick="applyQuickFilter('today')">Hoje</button>
+              <button type="button" class="chip-btn" id="chipTomorrow" onclick="applyQuickFilter('tomorrow')">Amanhã</button>
+              <button type="button" class="chip-btn active" id="chipMonth" onclick="applyQuickFilter('month')">Mês</button>
+              <input type="month" id="filterMonth" onchange="onMonthInputChange()" aria-label="Selecionar mês" />
+            </div>
+
+            <!-- Linha 3: Período (Início/Fim), Situação, Categoria, Descrição e Limpar Filtros -->
+            <div class="filters-grid" id="filtersGridBody">
+              <div class="period-pair">
+                <label class="period-field">
+                  <span>Período • Início</span>
+                  <input type="date" id="filterDateStart" onchange="onPeriodDateChange()" />
+                </label>
+                <label class="period-field">
+                  <span>Período • Fim</span>
+                  <input type="date" id="filterDateEnd" onchange="onPeriodDateChange()" />
+                </label>
+              </div>
+
+              <select id="filterStatus" onchange="renderRecords()">
+                <option value="all">Todas situações</option>
+                <option value="pending">Pendentes</option>
+                <option value="overdue">Atrasados</option>
+                <option value="paid">Pagos / Quitados</option>
+              </select>
+
+              <select id="filterCategory" onchange="renderRecords()">
+                <option value="all">Todas categorias</option>
+              </select>
+
+              <input type="text" id="filterSearch" class="full-span" placeholder="Descrição, categoria ou observação..." oninput="renderRecords()" />
+
+              <button type="button" class="btn-clear-all" id="btnClearAllFilters" onclick="resetFilters()">✕ Limpar Filtros</button>
+            </div>
           </div>
         </div>
       </header>
@@ -2099,18 +2250,19 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 301220260014 • Central de Notificações do Sino unificada e alertas no celular.</p>
+          <p>Versão 301220260016 • Filtros em 3 linhas (Semanas 1 a 5, Datas Rápidas, Período) e botões monocromáticos.</p>
         </div>
 
         <div class="changelog-item">
           <div class="changelog-header">
-            <strong>Central de Notificações do Sino (🔔) Consistente</strong>
-            <span class="version-pill">301220260014</span>
+            <strong>Filtros Reestruturados &amp; Ícones Limpos</strong>
+            <span class="version-pill">301220260016</span>
           </div>
           <ul class="changelog-list">
-            <li>Unificada a contagem de alertas entre o badge do <strong>Sino (🔔)</strong>, a faixa rápida da tela inicial e a <strong>Central de Notificações</strong> (<em>Atrasados</em>, <em>Vencem Hoje</em> e <em>Próximos 3 Dias</em>).</li>
-            <li>Botões diretos dentro do Sino para <strong>✓ Quitar</strong> na hora (atualizando os contadores ao vivo) ou <strong>Abrir</strong> o lançamento em Movimentações.</li>
-            <li>Suporte a <strong>Notificações Nativas no Celular</strong> via Service Worker + botão de teste e toque sonoro configurável.</li>
+            <li><strong>Linha 1 (Semanas 1 a 5):</strong> Filtre rapidamente pelas semanas do mês selecionado (dias 1–7, 8–14, 15–21, 22–28 e 29–fim do mês, desabilitando o 5 automaticamente em meses de 28 dias).</li>
+            <li><strong>Linha 2 (Datas Rápidas):</strong> Atalhos diretos para <em>Ontem</em>, <em>Hoje</em>, <em>Amanhã</em> e <em>Mês</em> junto ao seletor de mês (sem o botão Histórico).</li>
+            <li><strong>Linha 3 (Período, Situação, Categoria e Descrição):</strong> Filtro por data de início e fim, situação, categoria, descrição e botão <strong>Limpar Filtros</strong> que zera 100% dos critérios de uma só vez.</li>
+            <li><strong>Cartões Minimalistas:</strong> Botões de ação dos lançamentos exibem apenas ícones monocromáticos em traço fino.</li>
           </ul>
         </div>
       </div>
@@ -2347,7 +2499,7 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const APP_VERSION = "301220260014";
+    const APP_VERSION = "301220260016";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -2355,6 +2507,14 @@
     const LAST_NOTIF_DATE_KEY = "pagmemo_last_notif_date";
     const PROJECT_ID = "controle-contas-6fa7e";
     const OWNER_EMAIL = "estudo.esm@gmail.com";
+
+    // Minimalist monochrome thin-line SVG icons (no colors, stroke only)
+    const ICON_SVG_RECEIPT = '<svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>';
+    const ICON_SVG_CHECK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>';
+    const ICON_SVG_REOPEN = '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
+    const ICON_SVG_COPY = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const ICON_SVG_EDIT = '<svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
+    const ICON_SVG_TRASH = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>';
 
     const DEFAULT_CATEGORIES = [
       "Alimentação",
@@ -2396,6 +2556,8 @@
     let authMode = "login";
     let currentView = "home";
     let activeQuickFilter = "month";
+    let activeWeek = null;
+    let activeNatureFilter = "all";
     let summaryExpanded = true;
     let filtersExpanded = true;
     let allRecords = [];
@@ -2404,7 +2566,6 @@
     let pendingDeleteId = null;
     let activeReceiptRecord = null;
     let deferredInstallPrompt = null;
-    let swRegistration = null;
 
     const THEMES = ["light", "dark", "grafite", "saas"];
     const THEME_LABELS = {
@@ -2419,34 +2580,6 @@
       grafite: "🪨",
       saas: "✨"
     };
-
-    // ========================================================================
-    // INLINE SERVICE WORKER REGISTRATION FOR PWA NOTIFICATIONS
-    // ========================================================================
-    async function registerInlineServiceWorker() {
-      if (!("serviceWorker" in navigator)) return null;
-      try {
-        const swCode = `
-          self.addEventListener('install', (e) => self.skipWaiting());
-          self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-          self.addEventListener('notificationclick', (e) => {
-            e.notification.close();
-            e.waitUntil(
-              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-                if (clients.length > 0) return clients[0].focus();
-                return self.clients.openWindow('./');
-              })
-            );
-          });
-        `;
-        const blob = new Blob([swCode], { type: "application/javascript" });
-        const swUrl = URL.createObjectURL(blob);
-        swRegistration = await navigator.serviceWorker.register(swUrl);
-        return swRegistration;
-      } catch (_) {
-        return null;
-      }
-    }
 
     // ========================================================================
     // UTILITIES
@@ -2541,7 +2674,7 @@
     }
 
     // ========================================================================
-    // UNIFIED BELL ALERTS ENGINE & MOBILE NOTIFICATIONS
+    // UNIFIED BELL ALERTS ENGINE & DEVICE NOTIFICATIONS
     // ========================================================================
     function getPendingAlertsData() {
       const today = getTodayISO();
@@ -2592,14 +2725,16 @@
     async function sendSystemNotification(title, body) {
       if (!("Notification" in window) || Notification.permission !== "granted") return false;
       try {
-        const reg = swRegistration || (await navigator.serviceWorker?.getRegistration?.());
-        if (reg && typeof reg.showNotification === "function") {
-          await reg.showNotification(title, {
-            body,
-            tag: "pagmemo-alerts",
-            renotify: true
-          });
-          return true;
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg && typeof reg.showNotification === "function") {
+            await reg.showNotification(title, {
+              body,
+              tag: "pagmemo-alerts",
+              renotify: true
+            });
+            return true;
+          }
         }
       } catch (_) {}
       try {
@@ -2671,7 +2806,6 @@
       const res = await Notification.requestPermission();
       updateNotificationPermissionUI();
       if (res === "granted") {
-        await registerInlineServiceWorker();
         const { overdue, dueToday, totalCount } = getPendingAlertsData();
         playAlertChime();
         await sendSystemNotification(
@@ -2777,10 +2911,7 @@
       const r = findRecordByEncodedId(encId);
       closeModalById("bellCenterModal");
       navigateTo("mov");
-      applyQuickFilter("all");
-      document.getElementById("filterType").value = "all";
-      document.getElementById("filterStatus").value = "all";
-      document.getElementById("filterCategory").value = "all";
+      resetFilters();
       document.getElementById("filterSearch").value = r ? r.descricao : "";
       renderRecords();
     };
@@ -3158,7 +3289,7 @@
     };
 
     // ========================================================================
-    // HOME DASHBOARD, FILTERS & RENDERING
+    // HOME DASHBOARD, 3-ROW FILTERS & RENDERING
     // ========================================================================
     const ptCollator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
 
@@ -3199,7 +3330,7 @@
       document.getElementById("shortcutMonthCount").textContent = `${monthRecs.length} no mês`;
       document.getElementById("shortcutAllCount").textContent = `${allRecords.length} total`;
 
-      // UNIFIED BELL ALERTS SYNC (Bell Badge + Quick Alert Strip + Bell Center Modal)
+      // UNIFIED BELL ALERTS SYNC
       const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
 
       const bell = document.getElementById("bellAlertCount");
@@ -3223,9 +3354,80 @@
 
     window.openFilteredMov = function (nature) {
       navigateTo("mov");
-      applyQuickFilter("month");
-      document.getElementById("filterType").value = nature;
+      activeWeek = null;
+      activeNatureFilter = nature || "all";
+      document.getElementById("filterDateStart").value = "";
+      document.getElementById("filterDateEnd").value = "";
       document.getElementById("filterStatus").value = "all";
+      document.getElementById("filterCategory").value = "all";
+      document.getElementById("filterSearch").value = "";
+      applyQuickFilter("month");
+    };
+
+    window.clearNatureFilter = function () {
+      activeNatureFilter = "all";
+      renderRecords();
+    };
+
+    function getMonthWeekRange(monthISO, weekNum) {
+      const baseMonth = monthISO || getCurrentMonthISO();
+      const [y, m] = baseMonth.split("-").map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+      const startDay = (weekNum - 1) * 7 + 1;
+      if (startDay > lastDay) return null;
+      const endDay = weekNum === 5 ? lastDay : Math.min(weekNum * 7, lastDay);
+      const pad = (n) => String(n).padStart(2, "0");
+      return {
+        startISO: `${y}-${pad(m)}-${pad(startDay)}`,
+        endISO: `${y}-${pad(m)}-${pad(endDay)}`,
+        label: `Sem. ${weekNum}: ${pad(startDay)}/${pad(m)} a ${pad(endDay)}/${pad(m)}`
+      };
+    }
+
+    function syncWeekButtonsUI() {
+      const monthInp = document.getElementById("filterMonth");
+      const baseMonth = (monthInp && monthInp.value) || getCurrentMonthISO();
+      const [y, m] = baseMonth.split("-").map(Number);
+      const lastDay = new Date(y, m, 0).getDate();
+
+      if (activeWeek === 5 && lastDay < 29) {
+        activeWeek = null;
+      }
+
+      for (let w = 1; w <= 5; w++) {
+        const btn = document.getElementById(`weekBtn${w}`);
+        if (!btn) continue;
+        const disabled = w === 5 && lastDay < 29;
+        btn.disabled = disabled;
+        btn.classList.toggle("active", !disabled && activeWeek === w);
+      }
+
+      const hint = document.getElementById("weekRangeHint");
+      if (hint) {
+        if (activeWeek) {
+          const info = getMonthWeekRange(baseMonth, activeWeek);
+          hint.textContent = info ? info.label : "Semanas do mês";
+        } else {
+          hint.textContent = "Semanas do mês";
+        }
+      }
+    }
+
+    window.toggleWeekFilter = function (weekNum) {
+      const monthInp = document.getElementById("filterMonth");
+      if (!monthInp.value) {
+        monthInp.value = getCurrentMonthISO();
+      }
+      activeWeek = activeWeek === weekNum ? null : weekNum;
+      activeQuickFilter = activeWeek ? "weekOfMonth" : "month";
+      document.getElementById("filterDateStart").value = "";
+      document.getElementById("filterDateEnd").value = "";
+      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("active");
+      });
+      if (!activeWeek) {
+        document.getElementById("chipMonth")?.classList.add("active");
+      }
       renderRecords();
     };
 
@@ -3253,28 +3455,30 @@
 
     window.toggleFiltersBody = function () {
       filtersExpanded = !filtersExpanded;
-      document.getElementById("filtersGridBody").classList.toggle("hidden", !filtersExpanded);
+      document.getElementById("filtersCollapsibleArea").classList.toggle("hidden", !filtersExpanded);
       document.getElementById("btnToggleFilters").textContent = filtersExpanded ? "Ocultar ▴" : "Abrir ▾";
     };
 
     window.applyQuickFilter = function (mode) {
       activeQuickFilter = mode;
-      ["chipMonth", "chipAll", "chipYesterday", "chipToday", "chipTomorrow", "chipWeek"].forEach((id) => {
+      activeWeek = null;
+      document.getElementById("filterDateStart").value = "";
+      document.getElementById("filterDateEnd").value = "";
+
+      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
         document.getElementById(id)?.classList.remove("active");
       });
       const map = {
-        month: "chipMonth",
-        all: "chipAll",
         yesterday: "chipYesterday",
         today: "chipToday",
         tomorrow: "chipTomorrow",
-        week: "chipWeek"
+        month: "chipMonth"
       };
       if (map[mode]) document.getElementById(map[mode])?.classList.add("active");
 
       const monthInp = document.getElementById("filterMonth");
       if (mode === "month") {
-        monthInp.value = getCurrentMonthISO();
+        if (!monthInp.value) monthInp.value = getCurrentMonthISO();
       } else {
         monthInp.value = "";
       }
@@ -3282,31 +3486,83 @@
     };
 
     window.onMonthInputChange = function () {
-      activeQuickFilter = "customMonth";
-      ["chipMonth", "chipAll", "chipYesterday", "chipToday", "chipTomorrow", "chipWeek"].forEach((id) => {
+      const monthVal = document.getElementById("filterMonth").value;
+      document.getElementById("filterDateStart").value = "";
+      document.getElementById("filterDateEnd").value = "";
+      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
         document.getElementById(id)?.classList.remove("active");
       });
+      if (monthVal) {
+        activeQuickFilter = activeWeek ? "weekOfMonth" : "month";
+        if (!activeWeek) document.getElementById("chipMonth")?.classList.add("active");
+      } else {
+        activeWeek = null;
+        activeQuickFilter = "none";
+      }
+      renderRecords();
+    };
+
+    window.onPeriodDateChange = function () {
+      const startVal = document.getElementById("filterDateStart").value;
+      const endVal = document.getElementById("filterDateEnd").value;
+      activeWeek = null;
+      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("active");
+      });
+      if (startVal || endVal) {
+        activeQuickFilter = "period";
+        document.getElementById("filterMonth").value = "";
+      } else {
+        activeQuickFilter = "none";
+      }
       renderRecords();
     };
 
     window.resetFilters = function () {
-      document.getElementById("filterType").value = "all";
+      activeWeek = null;
+      activeQuickFilter = "none";
+      activeNatureFilter = "all";
+      document.getElementById("filterMonth").value = "";
+      document.getElementById("filterDateStart").value = "";
+      document.getElementById("filterDateEnd").value = "";
       document.getElementById("filterStatus").value = "all";
       document.getElementById("filterCategory").value = "all";
       document.getElementById("filterSearch").value = "";
-      applyQuickFilter("month");
+      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("active");
+      });
+      renderRecords();
+      showToast("Todos os filtros foram limpos!");
     };
 
     window.renderRecords = function () {
+      syncWeekButtonsUI();
       const today = getTodayISO();
       const monthVal = document.getElementById("filterMonth").value;
-      const typeVal = document.getElementById("filterType").value;
+      const startVal = document.getElementById("filterDateStart").value;
+      const endVal = document.getElementById("filterDateEnd").value;
       const statusVal = document.getElementById("filterStatus").value;
       const catVal = document.getElementById("filterCategory").value;
       const searchVal = document.getElementById("filterSearch").value.trim().toLowerCase();
 
+      const natureBadge = document.getElementById("activeNatureBadge");
+      if (natureBadge) {
+        if (activeNatureFilter === "pagar") {
+          natureBadge.textContent = "A Pagar ✕";
+          natureBadge.classList.remove("hidden");
+        } else if (activeNatureFilter === "receber") {
+          natureBadge.textContent = "A Receber ✕";
+          natureBadge.classList.remove("hidden");
+        } else {
+          natureBadge.classList.add("hidden");
+        }
+      }
+
       const filtered = allRecords.filter((r) => {
-        if (activeQuickFilter === "month" || activeQuickFilter === "customMonth") {
+        if (activeWeek) {
+          const range = getMonthWeekRange(monthVal || getCurrentMonthISO(), activeWeek);
+          if (range && (r.data < range.startISO || r.data > range.endISO)) return false;
+        } else if (activeQuickFilter === "month") {
           if (monthVal && !r.data.startsWith(monthVal)) return false;
         } else if (activeQuickFilter === "yesterday") {
           if (r.data !== offsetDaysISO(-1)) return false;
@@ -3314,11 +3570,12 @@
           if (r.data !== today) return false;
         } else if (activeQuickFilter === "tomorrow") {
           if (r.data !== offsetDaysISO(1)) return false;
-        } else if (activeQuickFilter === "week") {
-          if (r.data < today || r.data > offsetDaysISO(7)) return false;
+        } else if (activeQuickFilter === "period") {
+          if (startVal && r.data < startVal) return false;
+          if (endVal && r.data > endVal) return false;
         }
 
-        if (typeVal !== "all" && r.nature !== typeVal) return false;
+        if (activeNatureFilter !== "all" && r.nature !== activeNatureFilter) return false;
 
         const isOverdue = !r.paid && r.data < today;
         if (statusVal === "paid" && !r.paid) return false;
@@ -3361,7 +3618,7 @@
       document.getElementById("sumBalSub").textContent = `${filtered.length} reg.`;
 
       document.getElementById("filterCountPill").textContent =
-        activeQuickFilter === "all" ? `Histórico (${filtered.length})` : String(filtered.length);
+        activeQuickFilter === "none" ? `Todos (${filtered.length})` : String(filtered.length);
 
       const container = document.getElementById("recordsListContainer");
       if (!filtered.length) {
@@ -3377,6 +3634,8 @@
         const sign = r.nature === "receber" ? "+" : "-";
         const amtClass = r.nature === "receber" ? "rec" : "pay";
         const eid = encodeId(r.firebaseKey);
+        const toggleLabel = r.paid ? "Reabrir" : "Quitar";
+        const toggleIcon = r.paid ? ICON_SVG_REOPEN : ICON_SVG_CHECK;
 
         return `
           <article class="record-card ${cardClass}">
@@ -3391,11 +3650,11 @@
             <div class="record-bottom-row">
               <div class="record-amount ${amtClass}">${sign} ${formatBRL(r.valor)}</div>
               <div class="record-actions">
-                <button type="button" class="btn-rec-action receipt" onclick="openReceiptModal('${eid}')">🧾 Recibo</button>
-                <button type="button" class="btn-rec-action pay" onclick="togglePaidStatus('${eid}')">${r.paid ? "↺ Reabrir" : "✓ Quitar"}</button>
-                <button type="button" class="btn-rec-action" onclick="copyRecordToModal('${eid}')" title="Copiar lançamento">📋 Copiar</button>
-                <button type="button" class="btn-rec-action" onclick="openEditModal('${eid}')" title="Editar">✏️</button>
-                <button type="button" class="btn-rec-action del" onclick="askDeleteRecord('${eid}')" title="Excluir">🗑️</button>
+                <button type="button" class="btn-rec-action" onclick="openReceiptModal('${eid}')" title="Recibo" aria-label="Recibo">${ICON_SVG_RECEIPT}</button>
+                <button type="button" class="btn-rec-action" onclick="togglePaidStatus('${eid}')" title="${toggleLabel}" aria-label="${toggleLabel}">${toggleIcon}</button>
+                <button type="button" class="btn-rec-action" onclick="copyRecordToModal('${eid}')" title="Copiar" aria-label="Copiar">${ICON_SVG_COPY}</button>
+                <button type="button" class="btn-rec-action" onclick="openEditModal('${eid}')" title="Editar" aria-label="Editar">${ICON_SVG_EDIT}</button>
+                <button type="button" class="btn-rec-action" onclick="askDeleteRecord('${eid}')" title="Excluir" aria-label="Excluir">${ICON_SVG_TRASH}</button>
               </div>
             </div>
           </article>
@@ -3934,7 +4193,6 @@
     setTheme(localStorage.getItem("pagmemo_theme") || "light");
     initWatermarkSettingsUI();
     updateNotificationPermissionUI();
-    registerInlineServiceWorker();
     document.getElementById("filterMonth").value = getCurrentMonthISO();
 
     onAuthStateChanged(auth, (user) => {
