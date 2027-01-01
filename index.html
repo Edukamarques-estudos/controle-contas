@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Dynamic Web App Manifest for Android WebAPK -->
+  <!-- Dynamic Web App Manifest & Service Worker for Android WebAPK -->
   <script>
     (function setupWebAppManifest() {
       try {
@@ -52,6 +53,12 @@
         link.rel = "manifest";
         link.href = URL.createObjectURL(blob);
         document.head.appendChild(link);
+
+        if ("serviceWorker" in navigator) {
+          window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => {});
+          });
+        }
       } catch (_) {}
     })();
   </script>
@@ -206,7 +213,7 @@
       height: 18px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.9;
+      stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
       flex-shrink: 0;
@@ -244,8 +251,8 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Login Screen */
-    #loginScreen {
+    /* Authentication Screen (#authScreen) */
+    #authScreen {
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -320,7 +327,7 @@
     .auth-tab {
       padding: 8px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: transparent;
       color: var(--muted);
@@ -1264,8 +1271,8 @@
     }
 
     .desc-dropdown-empty {
-      padding: 8px 9px;
-      font-size: 0.74rem;
+      padding: 10px 9px;
+      font-size: 0.76rem;
       color: var(--muted);
       text-align: center;
     }
@@ -1990,8 +1997,8 @@
 <body>
   <div id="toastBox"></div>
 
-  <!-- LOGIN SCREEN -->
-  <section id="loginScreen">
+  <!-- AUTHENTICATION SCREEN (#authScreen) -->
+  <section id="authScreen">
     <div class="login-card">
       <div class="login-hero">
         <div class="login-logo-badge">
@@ -2003,14 +2010,19 @@
       <div class="login-body">
         <div class="auth-tabs">
           <button type="button" class="auth-tab active" id="tabLoginBtn">Entrar</button>
-          <button type="button" class="auth-tab" id="tabRegisterBtn">Criar Conta</button>
+          <button type="button" class="auth-tab" id="tabRegisterBtn">Criar Nova Conta</button>
         </div>
 
         <form id="authForm" novalidate>
           <div style="display:flex;flex-direction:column;gap:11px;">
+            <div class="field-group hidden" id="displayNameGroup">
+              <label for="authDisplayName">Nome de exibição</label>
+              <input type="text" id="authDisplayName" placeholder="Como deseja ser chamado" autocomplete="name" />
+            </div>
+
             <div class="field-group">
               <label for="authEmail">E-mail</label>
-              <input type="email" id="authEmail" value="estudo.esm@gmail.com" placeholder="seu@email.com" required autocomplete="email" />
+              <input type="email" id="authEmail" placeholder="seu@email.com" required autocomplete="email" />
             </div>
 
             <div class="field-group">
@@ -2127,7 +2139,7 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v010120270006</span>
+          <span class="app-version-tag">v010120270007</span>
         </section>
 
         <!-- UNIFIED QUICK ALERT STRIP -->
@@ -2213,9 +2225,9 @@
               <div class="shortcut-icon">
                 <svg class="line-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </div>
-              <strong>Novidades (NEW) • v010120270006</strong>
+              <strong>Novidades (NEW) • v010120270007</strong>
             </div>
-            <p>Isolamento completo das telas (Indicadores e Clima exclusivos da Tela Inicial), dropdown de descrição nítido sem parcelas repetidas e lembretes 3d/1d/hoje.</p>
+            <p>Isolamento multiusuário estrito por auth.uid (novos cadastros iniciam 100% zerados), proteção de caminhos legados exclusivos do proprietário e limpeza completa ao sair.</p>
           </div>
         </section>
 
@@ -2557,9 +2569,12 @@
         </div>
 
         <div class="adm-card">
-          <h3>Diagnóstico do Banco de Dados</h3>
-          <p id="dbDiagText">Sincronizando nós do Realtime Database...</p>
-          <button type="button" class="btn-secondary" onclick="reloadAllFromFirebase()">Forçar Ressincronização</button>
+          <h3>Diagnóstico &amp; Privacidade do Banco</h3>
+          <p id="dbDiagText">Sincronizando nós isolados do Realtime Database...</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn-secondary" onclick="reloadAllFromFirebase()">Forçar Ressincronização</button>
+            <button type="button" class="btn-primary hidden" id="btnConsolidateLegacy" onclick="consolidateLegacyToUid()">Consolidar Dados Legados em Meu UID</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2583,7 +2598,19 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 010120270006 • Isolamento estrutural das telas e lista suspensa de descrição aprimorada.</p>
+          <p>Versão 010120270007 • Isolamento completo por conta (auth.uid) e proteção dos dados legados.</p>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-header">
+            <strong>Isolamento Multiusuário por UID &amp; Segurança</strong>
+            <span class="version-pill">010120270007</span>
+          </div>
+          <ul class="changelog-list">
+            <li><strong>Contas 100% Isoladas:</strong> Cada novo login ou cadastro lê e grava exclusivamente em <code>usuarios/{uid}/...</code>, iniciando totalmente limpo (R$ 0,00).</li>
+            <li><strong>Compatibilidade Legada Exclusiva:</strong> Os nós antigos permanecem acessíveis somente para o proprietário autorizado, com botão opcional no ADM para consolidá-los no UID.</li>
+            <li><strong>Limpeza Total ao Sair:</strong> Ao desconectar, todos os listeners do banco são encerrados e o estado em memória é zerado imediatamente.</li>
+          </ul>
         </div>
 
         <div class="changelog-item">
@@ -2868,6 +2895,7 @@
       onAuthStateChanged,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
+      updateProfile,
       signOut,
       updatePassword,
       EmailAuthProvider,
@@ -2882,7 +2910,7 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const APP_VERSION = "010120270006";
+    const APP_VERSION = "010120270007";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -2890,6 +2918,16 @@
     const SENT_MILESTONES_KEY = "pagmemo_sent_milestones";
     const PROJECT_ID = "controle-contas-6fa7e";
     const OWNER_EMAIL = "estudo.esm@gmail.com";
+
+    const THEMES = ["light", "dark", "grafite", "saas"];
+    const THEME_LABELS = {
+      light: "Claro",
+      dark: "Escuro",
+      grafite: "Grafite",
+      saas: "SaaS Claro"
+    };
+
+    const ptCollator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
 
     const DEFAULT_CATEGORIES = [
       "Alimentação",
@@ -2935,17 +2973,54 @@
     let filtersExpanded = true;
     let allRecords = [];
     let pathBuckets = {};
+    let userCustomCategories = [];
+    let userCustomAccounts = [];
     let activeListeners = [];
     let pendingDeleteId = null;
     let activeReceiptRecord = null;
     let deferredInstallPrompt = null;
 
-    const THEMES = ["light", "dark", "grafite", "saas"];
-    const THEME_LABELS = {
-      light: "Claro",
-      dark: "Escuro",
-      grafite: "Grafite",
-      saas: "SaaS Claro"
+    function isOwnerUser(user = currentUser) {
+      return Boolean(user && user.email && user.email.toLowerCase() === OWNER_EMAIL);
+    }
+
+    function detachAllFirebaseListeners() {
+      activeListeners.forEach((unsub) => {
+        try { unsub(); } catch (_) {}
+      });
+      activeListeners = [];
+    }
+
+    function clearInMemoryUserData() {
+      detachAllFirebaseListeners();
+      allRecords = [];
+      pathBuckets = {};
+      userCustomCategories = [];
+      userCustomAccounts = [];
+      pendingDeleteId = null;
+      activeReceiptRecord = null;
+      window._forcedNatureFilter = null;
+
+      const listEl = document.getElementById("recordsListContainer");
+      if (listEl) listEl.innerHTML = "";
+      const catBarsEl = document.getElementById("summaryCategoryBars");
+      if (catBarsEl) catBarsEl.innerHTML = "";
+      const bellEl = document.getElementById("bellSectionsContainer");
+      if (bellEl) bellEl.innerHTML = "";
+
+      updateCategoryFilterOptions();
+      populateModalDropdowns();
+      updateHomeDashboard();
+    }
+
+    window.handleLogout = async function () {
+      closeDrawer();
+      clearInMemoryUserData();
+      try {
+        localStorage.removeItem(SENT_MILESTONES_KEY);
+      } catch (_) {}
+      await signOut(auth);
+      showToast("Sessão encerrada com segurança.");
     };
 
     // ========================================================================
@@ -2965,6 +3040,12 @@
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .toLowerCase()
+        .trim();
+    }
+
+    function stripInstallmentSuffix(title) {
+      return String(title || "")
+        .replace(/\s*[\(\[\-–]?\s*(?:parc(?:ela)?\.?\s*)?\d{1,3}\s*(?:\/|de)\s*\d{1,3}\s*[\)\]]?\s*$/i, "")
         .trim();
     }
 
@@ -3229,7 +3310,7 @@
         if (perm === "granted") {
           admText.textContent = "Alertas do celular ativados: você será notificado 3 dias antes, 1 dia antes e no dia do vencimento.";
         } else if (perm === "denied") {
-          admText.textContent = "As notificações estão bloqueadas nas permissões do navegador/site. Libere nas configurações do aplicativo.";
+          admText.textContent = "As notificações estão bloqueadas nas permissões do navegador/site. Libere nas informações do aplicativo.";
         } else {
           admText.textContent = "Receba notificações no celular 3 dias antes, 1 dia antes e no dia do vencimento de cada lançamento em aberto.";
         }
@@ -3375,6 +3456,12 @@
     // ========================================================================
     // GOOGLE CALENDAR EVENT CREATOR
     // ========================================================================
+    function addDaysISO(baseISO, daysToAdd) {
+      const [y, m, d] = normalizeDateISO(baseISO).split("-").map(Number);
+      const dt = new Date(y, m - 1, d + daysToAdd);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
+
     window.openGoogleCalendarEvent = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
@@ -3394,22 +3481,14 @@
       ];
       if (r.observacao) detailsLines.push(`Observação: ${r.observacao}`);
 
-      const calBase = "https://calendar.google.com/calendar/render";
-      const query = new URLSearchParams({
-        action: "TEMPLATE",
-        text: eventTitle,
-        dates: `${dateCompact}/${nextDayCompact}`,
-        details: detailsLines.join("\n")
-      });
+      const calUrl = new URL("https://calendar.google.com/calendar/render");
+      calUrl.searchParams.set("action", "TEMPLATE");
+      calUrl.searchParams.set("text", eventTitle);
+      calUrl.searchParams.set("dates", `${dateCompact}/${nextDayCompact}`);
+      calUrl.searchParams.set("details", detailsLines.join("\n"));
 
-      window.open(`${calBase}?${query.toString()}`, "_blank");
+      window.open(calUrl.toString(), "_blank");
     };
-
-    function addDaysISO(baseISO, daysToAdd) {
-      const [y, m, d] = normalizeDateISO(baseISO).split("-").map(Number);
-      const dt = new Date(y, m - 1, d + daysToAdd);
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
-    }
 
     // ========================================================================
     // THEMES & PWA INSTALL
@@ -3531,14 +3610,15 @@
     };
 
     // ========================================================================
-    // AUTHENTICATION
+    // AUTHENTICATION (#authScreen)
     // ========================================================================
     function switchAuthTab(mode) {
       authMode = mode;
       document.getElementById("tabLoginBtn").classList.toggle("active", mode === "login");
       document.getElementById("tabRegisterBtn").classList.toggle("active", mode === "register");
+      document.getElementById("displayNameGroup").classList.toggle("hidden", mode === "login");
       document.getElementById("confirmPassGroup").classList.toggle("hidden", mode === "login");
-      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Entrar no PagMemo" : "Criar Conta";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Entrar no PagMemo" : "Criar Nova Conta";
       document.getElementById("authErrorMsg").classList.add("hidden");
       document.getElementById("authPass").type = "password";
       document.getElementById("authPassConfirm").type = "password";
@@ -3549,6 +3629,7 @@
 
     async function handleAuthSubmit(e) {
       if (e) e.preventDefault();
+      const displayName = document.getElementById("authDisplayName").value.trim();
       const email = document.getElementById("authEmail").value.trim();
       const pass = document.getElementById("authPass").value;
       const errBox = document.getElementById("authErrorMsg");
@@ -3574,7 +3655,10 @@
         if (authMode === "register") {
           const conf = document.getElementById("authPassConfirm").value;
           if (pass !== conf) throw new Error("As senhas não coincidem.");
-          await createUserWithEmailAndPassword(auth, email, pass);
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          if (displayName && cred.user) {
+            await updateProfile(cred.user, { displayName }).catch(() => {});
+          }
           showToast("Conta criada com sucesso!");
         } else {
           await signInWithEmailAndPassword(auth, email, pass);
@@ -3595,16 +3679,11 @@
         errBox.classList.remove("hidden");
       } finally {
         btn.disabled = false;
-        btn.textContent = authMode === "login" ? "Entrar no PagMemo" : "Criar Conta";
+        btn.textContent = authMode === "login" ? "Entrar no PagMemo" : "Criar Nova Conta";
       }
     }
 
     document.getElementById("authForm").addEventListener("submit", handleAuthSubmit);
-
-    window.handleLogout = async function () {
-      closeDrawer();
-      await signOut(auth);
-    };
 
     window.openChangePassModal = function () {
       document.getElementById("curPassInput").value = "";
@@ -3637,7 +3716,7 @@
     };
 
     // ========================================================================
-    // REALTIME DATABASE MULTI-PATH SYNC & LEGACY RECOVERY
+    // REALTIME DATABASE STRICT PER-UID SYNC & EXCLUSIVE OWNER LEGACY
     // ========================================================================
     function extractLegacyTitle(raw, category, obs) {
       const titleKeys = [
@@ -3713,11 +3792,12 @@
       allRecords = Array.from(map.values()).sort((a, b) => b.data.localeCompare(a.data));
 
       const diagEl = document.getElementById("dbDiagText");
-      if (diagEl) {
+      if (diagEl && currentUser) {
         const activePaths = pathCounts.filter((p) => !p.endsWith(": 0"));
+        const scopeLabel = isOwnerUser() ? "UID Privado + Legado Proprietário" : `UID Isolado (${currentUser.uid.slice(0, 8)}…)`;
         diagEl.textContent = activePaths.length
-          ? `Total unificado: ${allRecords.length} registros (${activePaths.join(" | ")})`
-          : "Nenhum registro encontrado ainda nos nós monitorados.";
+          ? `[${scopeLabel}] Total: ${allRecords.length} registros (${activePaths.join(" | ")})`
+          : `[${scopeLabel}] Conta limpa: nenhum registro cadastrado ainda.`;
       }
 
       updateCategoryFilterOptions();
@@ -3729,74 +3809,172 @@
       checkDueDateReminders();
     }
 
-    window.reloadAllFromFirebase = function () {
-      activeListeners.forEach((unsub) => {
-        try { unsub(); } catch (_) {}
+    function subscribeRecordsPath(path) {
+      const dbRef = ref(db, path);
+      const unsub = onValue(dbRef, (snap) => {
+        const val = snap.val();
+        const list = [];
+        if (val && typeof val === "object") {
+          Object.entries(val).forEach(([k, v]) => {
+            const norm = normalizeRecord(k, v, path);
+            if (norm) list.push(norm);
+          });
+        }
+        pathBuckets[path] = list;
+        rebuildMergedRecords();
+      }, () => {
+        pathBuckets[path] = [];
+        rebuildMergedRecords();
       });
-      activeListeners = [];
-      pathBuckets = {};
+      activeListeners.push(unsub);
+    }
 
-      if (!currentUser) return;
+    function subscribeListMetadataPath(path, targetType) {
+      const dbRef = ref(db, path);
+      const unsub = onValue(dbRef, (snap) => {
+        const val = snap.val();
+        const items = [];
+        if (Array.isArray(val)) {
+          val.forEach((v) => { if (v && String(v).trim()) items.push(String(v).trim()); });
+        } else if (val && typeof val === "object") {
+          Object.values(val).forEach((v) => {
+            if (typeof v === "string" && v.trim()) items.push(v.trim());
+            else if (v && typeof v === "object" && (v.nome || v.name || v.label)) {
+              items.push(String(v.nome || v.name || v.label).trim());
+            }
+          });
+        }
+        if (targetType === "categories") userCustomCategories = items;
+        else userCustomAccounts = items;
+        updateCategoryFilterOptions();
+        populateModalDropdowns();
+      }, () => {
+        if (targetType === "categories") userCustomCategories = [];
+        else userCustomAccounts = [];
+      });
+      activeListeners.push(unsub);
+    }
+
+    function subscribeUserConfigPath(uid) {
+      const cfgRef = ref(db, `usuarios/${uid}/config`);
+      const unsub = onValue(cfgRef, (snap) => {
+        const cfg = snap.val();
+        if (cfg && typeof cfg === "object" && cfg.theme && THEMES.includes(cfg.theme)) {
+          setTheme(cfg.theme);
+        }
+      }, () => {});
+      activeListeners.push(unsub);
+    }
+
+    window.reloadAllFromFirebase = function () {
+      detachAllFirebaseListeners();
+      pathBuckets = {};
+      userCustomCategories = [];
+      userCustomAccounts = [];
+
+      if (!currentUser) {
+        clearInMemoryUserData();
+        return;
+      }
+
       const uid = currentUser.uid;
-      const candidatePaths = [
-        `users/${uid}/lancamentos`,
-        `users/${uid}/contas`,
-        `users/${uid}/movimentacoes`,
-        `users/${uid}/pagamentos`,
-        "lancamentos",
-        "contas",
-        "movimentacoes",
-        "pagamentos",
-        "2023",
-        "2024",
-        "2025",
-        "2026",
-        "2027"
-      ];
+      const ownerMode = isOwnerUser(currentUser);
 
       const pill = document.getElementById("syncStatusPill");
       if (pill) {
-        pill.textContent = "● Sincronizado em tempo real";
+        pill.textContent = ownerMode
+          ? "● Sincronizado (Conta Proprietária)"
+          : "● Sincronizado (Espaço Privado)";
         pill.classList.remove("offline");
       }
 
-      candidatePaths.forEach((path) => {
-        const dbRef = ref(db, path);
-        const unsub = onValue(dbRef, (snap) => {
-          const val = snap.val();
-          const list = [];
-          if (val && typeof val === "object") {
-            Object.entries(val).forEach(([k, v]) => {
-              const norm = normalizeRecord(k, v, path);
-              if (norm) list.push(norm);
-            });
-          }
-          pathBuckets[path] = list;
-          rebuildMergedRecords();
-        }, () => {
-          pathBuckets[path] = [];
+      const btnConsolidate = document.getElementById("btnConsolidateLegacy");
+      if (btnConsolidate) {
+        btnConsolidate.classList.toggle("hidden", !ownerMode);
+      }
+
+      // Strict per-UID isolated paths for every authenticated user
+      subscribeRecordsPath(`usuarios/${uid}/lancamentos`);
+      subscribeListMetadataPath(`usuarios/${uid}/categorias`, "categories");
+      subscribeListMetadataPath(`usuarios/${uid}/contas`, "accounts");
+      subscribeUserConfigPath(uid);
+
+      // Legacy shared paths are attached ONLY for OWNER_EMAIL
+      if (ownerMode) {
+        const ownerLegacyPaths = [
+          `users/${uid}/lancamentos`,
+          `users/${uid}/contas`,
+          `users/${uid}/movimentacoes`,
+          `users/${uid}/pagamentos`,
+          "lancamentos",
+          "contas",
+          "movimentacoes",
+          "pagamentos",
+          "2023",
+          "2024",
+          "2025",
+          "2026",
+          "2027"
+        ];
+        ownerLegacyPaths.forEach((p) => subscribeRecordsPath(p));
+      }
+
+      rebuildMergedRecords();
+    };
+
+    window.consolidateLegacyToUid = async function () {
+      if (!currentUser || !isOwnerUser()) {
+        showToast("Operação restrita ao proprietário.");
+        return;
+      }
+      const uid = currentUser.uid;
+      const primaryPath = `usuarios/${uid}/lancamentos`;
+      const legacyRecords = allRecords.filter((r) => r._dbPath !== primaryPath);
+
+      if (!legacyRecords.length) {
+        showToast("Todos os seus registros já estão consolidados no seu UID.");
+        return;
+      }
+
+      try {
+        const updates = {};
+        legacyRecords.forEach((r) => {
+          updates[`${primaryPath}/${r.firebaseKey}`] = {
+            id: r.firebaseKey,
+            descricao: r.descricao,
+            titulo: r.descricao,
+            valor: r.valor,
+            data: r.data,
+            nature: r.nature,
+            tipo: r.nature,
+            pago: r.paid,
+            categoria: r.categoria,
+            conta: r.conta,
+            observacao: r.observacao,
+            updatedAt: Date.now()
+          };
         });
-        activeListeners.push(unsub);
-      });
+        await update(ref(db), updates);
+        showToast(`${legacyRecords.length} registro(s) consolidado(s) em usuarios/${uid.slice(0, 6)}…!`);
+      } catch (_) {
+        showToast("Erro ao consolidar registros legados.");
+      }
     };
 
     // ========================================================================
-    // HOME DASHBOARD, DESCRIPTION DROPDOWN & 3-ROW FILTERS
+    // DESCRIPTION FILTER DROPDOWN (GROUPED INSTALLMENTS + ACCENT-INSENSITIVE)
     // ========================================================================
-    const ptCollator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
-
-    function getUniqueDescriptionsList() {
-      const seen = new Map();
+    function getUniqueGroupedDescriptions() {
+      const map = new Map();
       allRecords.forEach((r) => {
-        const raw = String(r.descricao || "").trim();
-        if (!raw) return;
-        const cleanTitle = raw.replace(/\s*\((?:parc\s*)?\d+\s*\/\s*\d+\)\s*$/i, "").trim() || raw;
-        const norm = normalizeSearchText(cleanTitle);
-        if (norm && !seen.has(norm)) {
-          seen.set(norm, cleanTitle);
+        const base = stripInstallmentSuffix(r.descricao);
+        if (!base) return;
+        const normKey = normalizeSearchText(base);
+        if (!map.has(normKey)) {
+          map.set(normKey, base);
         }
       });
-      return Array.from(seen.values()).sort((a, b) => ptCollator.compare(a, b));
+      return Array.from(map.values()).sort((a, b) => ptCollator.compare(a, b));
     }
 
     window.renderDescriptionDropdown = function (showAll = false) {
@@ -3804,21 +3982,19 @@
       const inp = document.getElementById("filterSearch");
       if (!menu || !inp) return;
 
-      const allDescs = getUniqueDescriptionsList();
       const queryNorm = showAll ? "" : normalizeSearchText(inp.value);
-      const matches = queryNorm
-        ? allDescs.filter((d) => normalizeSearchText(d).includes(queryNorm))
-        : allDescs;
+      const items = getUniqueGroupedDescriptions().filter((label) => {
+        if (!queryNorm) return true;
+        return normalizeSearchText(label).includes(queryNorm);
+      });
 
-      if (!matches.length) {
-        menu.innerHTML = `<div class="desc-dropdown-empty">Nenhuma descrição encontrada</div>`;
+      if (!items.length) {
+        menu.innerHTML = `<div class="desc-dropdown-empty">Nenhuma descrição encontrada.</div>`;
       } else {
-        menu.innerHTML = matches
-          .map(
-            (d) =>
-              `<button type="button" class="desc-dropdown-item" onclick="selectDescriptionOption('${encodeURIComponent(d)}')">${escapeHTML(d)}</button>`
-          )
-          .join("");
+        menu.innerHTML = items.map((label) => {
+          const enc = encodeURIComponent(label);
+          return `<button type="button" class="desc-dropdown-item" onclick="selectDescriptionOption('${enc}')">${escapeHTML(label)}</button>`;
+        }).join("");
       }
       menu.classList.remove("hidden");
     };
@@ -3930,6 +4106,7 @@
       if (!sel) return;
       const current = sel.value;
       const cats = new Set(DEFAULT_CATEGORIES);
+      userCustomCategories.forEach((c) => { if (c) cats.add(c); });
       allRecords.forEach((r) => {
         if (r.categoria) cats.add(r.categoria);
       });
@@ -4445,6 +4622,9 @@
       const catSet = new Set(DEFAULT_CATEGORIES);
       const accSet = new Set(DEFAULT_ACCOUNTS);
 
+      userCustomCategories.forEach((c) => { if (c && c.trim()) catSet.add(c.trim()); });
+      userCustomAccounts.forEach((a) => { if (a && a.trim()) accSet.add(a.trim()); });
+
       allRecords.forEach((r) => {
         if (r.categoria && r.categoria.trim()) catSet.add(r.categoria.trim());
         if (r.conta && r.conta.trim()) accSet.add(r.conta.trim());
@@ -4512,9 +4692,10 @@
     };
 
     window.openNewModal = function () {
+      if (!currentUser) return;
       document.getElementById("recordModalTitle").textContent = "Novo Lançamento";
       document.getElementById("recId").value = "";
-      document.getElementById("recDbPath").value = currentUser ? `users/${currentUser.uid}/lancamentos` : "lancamentos";
+      document.getElementById("recDbPath").value = `usuarios/${currentUser.uid}/lancamentos`;
       document.getElementById("recNature").value = "pagar";
       document.getElementById("recStatus").value = "pending";
       document.getElementById("recDesc").value = "";
@@ -4532,11 +4713,12 @@
     };
 
     window.copyRecordToModal = function (encId) {
+      if (!currentUser) return;
       const r = findRecordByEncodedId(encId);
       if (!r) return;
       document.getElementById("recordModalTitle").textContent = "Copiar Lançamento";
       document.getElementById("recId").value = "";
-      document.getElementById("recDbPath").value = currentUser ? `users/${currentUser.uid}/lancamentos` : "lancamentos";
+      document.getElementById("recDbPath").value = `usuarios/${currentUser.uid}/lancamentos`;
       document.getElementById("recNature").value = r.nature;
       document.getElementById("recStatus").value = "pending";
       document.getElementById("recDesc").value = r.descricao;
@@ -4587,8 +4769,15 @@
         return;
       }
 
+      const uid = currentUser.uid;
+      const defaultUserPath = `usuarios/${uid}/lancamentos`;
       const existingKey = document.getElementById("recId").value;
-      const targetPath = document.getElementById("recDbPath").value || `users/${currentUser.uid}/lancamentos`;
+      let targetPath = document.getElementById("recDbPath").value || defaultUserPath;
+
+      if (!isOwnerUser() && !targetPath.startsWith(`usuarios/${uid}/`)) {
+        targetPath = defaultUserPath;
+      }
+
       const baseAmount = parseAmount(document.getElementById("recAmount").value);
       const baseDate = normalizeDateISO(document.getElementById("recDate").value);
       const nature = document.getElementById("recNature").value;
@@ -4596,6 +4785,15 @@
       const categoria = getFieldDropdownOrCustomValue("recCategory", "Geral");
       const conta = getFieldDropdownOrCustomValue("recAccount", "Não informado");
       const observacao = document.getElementById("recObs").value.trim();
+
+      if (!DEFAULT_CATEGORIES.includes(categoria) && !userCustomCategories.includes(categoria)) {
+        const catKey = normalizeSearchText(categoria).replace(/[^a-z0-9]+/g, "_") || `cat_${Date.now()}`;
+        set(ref(db, `usuarios/${uid}/categorias/${catKey}`), categoria).catch(() => {});
+      }
+      if (!DEFAULT_ACCOUNTS.includes(conta) && !userCustomAccounts.includes(conta)) {
+        const accKey = normalizeSearchText(conta).replace(/[^a-z0-9]+/g, "_") || `acc_${Date.now()}`;
+        set(ref(db, `usuarios/${uid}/contas/${accKey}`), conta).catch(() => {});
+      }
 
       const installments = existingKey ? 1 : Math.max(1, parseInt(document.getElementById("recInstallments").value || "1", 10));
       const mode = document.getElementById("recInstallmentMode").value;
@@ -4873,7 +5071,9 @@
         }
       } catch (_) {}
 
-      window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, "_blank");
+      const waUrl = new URL("https://wa.me/");
+      waUrl.searchParams.set("text", caption);
+      window.open(waUrl.toString(), "_blank");
     };
 
     // ========================================================================
@@ -5037,11 +5237,18 @@
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       if (user) {
-        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("authScreen").classList.add("hidden");
         document.getElementById("appShell").classList.remove("hidden");
         document.getElementById("drawerUserEmail").textContent = user.email || "Usuário";
-        const greetingName = (user.email || "").toLowerCase() === OWNER_EMAIL ? "Olá, Eduardo!" : "Olá!";
+        const ownerMode = isOwnerUser(user);
+        document.getElementById("drawerUserRole").textContent = ownerMode ? "Conta Proprietária" : "Conta Pessoal Isolada";
+        const greetingName = user.displayName
+          ? `Olá, ${user.displayName}!`
+          : ownerMode
+            ? "Olá, Eduardo!"
+            : "Olá!";
         document.getElementById("greetingTitle").textContent = greetingName;
+        navigateTo("home", true);
         pushHistoryState({ view: "home" });
         reloadAllFromFirebase();
         fetchMarketIndicators(false);
@@ -5054,8 +5261,9 @@
           checkDueDateReminders();
         }, 900000);
       } else {
+        clearInMemoryUserData();
         document.getElementById("appShell").classList.add("hidden");
-        document.getElementById("loginScreen").classList.remove("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
         clearInterval(window._marketPoll);
         clearInterval(window._reminderPoll);
       }
