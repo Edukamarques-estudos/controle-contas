@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -27,7 +27,7 @@
       --danger-bg: #fef2f2;
       --warning: #d97706;
       --warning-bg: #fffbeb;
-      --header-bg: rgba(255, 255, 255, 0.95);
+      --header-bg: rgba(255, 255, 255, 0.96);
       --hero-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0284c7 100%);
       --hero-text: #ffffff;
       --hero-muted: rgba(255, 255, 255, 0.85);
@@ -51,7 +51,7 @@
       --danger-bg: rgba(239, 68, 68, 0.15);
       --warning: #fbbf24;
       --warning-bg: rgba(245, 158, 11, 0.15);
-      --header-bg: rgba(17, 24, 39, 0.95);
+      --header-bg: rgba(17, 24, 39, 0.96);
       --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0369a1 100%);
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
@@ -73,7 +73,7 @@
       --danger-bg: rgba(248, 113, 113, 0.14);
       --warning: #fbbf24;
       --warning-bg: rgba(251, 191, 36, 0.14);
-      --header-bg: rgba(39, 39, 42, 0.95);
+      --header-bg: rgba(39, 39, 42, 0.96);
       --hero-bg: linear-gradient(135deg, #27272a 0%, #3f3f46 55%, #1d4ed8 100%);
       --shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
     }
@@ -153,6 +153,28 @@
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
+    .line-svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
+    .line-svg.sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    .line-svg.lg {
+      width: 22px;
+      height: 22px;
+    }
+
     /* Toast Notification */
     #toastBox {
       position: fixed;
@@ -217,11 +239,11 @@
       width: 52px;
       height: 52px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.65rem;
       margin-bottom: 4px;
     }
 
@@ -315,12 +337,6 @@
       transform: translateY(-50%);
     }
 
-    .pwd-eye-btn svg {
-      width: 20px;
-      height: 20px;
-      pointer-events: none;
-    }
-
     .auth-error {
       background: var(--danger-bg);
       color: var(--danger);
@@ -341,10 +357,22 @@
       font-size: 0.92rem;
       font-weight: 700;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
     }
 
     .btn-primary:hover {
       background: var(--primary-hover);
+    }
+
+    /* Full-Screen Views Isolation */
+    .full-view {
+      min-height: 100vh;
+      width: 100%;
+      background: var(--bg);
+      position: relative;
     }
 
     /* Home Header & Drawer */
@@ -377,15 +405,18 @@
       width: 38px;
       height: 38px;
       border-radius: 11px;
-      background: var(--surface-2);
+      background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
       position: relative;
       flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
     }
 
     .brand-title {
@@ -411,6 +442,9 @@
       border: 1px solid rgba(37, 99, 235, 0.22);
       font-size: 0.74rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .bell-badge {
@@ -459,7 +493,7 @@
     .drawer-top {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .drawer-user-box {
@@ -569,6 +603,13 @@
       border-color: var(--primary);
     }
 
+    .quick-alert-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
     .quick-alert-badge {
       padding: 4px 10px;
       border-radius: 999px;
@@ -644,7 +685,9 @@
     }
 
     .hero-box span {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       font-size: 0.72rem;
       color: var(--hero-muted);
       font-weight: 600;
@@ -702,6 +745,10 @@
       font-size: 0.88rem;
       font-weight: 800;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     /* Shortcuts 2-col */
@@ -738,11 +785,11 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
       flex-shrink: 0;
     }
 
@@ -800,6 +847,9 @@
       color: var(--text);
       font-size: 0.72rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .indicators-grid {
@@ -880,7 +930,15 @@
     }
 
     .weather-icon {
-      font-size: 1.65rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .weather-info strong {
@@ -902,11 +960,12 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Subpages & Movimentações Sticky Header */
+    /* Subpages Sticky Header (Thin-Line Icons Only) */
     .subpage-wrap {
       min-height: 100vh;
       max-width: 960px;
       margin: 0 auto;
+      background: var(--bg);
     }
 
     .frozen-header {
@@ -937,29 +996,29 @@
       min-width: 0;
     }
 
-    .btn-back {
-      padding: 7px 11px;
-      border-radius: 11px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .btn-home-mini {
+    .btn-line-nav {
       width: 34px;
       height: 34px;
+      padding: 0;
       border-radius: 10px;
-      background: var(--surface);
+      background: transparent;
       border: 1px solid var(--border);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
       flex-shrink: 0;
+    }
+
+    .btn-line-nav:hover {
+      background: var(--surface-2);
     }
 
     .page-title-text {
@@ -968,95 +1027,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .btn-new-top {
-      padding: 7px 12px;
-      border-radius: 11px;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Full-width Summary Box (Zero Overlap) */
-    .summary-box {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px 10px;
-      box-shadow: var(--shadow);
-    }
-
-    .summary-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 6px;
-    }
-
-    .summary-top-row span {
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--muted);
-    }
-
-    .btn-toggle-summary {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-text);
-      font-size: 0.7rem;
-      font-weight: 700;
-    }
-
-    .summary-cols {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      text-align: center;
-    }
-
-    .sum-col {
-      padding: 4px 3px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      min-width: 0;
-    }
-
-    .sum-col-label {
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .sum-col-val {
-      font-size: clamp(0.76rem, 3.1vw, 0.96rem);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .sum-col-val.rec { color: var(--primary); }
-    .sum-col-val.pay { color: var(--danger); }
-    .sum-col-val.pos { color: var(--success); }
-    .sum-col-val.neg { color: var(--danger); }
-
-    .sum-col-sub {
-      font-size: 0.62rem;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
     }
 
     /* Filters Card (3-Row Structured Layout) */
@@ -1218,10 +1188,10 @@
       font-size: 0.76rem;
       font-weight: 800;
       text-align: center;
-    }
-
-    .btn-clear-all:hover {
-      border-color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
     }
 
     /* Records List */
@@ -1358,30 +1328,13 @@
       height: 17px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 1.8;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
       pointer-events: none;
     }
 
-    /* Bell Center Modal Action Buttons */
-    .notif-item-actions .btn-rec-action {
-      width: auto;
-      height: auto;
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      font-size: 0.74rem;
-      font-weight: 700;
-      gap: 4px;
-    }
-
-    .notif-item-actions .btn-rec-action.pay {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: rgba(5, 150, 105, 0.2);
-    }
-
+    .notif-item-actions .btn-rec-action,
     .notif-btn-row .btn-rec-action {
       width: auto;
       height: auto;
@@ -1390,7 +1343,13 @@
       background: var(--surface-2);
       font-size: 0.74rem;
       font-weight: 700;
-      gap: 4px;
+      gap: 5px;
+    }
+
+    .notif-item-actions .btn-rec-action.pay {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: rgba(5, 150, 105, 0.2);
     }
 
     .notif-btn-row .btn-rec-action.receipt {
@@ -1414,18 +1373,288 @@
       position: fixed;
       right: 18px;
       bottom: 20px;
-      width: 54px;
-      height: 54px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: var(--primary);
-      color: #ffffff;
-      font-size: 1.65rem;
-      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.38);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
       z-index: 42;
+    }
+
+    /* Dedicated Resumo & Gráficos Screen */
+    .resumo-period-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .resumo-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .resumo-chips-row input[type="month"] {
+      flex: 1;
+      min-width: 124px;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      border-radius: 10px;
+    }
+
+    .resumo-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kpi-card.highlight {
+      grid-column: 1 / -1;
+      background: var(--hero-bg);
+      color: var(--hero-text);
+      border: none;
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: var(--muted);
+    }
+
+    .kpi-card.highlight .kpi-label {
+      color: var(--hero-muted);
+    }
+
+    .kpi-val {
+      font-size: clamp(1rem, 3.8vw, 1.28rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-card.highlight .kpi-val {
+      font-size: clamp(1.35rem, 5vw, 1.75rem);
+    }
+
+    .kpi-val.rec { color: var(--success); }
+    .kpi-val.pay { color: var(--danger); }
+
+    .kpi-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .kpi-card.highlight .kpi-sub {
+      color: var(--hero-muted);
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .forecast-strip {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .forecast-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .forecast-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .forecast-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.74rem;
+    }
+
+    .forecast-item strong {
+      display: block;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-header h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .chart-canvas-box {
+      width: 100%;
+      height: 210px;
+      position: relative;
+    }
+
+    #summaryTrendCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .cat-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .cat-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      gap: 8px;
+    }
+
+    .cat-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .health-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      text-align: center;
+    }
+
+    .health-box {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 8px 5px;
+    }
+
+    .health-box span {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .health-box strong {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
     }
 
     /* ADM & Novidades Content */
@@ -1450,6 +1679,9 @@
     .adm-card h3 {
       font-size: 0.94rem;
       font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .adm-card p {
@@ -1473,6 +1705,9 @@
       font-size: 0.8rem;
       font-weight: 700;
       text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .theme-choice-btn.active {
@@ -1592,6 +1827,9 @@
     .modal-top h3 {
       font-size: 1.02rem;
       font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .modal-grid-2 {
@@ -1683,6 +1921,10 @@
       color: var(--text);
       font-size: 0.84rem;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
     /* Notifications Bell Center Styles */
@@ -1823,7 +2065,9 @@
   <section id="loginScreen">
     <div class="login-card">
       <div class="login-hero">
-        <div class="login-logo-badge">🔐</div>
+        <div class="login-logo-badge">
+          <svg class="line-svg lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
         <h1>PagMemo</h1>
         <p>Controle financeiro pessoal &amp; empresarial sincronizado</p>
       </div>
@@ -1879,32 +2123,70 @@
           <strong id="drawerUserEmail">usuario@pagmemo.app</strong>
           <span id="drawerUserRole">Conta Sincronizada</span>
         </div>
-        <button type="button" class="drawer-item" onclick="navigateTo('home'); closeDrawer();">🏠 Início (Dashboard)</button>
-        <button type="button" class="drawer-item" onclick="navigateTo('mov'); closeDrawer();">📋 Movimentações</button>
-        <button type="button" class="drawer-item" onclick="openBellCenter(); closeDrawer();">🔔 Central de Notificações</button>
-        <button type="button" class="drawer-item" onclick="openNewModal(); closeDrawer();">➕ Novo Lançamento</button>
-        <button type="button" class="drawer-item" onclick="navigateTo('adm'); closeDrawer();">⚙️ ADM &amp; Configurações</button>
-        <button type="button" class="drawer-item" onclick="navigateTo('new'); closeDrawer();">✨ Novidades (NEW)</button>
-        <button type="button" class="drawer-item" onclick="cycleTheme()">🎨 Tema: <span id="drawerThemeLabel">Claro</span></button>
+        <button type="button" class="drawer-item" onclick="navigateTo('home'); closeDrawer();">
+          <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Início (Dashboard)</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="navigateTo('mov'); closeDrawer();">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Movimentações</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="navigateTo('summary'); closeDrawer();">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Resumo &amp; Gráficos</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="openBellCenter(); closeDrawer();">
+          <svg class="line-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span>Central de Notificações</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="openNewModal(); closeDrawer();">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Novo Lançamento</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="navigateTo('adm'); closeDrawer();">
+          <svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>ADM &amp; Configurações</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="navigateTo('new'); closeDrawer();">
+          <svg class="line-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>Novidades (NEW)</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="cycleTheme()">
+          <svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span>Tema: <span id="drawerThemeLabel">Claro</span></span>
+        </button>
       </div>
       <div>
-        <button type="button" class="drawer-item danger" onclick="handleLogout()">🚪 Sair da Conta</button>
+        <button type="button" class="drawer-item danger" onclick="handleLogout()">
+          <svg class="line-svg" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sair da Conta</span>
+        </button>
       </div>
     </aside>
 
     <!-- HOME VIEW -->
-    <div id="viewHome">
+    <div id="viewHome" class="full-view">
       <header class="home-header">
         <div class="header-inner">
           <div class="brand-group">
-            <button type="button" class="icon-btn" onclick="openDrawer()" aria-label="Menu">☰</button>
-            <div class="brand-title"><span>🔐</span><span>PagMemo</span></div>
+            <button type="button" class="icon-btn" onclick="openDrawer()" aria-label="Menu">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <div class="brand-title">
+              <svg class="line-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>PagMemo</span>
+            </div>
           </div>
           <div class="header-actions">
-            <button type="button" class="btn-install-pill hidden" id="btnInstallPwa" onclick="triggerInstallPwa()">📲 Instalar</button>
-            <button type="button" class="icon-btn" id="btnThemeCycle" onclick="cycleTheme()" title="Alternar tema">🌙</button>
+            <button type="button" class="btn-install-pill hidden" id="btnInstallPwa" onclick="triggerInstallPwa()">
+              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Instalar</span>
+            </button>
+            <button type="button" class="icon-btn" id="btnThemeCycle" onclick="cycleTheme()" title="Alternar tema">
+              <svg class="line-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
             <button type="button" class="icon-btn" id="btnBellHeader" onclick="openBellCenter()" title="Central de Notificações">
-              🔔
+              <svg class="line-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               <span class="bell-badge hidden" id="bellAlertCount">0</span>
             </button>
           </div>
@@ -1917,12 +2199,15 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v301220260016</span>
+          <span class="app-version-tag">v010120270001</span>
         </section>
 
         <!-- UNIFIED QUICK ALERT STRIP -->
         <div class="quick-alert-strip" onclick="openBellCenter()">
-          <span id="quickAlertText">Verificando vencimentos próximos...</span>
+          <div class="quick-alert-left">
+            <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="quickAlertText">Verificando vencimentos próximos...</span>
+          </div>
           <span class="quick-alert-badge" id="quickAlertBadge">0 alertas</span>
         </div>
 
@@ -1930,7 +2215,7 @@
         <section class="hero-card">
           <div class="hero-top">
             <div>
-              <div class="hero-label">Saldo Previsto do Mês</div>
+              <div class="hero-label">Saldo Realizado do Mês (Efetuado)</div>
               <div class="hero-balance" id="heroMonthBalance">R$ 0,00</div>
             </div>
             <span class="hero-month-pill" id="heroMonthLabel">Mês Atual</span>
@@ -1938,12 +2223,18 @@
 
           <div class="hero-grid">
             <div class="hero-box" onclick="openFilteredMov('receber')">
-              <span>A Receber ↗</span>
+              <span>
+                <span>A Receber</span>
+                <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </span>
               <strong id="heroReceiveTotal">R$ 0,00</strong>
               <small id="heroReceiveCount">0 lançamento(s)</small>
             </div>
             <div class="hero-box" onclick="openFilteredMov('pagar')">
-              <span>A Pagar ↘</span>
+              <span>
+                <span>A Pagar</span>
+                <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg>
+              </span>
               <strong id="heroPayTotal">R$ 0,00</strong>
               <small id="heroPayCount">0 lançamento(s)</small>
             </div>
@@ -1959,32 +2250,39 @@
             </div>
           </div>
 
-          <button type="button" class="btn-hero-cta" onclick="openNewModal()">+ Novo Lançamento</button>
+          <button type="button" class="btn-hero-cta" onclick="openNewModal()">
+            <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Novo Lançamento</span>
+          </button>
         </section>
 
         <!-- SHORTCUTS -->
         <section class="shortcuts-grid">
           <div class="shortcut-card" onclick="navigateTo('mov')">
             <div class="shortcut-head">
-              <div class="shortcut-icon">📋</div>
+              <div class="shortcut-icon">
+                <svg class="line-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              </div>
               <strong>Movimentações</strong>
             </div>
-            <p>Contas a pagar, receber, semanas do mês, cópia rápida e recibo WhatsApp.</p>
+            <p>Contas a pagar, receber, semanas do mês, cópia rápida e recibo.</p>
             <div class="shortcut-pill-row">
               <span class="app-version-tag" id="shortcutMonthCount">0 no mês</span>
               <span class="app-version-tag" id="shortcutAllCount">0 total</span>
             </div>
           </div>
 
-          <div class="shortcut-card" onclick="navigateTo('new')">
+          <div class="shortcut-card" onclick="navigateTo('summary')">
             <div class="shortcut-head">
-              <div class="shortcut-icon">✨</div>
-              <strong>Novidades (NEW)</strong>
+              <div class="shortcut-icon">
+                <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <strong>Resumo &amp; Gráficos</strong>
             </div>
-            <p>Veja as melhorias, temas e notas da versão atual.</p>
+            <p>Caixa efetivado, evolução mensal de altas/quedas e categorias.</p>
             <div class="shortcut-pill-row">
-              <span class="app-version-tag">301220260016</span>
-              <span class="app-version-tag">4 Temas</span>
+              <span class="app-version-tag">Caixa Real</span>
+              <span class="app-version-tag">Gráficos</span>
             </div>
           </div>
         </section>
@@ -1992,7 +2290,10 @@
         <!-- REAL-TIME FINANCIAL INDICATORS -->
         <div class="section-header-row">
           <div class="section-title"><span class="live-dot"></span> INDICADORES EM TEMPO REAL</div>
-          <button type="button" class="btn-mini-refresh" onclick="fetchMarketIndicators(true)">↻ Atualizar</button>
+          <button type="button" class="btn-mini-refresh" onclick="fetchMarketIndicators(true)">
+            <svg class="line-svg sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Atualizar</span>
+          </button>
         </div>
 
         <section class="indicators-grid">
@@ -2045,7 +2346,9 @@
         <!-- LOCAL WEATHER AT BOTTOM -->
         <section class="weather-card">
           <div class="weather-left">
-            <div class="weather-icon" id="weatherIcon">⛅</div>
+            <div class="weather-icon" id="weatherIcon">
+              <svg class="line-svg lg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
             <div class="weather-info">
               <strong id="weatherCity">Tatuí - SP</strong>
               <span id="weatherDesc">Carregando clima local...</span>
@@ -2057,48 +2360,35 @@
     </div>
 
     <!-- MOVIMENTAÇÕES VIEW -->
-    <div id="viewMov" class="subpage-wrap hidden">
+    <div id="viewMov" class="subpage-wrap full-view hidden">
       <header class="frozen-header" id="movFrozenHeader">
-        <!-- Row 1: Navigation -->
+        <!-- Row 1: Thin-Line Icon Navigation Only -->
         <div class="nav-bar-row">
           <div class="nav-left-group">
-            <button type="button" class="btn-back" onclick="goBackNavigation()">← Voltar</button>
-            <button type="button" class="btn-home-mini" onclick="navigateTo('home')" title="Início">🏠</button>
+            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
+              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
             <span class="page-title-text">Movimentações</span>
           </div>
-          <button type="button" class="btn-new-top" onclick="openNewModal()">+ Novo</button>
-        </div>
-
-        <!-- Row 2: Full-width Summary -->
-        <div class="summary-box">
-          <div class="summary-top-row">
-            <span>RESUMO DO PERÍODO</span>
-            <button type="button" class="btn-toggle-summary" id="btnToggleSummary" onclick="toggleSummaryDetails()">Ver menos ▲</button>
-          </div>
-          <div class="summary-cols" id="summaryColsBox">
-            <div class="sum-col">
-              <div class="sum-col-label">A Receber (+)</div>
-              <div class="sum-col-val rec" id="sumRecVal">R$ 0,00</div>
-              <div class="sum-col-sub" id="sumRecSub">0 reg.</div>
-            </div>
-            <div class="sum-col">
-              <div class="sum-col-label">A Pagar (-)</div>
-              <div class="sum-col-val pay" id="sumPayVal">R$ 0,00</div>
-              <div class="sum-col-sub" id="sumPaySub">Falta: R$ 0,00</div>
-            </div>
-            <div class="sum-col">
-              <div class="sum-col-label">Saldo</div>
-              <div class="sum-col-val pos" id="sumBalVal">R$ 0,00</div>
-              <div class="sum-col-sub" id="sumBalSub">0 reg.</div>
-            </div>
+          <div class="nav-right-group">
+            <button type="button" class="btn-line-nav" onclick="navigateTo('summary')" title="Resumo e Gráficos" aria-label="Resumo e Gráficos">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </button>
+            <button type="button" class="btn-line-nav" onclick="openNewModal()" title="Novo lançamento" aria-label="Novo lançamento">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
           </div>
         </div>
 
-        <!-- Row 3: Collapsible 3-Row Filters (No "Histórico" button) -->
+        <!-- Row 2: 3-Row Collapsible Filters (No Histórico, No Summary Box) -->
         <div class="filters-box">
           <div class="filters-head">
             <div class="filters-title-group">
-              <span>🔍 Filtros</span>
+              <svg class="line-svg sm" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <span>Filtros</span>
               <span class="filter-count-pill" id="filterCountPill">0</span>
               <span class="filter-count-pill hidden" id="activeNatureBadge" onclick="clearNatureFilter()" title="Toque para mostrar Pagar e Receber"></span>
             </div>
@@ -2154,7 +2444,10 @@
 
               <input type="text" id="filterSearch" class="full-span" placeholder="Descrição, categoria ou observação..." oninput="renderRecords()" />
 
-              <button type="button" class="btn-clear-all" id="btnClearAllFilters" onclick="resetFilters()">✕ Limpar Filtros</button>
+              <button type="button" class="btn-clear-all" id="btnClearAllFilters" onclick="resetFilters()">
+                <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>Limpar Filtros</span>
+              </button>
             </div>
           </div>
         </div>
@@ -2162,49 +2455,209 @@
 
       <main class="records-container" id="recordsListContainer"></main>
 
-      <button type="button" class="fab-add" onclick="openNewModal()" title="Novo lançamento">+</button>
+      <button type="button" class="fab-add" onclick="openNewModal()" title="Novo lançamento" aria-label="Novo lançamento">
+        <svg class="line-svg lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
     </div>
 
-    <!-- ADM VIEW -->
-    <div id="viewAdm" class="subpage-wrap hidden">
+    <!-- RESUMO & GRÁFICOS VIEW (DEDICATED ANALYTICS SCREEN) -->
+    <div id="viewSummary" class="subpage-wrap full-view hidden">
       <header class="frozen-header">
         <div class="nav-bar-row">
           <div class="nav-left-group">
-            <button type="button" class="btn-back" onclick="goBackNavigation()">← Voltar</button>
-            <button type="button" class="btn-home-mini" onclick="navigateTo('home')" title="Início">🏠</button>
+            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
+              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+            <span class="page-title-text">Resumo &amp; Gráficos</span>
+          </div>
+          <div class="nav-right-group">
+            <button type="button" class="btn-line-nav" onclick="navigateTo('mov')" title="Movimentações" aria-label="Movimentações">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="subpage-body">
+        <div class="resumo-period-bar">
+          <div class="resumo-chips-row">
+            <button type="button" class="chip-btn active" id="resChipMonth" onclick="setSummaryPeriod('month')">Mês Atual</button>
+            <button type="button" class="chip-btn" id="resChipPrevMonth" onclick="setSummaryPeriod('prevMonth')">Mês Anterior</button>
+            <button type="button" class="chip-btn" id="resChipYear" onclick="setSummaryPeriod('year')">Ano</button>
+            <button type="button" class="chip-btn" id="resChipAll" onclick="setSummaryPeriod('all')">Tudo</button>
+          </div>
+          <div class="resumo-chips-row">
+            <span style="font-size:0.72rem;font-weight:700;color:var(--muted);">Mês específico:</span>
+            <input type="month" id="summaryMonthInput" onchange="onSummaryMonthChange()" />
+          </div>
+        </div>
+
+        <div class="resumo-kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="kpi-head">
+              <span class="kpi-label">Saldo Realizado (Somente Efetuados)</span>
+              <span class="delta-pill" id="summaryDeltaPill">-- vs mês ant.</span>
+            </div>
+            <div class="kpi-val" id="summaryRealizedBal">R$ 0,00</div>
+            <div class="kpi-sub">Soma e subtrai apenas lançamentos marcados como pagos ou recebidos</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Entradas Recebidas</span>
+              <svg class="line-svg sm" style="color:var(--success);" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="kpi-val rec" id="summaryPaidRecVal">R$ 0,00</div>
+            <div class="kpi-sub" id="summaryPaidRecSub">0 recebimento(s) efetuado(s)</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-head">
+              <span class="kpi-label">Saídas Pagas</span>
+              <svg class="line-svg sm" style="color:var(--danger);" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+            </div>
+            <div class="kpi-val pay" id="summaryPaidPayVal">R$ 0,00</div>
+            <div class="kpi-sub" id="summaryPaidPaySub">0 pagamento(s) efetuado(s)</div>
+          </div>
+        </div>
+
+        <div class="forecast-strip">
+          <div class="forecast-title">
+            <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Em Aberto no Período (Não somado ao caixa acima)</span>
+          </div>
+          <div class="forecast-cols">
+            <div class="forecast-item">
+              <span style="color:var(--muted);font-weight:700;">A Receber (Pendente)</span>
+              <strong style="color:var(--primary);" id="summaryOpenRecVal">R$ 0,00</strong>
+            </div>
+            <div class="forecast-item">
+              <span style="color:var(--muted);font-weight:700;">A Pagar (Pendente)</span>
+              <strong style="color:var(--warning);" id="summaryOpenPayVal">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>
+              <svg class="line-svg sm" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              <span>Evolução Mensal (Altas e Quedas)</span>
+            </h3>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-dot" style="background:#10b981;"></i>Recebido</span>
+            <span><i class="legend-dot" style="background:#ef4444;"></i>Pago</span>
+            <span><i class="legend-dot" style="background:#2563eb;"></i>Saldo Realizado</span>
+          </div>
+          <div class="chart-canvas-box">
+            <canvas id="summaryTrendCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>
+              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+              <span>Saídas Efetuadas por Categoria</span>
+            </h3>
+          </div>
+          <div class="cat-bar-list" id="summaryCategoryBars"></div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>
+              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Indicadores de Efetivação</span>
+            </h3>
+          </div>
+          <div class="health-metrics-grid">
+            <div class="health-box">
+              <span>Comprometido</span>
+              <strong id="summaryCommitPct">0%</strong>
+            </div>
+            <div class="health-box">
+              <span>Média / Dia Pago</span>
+              <strong id="summaryDailyAvg">R$ 0,00</strong>
+            </div>
+            <div class="health-box">
+              <span>Taxa Quitação</span>
+              <strong id="summaryPaidRatio">0%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADM VIEW -->
+    <div id="viewAdm" class="subpage-wrap full-view hidden">
+      <header class="frozen-header">
+        <div class="nav-bar-row">
+          <div class="nav-left-group">
+            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
+              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
             <span class="page-title-text">ADM &amp; Configurações</span>
           </div>
         </div>
       </header>
 
       <div class="subpage-body">
-        <!-- Theme Picker -->
         <div class="adm-card">
-          <h3>🎨 Aparência &amp; Temas</h3>
+          <h3>
+            <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <span>Aparência &amp; Temas</span>
+          </h3>
           <p>Escolha o tema visual do PagMemo:</p>
           <div class="theme-selector-grid">
-            <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">☀️ Claro</button>
-            <button type="button" class="theme-choice-btn" id="themeBtn-dark" onclick="setTheme('dark')">🌙 Escuro</button>
-            <button type="button" class="theme-choice-btn" id="themeBtn-grafite" onclick="setTheme('grafite')">🪨 Grafite</button>
-            <button type="button" class="theme-choice-btn" id="themeBtn-saas" onclick="setTheme('saas')">✨ SaaS Claro</button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">
+              <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
+              <span>Claro</span>
+            </button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-dark" onclick="setTheme('dark')">
+              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <span>Escuro</span>
+            </button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-grafite" onclick="setTheme('grafite')">
+              <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg>
+              <span>Grafite</span>
+            </button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-saas" onclick="setTheme('saas')">
+              <svg class="line-svg sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>SaaS Claro</span>
+            </button>
           </div>
         </div>
 
-        <!-- Notifications & Alerts in ADM -->
         <div class="adm-card">
-          <h3>🔔 Notificações e Alertas</h3>
+          <h3>
+            <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Notificações e Alertas</span>
+          </h3>
           <p id="admNotifStatusText">Configure os alertas de vencimento na barra de notificações do aparelho e o toque sonoro.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="btn-primary" onclick="requestDeviceNotificationPermission()">🔔 Ativar no Celular</button>
-            <button type="button" class="btn-secondary" onclick="triggerTestNotification()">🔊 Testar Alerta</button>
+            <button type="button" class="btn-primary" onclick="requestDeviceNotificationPermission()">
+              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span>Ativar no Celular</span>
+            </button>
+            <button type="button" class="btn-secondary" onclick="triggerTestNotification()">Testar Alerta</button>
             <button type="button" class="btn-secondary" id="btnAdmToggleSound" onclick="toggleNotificationSound()">Som: Ativado</button>
             <button type="button" class="btn-secondary" onclick="openBellCenter()">Abrir Sino</button>
           </div>
         </div>
 
-        <!-- Receipt Watermark Config -->
         <div class="adm-card">
-          <h3>💵 Marca d'água do Comprovante</h3>
+          <h3>
+            <svg class="line-svg sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Marca d'água do Comprovante</span>
+          </h3>
           <p>Personalize a imagem suave no comprovante estilo cédula (padrão: ./pantera.jpg).</p>
           <input type="file" id="wmFileInput" accept="image/*" onchange="handleWatermarkUpload(event)" />
           <div class="field-group">
@@ -2219,30 +2672,38 @@
           </div>
         </div>
 
-        <!-- Change Password -->
         <div class="adm-card">
-          <h3>🔑 Segurança da Conta</h3>
+          <h3>
+            <svg class="line-svg sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Segurança da Conta</span>
+          </h3>
           <p>Altere a senha de acesso do seu login atual no PagMemo.</p>
           <button type="button" class="btn-primary" onclick="openChangePassModal()">Mudar Senha</button>
         </div>
 
-        <!-- Firebase Diagnostics -->
         <div class="adm-card">
-          <h3>🗄️ Diagnóstico do Banco de Dados</h3>
+          <h3>
+            <svg class="line-svg sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <span>Diagnóstico do Banco de Dados</span>
+          </h3>
           <p id="dbDiagText">Sincronizando nós do Realtime Database...</p>
-          <button type="button" class="btn-secondary" onclick="reloadAllFromFirebase()">↻ Forçar Ressincronização</button>
+          <button type="button" class="btn-secondary" onclick="reloadAllFromFirebase()">Forçar Ressincronização</button>
         </div>
       </div>
     </div>
 
-    <!-- NOVIDADES VIEW -->
-    <div id="viewNew" class="subpage-wrap hidden">
+    <!-- NOVIDADES VIEW (ISOLATED FULL SCREEN WITH FROZEN HEADER) -->
+    <div id="viewNew" class="subpage-wrap full-view hidden">
       <header class="frozen-header">
         <div class="nav-bar-row">
           <div class="nav-left-group">
-            <button type="button" class="btn-back" onclick="goBackNavigation()">← Voltar</button>
-            <button type="button" class="btn-home-mini" onclick="navigateTo('home')" title="Início">🏠</button>
-            <span class="page-title-text">Novidades (NEW)</span>
+            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
+              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            </button>
+            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
+              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+            <span class="page-title-text">Novidades</span>
           </div>
         </div>
       </header>
@@ -2250,19 +2711,18 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 301220260016 • Filtros em 3 linhas (Semanas 1 a 5, Datas Rápidas, Período) e botões monocromáticos.</p>
+          <p>Versão 010120270001 • Integração direta com Google Agenda nos lançamentos e ícones 100% em linha fina.</p>
         </div>
 
         <div class="changelog-item">
           <div class="changelog-header">
-            <strong>Filtros Reestruturados &amp; Ícones Limpos</strong>
-            <span class="version-pill">301220260016</span>
+            <strong>Criar Evento no Google Agenda em Cada Lançamento</strong>
+            <span class="version-pill">010120270001</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Linha 1 (Semanas 1 a 5):</strong> Filtre rapidamente pelas semanas do mês selecionado (dias 1–7, 8–14, 15–21, 22–28 e 29–fim do mês, desabilitando o 5 automaticamente em meses de 28 dias).</li>
-            <li><strong>Linha 2 (Datas Rápidas):</strong> Atalhos diretos para <em>Ontem</em>, <em>Hoje</em>, <em>Amanhã</em> e <em>Mês</em> junto ao seletor de mês (sem o botão Histórico).</li>
-            <li><strong>Linha 3 (Período, Situação, Categoria e Descrição):</strong> Filtro por data de início e fim, situação, categoria, descrição e botão <strong>Limpar Filtros</strong> que zera 100% dos critérios de uma só vez.</li>
-            <li><strong>Cartões Minimalistas:</strong> Botões de ação dos lançamentos exibem apenas ícones monocromáticos em traço fino.</li>
+            <li><strong>Botão Google Agenda nos Cartões:</strong> Adicionado ícone monocromático em linha fina de calendário em todos os lançamentos para agendar o vencimento com 1 toque.</li>
+            <li><strong>Preenchimento Automático:</strong> Abre o Google Agenda já com título (<em>[A Pagar / A Receber] Descrição - Valor</em>), data exata do vencimento e detalhes completos (categoria, conta/forma, situação e observação).</li>
+            <li><strong>Mantidas Todas as Melhorias:</strong> Tela de Novidades isolada, filtros em 3 linhas, Resumo &amp; Gráficos baseado em caixa realizado, 4 temas e comprovante estilo cédula.</li>
           </ul>
         </div>
       </div>
@@ -2273,8 +2733,10 @@
   <div id="bellCenterModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
-        <h3 id="bellModalTitle">🔔 Central de Notificações (0)</h3>
-        <button type="button" class="icon-btn" onclick="closeModalById('bellCenterModal')">✕</button>
+        <h3 id="bellModalTitle">Central de Notificações (0)</h3>
+        <button type="button" class="icon-btn" onclick="closeModalById('bellCenterModal')" aria-label="Fechar">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <div class="notif-device-card">
@@ -2283,8 +2745,11 @@
           <span class="notif-perm-pill default" id="notifPermBadge">Desativadas</span>
         </div>
         <div class="notif-btn-row">
-          <button type="button" class="btn-rec-action receipt" onclick="requestDeviceNotificationPermission()">🔔 Ativar no Celular</button>
-          <button type="button" class="btn-rec-action" onclick="triggerTestNotification()">🔊 Testar Alerta</button>
+          <button type="button" class="btn-rec-action receipt" onclick="requestDeviceNotificationPermission()">
+            <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span>Ativar no Celular</span>
+          </button>
+          <button type="button" class="btn-rec-action" onclick="triggerTestNotification()">Testar Alerta</button>
           <button type="button" class="btn-rec-action" id="btnModalToggleSound" onclick="toggleNotificationSound()">Som: Ativado</button>
         </div>
       </div>
@@ -2298,7 +2763,9 @@
     <div class="modal-card">
       <div class="modal-top">
         <h3 id="recordModalTitle">Novo Lançamento</h3>
-        <button type="button" class="icon-btn" onclick="closeModalById('recordModal')">✕</button>
+        <button type="button" class="icon-btn" onclick="closeModalById('recordModal')" aria-label="Fechar">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
 
       <form id="recordForm" onsubmit="saveRecordSubmit(event)">
@@ -2383,15 +2850,23 @@
   <div id="receiptModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
-        <h3>🧾 Comprovante PagMemo</h3>
-        <button type="button" class="icon-btn" onclick="closeModalById('receiptModal')">✕</button>
+        <h3>Comprovante PagMemo</h3>
+        <button type="button" class="icon-btn" onclick="closeModalById('receiptModal')" aria-label="Fechar">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="receipt-canvas-wrap">
         <canvas id="receiptCanvas" width="1200" height="675"></canvas>
       </div>
       <div class="modal-actions" style="flex-wrap:wrap;">
-        <button type="button" class="btn-secondary" onclick="downloadReceiptImage()">⬇️ Baixar PNG</button>
-        <button type="button" class="btn-primary" onclick="shareReceiptWhatsApp()">📲 Enviar no WhatsApp</button>
+        <button type="button" class="btn-secondary" onclick="downloadReceiptImage()">
+          <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Baixar PNG</span>
+        </button>
+        <button type="button" class="btn-primary" onclick="shareReceiptWhatsApp()">
+          <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Enviar no WhatsApp</span>
+        </button>
       </div>
     </div>
   </div>
@@ -2400,8 +2875,10 @@
   <div id="changePassModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
-        <h3>🔑 Mudar Senha</h3>
-        <button type="button" class="icon-btn" onclick="closeModalById('changePassModal')">✕</button>
+        <h3>Mudar Senha</h3>
+        <button type="button" class="icon-btn" onclick="closeModalById('changePassModal')" aria-label="Fechar">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <form onsubmit="submitChangePassword(event)">
         <div style="display:flex;flex-direction:column;gap:10px;">
@@ -2445,8 +2922,10 @@
   <div id="deleteConfirmModal" class="modal-backdrop hidden">
     <div class="modal-card" style="max-width:360px;">
       <div class="modal-top">
-        <h3>🗑️ Excluir Lançamento</h3>
-        <button type="button" class="icon-btn" onclick="closeModalById('deleteConfirmModal')">✕</button>
+        <h3>Excluir Lançamento</h3>
+        <button type="button" class="icon-btn" onclick="closeModalById('deleteConfirmModal')" aria-label="Fechar">
+          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <p id="deleteConfirmText" style="font-size:0.86rem;color:var(--muted);">Deseja realmente excluir este lançamento?</p>
       <div class="modal-actions">
@@ -2498,8 +2977,7 @@
       remove,
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-    const APP_VERSION = "301220260016";
+    const APP_VERSION = "010120270001";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -2508,8 +2986,9 @@
     const PROJECT_ID = "controle-contas-6fa7e";
     const OWNER_EMAIL = "estudo.esm@gmail.com";
 
-    // Minimalist monochrome thin-line SVG icons (no colors, stroke only)
+    // Minimalist monochrome thin-line SVG icons (stroke only, zero colors)
     const ICON_SVG_RECEIPT = '<svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>';
+    const ICON_SVG_CALENDAR = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>';
     const ICON_SVG_CHECK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>';
     const ICON_SVG_REOPEN = '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
     const ICON_SVG_COPY = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -2558,7 +3037,7 @@
     let activeQuickFilter = "month";
     let activeWeek = null;
     let activeNatureFilter = "all";
-    let summaryExpanded = true;
+    let summaryPeriodMode = "month";
     let filtersExpanded = true;
     let allRecords = [];
     let pathBuckets = {};
@@ -2575,10 +3054,10 @@
       saas: "SaaS Claro"
     };
     const THEME_ICONS = {
-      light: "🌙",
-      dark: "☀️",
-      grafite: "🪨",
-      saas: "✨"
+      light: '<svg class="line-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+      dark: '<svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+      grafite: '<svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg>',
+      saas: '<svg class="line-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
     };
 
     // ========================================================================
@@ -2770,9 +3249,9 @@
 
       if (admText) {
         if (perm === "granted") {
-          admText.textContent = "✅ Alertas do celular ativados. Você receberá avisos de contas vencendo hoje ou atrasadas.";
+          admText.textContent = "Alertas do celular ativados. Você receberá avisos de contas vencendo hoje ou atrasadas.";
         } else if (perm === "denied") {
-          admText.textContent = "⚠️ As notificações estão bloqueadas nas permissões do navegador/site. Libere no cadeado da barra de endereço.";
+          admText.textContent = "As notificações estão bloqueadas nas permissões do navegador/site. Libere no cadeado da barra de endereço.";
         } else {
           admText.textContent = "Ative as notificações para receber alertas de vencimentos na barra superior do celular.";
         }
@@ -2828,7 +3307,7 @@
         : "Nenhuma pendência urgente nos próximos 3 dias.";
 
       const sentNative = await sendSystemNotification("PagMemo • Teste de Alerta", summaryMsg);
-      showToast(sentNative ? `🔔 Notificação enviada: ${summaryMsg}` : `🔔 Alerta: ${summaryMsg}`);
+      showToast(sentNative ? `Notificação enviada: ${summaryMsg}` : `Alerta: ${summaryMsg}`);
     };
 
     function maybeSendDailyAutomaticNotification() {
@@ -2848,12 +3327,12 @@
 
     function renderBellCenterModal() {
       const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
-      document.getElementById("bellModalTitle").textContent = `🔔 Central de Notificações (${totalCount})`;
+      document.getElementById("bellModalTitle").textContent = `Central de Notificações (${totalCount})`;
       updateNotificationPermissionUI();
 
       const container = document.getElementById("bellSectionsContainer");
       if (totalCount === 0) {
-        container.innerHTML = `<div class="empty-state-box">🎉 Tudo em dia! Nenhum lançamento atrasado ou vencendo nos próximos 3 dias.</div>`;
+        container.innerHTML = `<div class="empty-state-box">Tudo em dia! Nenhum lançamento atrasado ou vencendo nos próximos 3 dias.</div>`;
         return;
       }
 
@@ -2873,7 +3352,7 @@
                 </div>
               </div>
               <div class="notif-item-actions">
-                <button type="button" class="btn-rec-action pay" onclick="quickPayFromBell('${eid}')">✓ Quitar</button>
+                <button type="button" class="btn-rec-action pay" onclick="quickPayFromBell('${eid}')">Quitar</button>
                 <button type="button" class="btn-rec-action" onclick="openRecordFromBell('${eid}')">Abrir</button>
               </div>
             </div>
@@ -2892,9 +3371,9 @@
       };
 
       container.innerHTML =
-        renderGroup(`🚨 Atrasados (${overdue.length})`, "overdue", overdue) +
-        renderGroup(`⏰ Vencem Hoje (${dueToday.length})`, "today", dueToday) +
-        renderGroup(`📅 Próximos 3 Dias (${upcoming3Days.length})`, "upcoming", upcoming3Days);
+        renderGroup(`Atrasados (${overdue.length})`, "overdue", overdue) +
+        renderGroup(`Vencem Hoje (${dueToday.length})`, "today", dueToday) +
+        renderGroup(`Próximos 3 Dias (${upcoming3Days.length})`, "upcoming", upcoming3Days);
     }
 
     window.openBellCenter = function () {
@@ -2928,7 +3407,7 @@
       localStorage.setItem("pagmemo_theme", t);
 
       const cycleBtn = document.getElementById("btnThemeCycle");
-      if (cycleBtn) cycleBtn.textContent = THEME_ICONS[t];
+      if (cycleBtn) cycleBtn.innerHTML = THEME_ICONS[t];
       const drawerLbl = document.getElementById("drawerThemeLabel");
       if (drawerLbl) drawerLbl.textContent = THEME_LABELS[t];
 
@@ -2973,11 +3452,13 @@
       currentView = view;
       document.getElementById("viewHome").classList.toggle("hidden", view !== "home");
       document.getElementById("viewMov").classList.toggle("hidden", view !== "mov");
+      document.getElementById("viewSummary").classList.toggle("hidden", view !== "summary");
       document.getElementById("viewAdm").classList.toggle("hidden", view !== "adm");
       document.getElementById("viewNew").classList.toggle("hidden", view !== "new");
       window.scrollTo({ top: 0, behavior: "instant" });
 
       if (view === "mov") renderRecords();
+      if (view === "summary") renderSummaryScreen();
       if (view === "adm") updateNotificationPermissionUI();
       if (!skipPush && view !== "home") {
         pushHistoryState({ view });
@@ -3235,6 +3716,7 @@
         renderBellCenterModal();
       }
       if (currentView === "mov") renderRecords();
+      if (currentView === "summary") renderSummaryScreen();
       maybeSendDailyAutomaticNotification();
     }
 
@@ -3297,13 +3779,14 @@
       const curMonth = getCurrentMonthISO();
       const monthRecs = allRecords.filter((r) => r.data.startsWith(curMonth));
 
-      let recTotal = 0, recCount = 0;
-      let payTotal = 0, payCount = 0, payPaid = 0;
+      let recTotal = 0, recPaid = 0, recCount = 0;
+      let payTotal = 0, payPaid = 0, payCount = 0;
 
       monthRecs.forEach((r) => {
         if (r.nature === "receber") {
           recTotal += r.valor;
           recCount++;
+          if (r.paid) recPaid += r.valor;
         } else {
           payTotal += r.valor;
           payCount++;
@@ -3311,10 +3794,10 @@
         }
       });
 
-      const balance = recTotal - payTotal;
-      document.getElementById("heroMonthBalance").textContent = formatBRL(balance);
+      const realizedBalance = recPaid - payPaid;
+      document.getElementById("heroMonthBalance").textContent = formatBRL(realizedBalance);
       document.getElementById("heroReceiveTotal").textContent = formatBRL(recTotal);
-      document.getElementById("heroReceiveCount").textContent = `${recCount} lançamento(s)`;
+      document.getElementById("heroReceiveCount").textContent = `${recCount} lançamento(s) • Rec.: ${formatBRL(recPaid)}`;
       document.getElementById("heroPayTotal").textContent = formatBRL(payTotal);
       document.getElementById("heroPayCount").textContent = `${payCount} lançamento(s)`;
 
@@ -3330,7 +3813,6 @@
       document.getElementById("shortcutMonthCount").textContent = `${monthRecs.length} no mês`;
       document.getElementById("shortcutAllCount").textContent = `${allRecords.length} total`;
 
-      // UNIFIED BELL ALERTS SYNC
       const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
 
       const bell = document.getElementById("bellAlertCount");
@@ -3342,11 +3824,11 @@
       const qText = document.getElementById("quickAlertText");
       const qBadge = document.getElementById("quickAlertBadge");
       if (totalCount > 0) {
-        qText.textContent = `🔔 ${overdue.length} atrasada(s) • ${dueToday.length} vence(m) hoje • ${upcoming3Days.length} próxima(s)`;
+        qText.textContent = `${overdue.length} atrasada(s) • ${dueToday.length} vence(m) hoje • ${upcoming3Days.length} próxima(s)`;
         qBadge.textContent = `${totalCount} alerta(s)`;
         qBadge.classList.toggle("has-due", overdue.length > 0 || dueToday.length > 0);
       } else {
-        qText.textContent = "✅ Nenhuma pendência atrasada ou vencendo nos próximos 3 dias";
+        qText.textContent = "Nenhuma pendência atrasada ou vencendo nos próximos 3 dias";
         qBadge.textContent = "Em dia";
         qBadge.classList.remove("has-due");
       }
@@ -3446,12 +3928,6 @@
         sel.value = current;
       }
     }
-
-    window.toggleSummaryDetails = function () {
-      summaryExpanded = !summaryExpanded;
-      document.getElementById("summaryColsBox").classList.toggle("hidden", !summaryExpanded);
-      document.getElementById("btnToggleSummary").textContent = summaryExpanded ? "Ver menos ▲" : "Ver mais ▼";
-    };
 
     window.toggleFiltersBody = function () {
       filtersExpanded = !filtersExpanded;
@@ -3592,31 +4068,6 @@
         return true;
       });
 
-      // Update Period Summary
-      let recSum = 0, recCnt = 0;
-      let paySum = 0, payCnt = 0, payPending = 0;
-
-      filtered.forEach((r) => {
-        if (r.nature === "receber") {
-          recSum += r.valor;
-          recCnt++;
-        } else {
-          paySum += r.valor;
-          payCnt++;
-          if (!r.paid) payPending += r.valor;
-        }
-      });
-
-      const bal = recSum - paySum;
-      document.getElementById("sumRecVal").textContent = formatBRL(recSum);
-      document.getElementById("sumRecSub").textContent = `${recCnt} reg.`;
-      document.getElementById("sumPayVal").textContent = formatBRL(paySum);
-      document.getElementById("sumPaySub").textContent = payPending > 0 ? `Falta: ${formatBRL(payPending)}` : "Tudo pago";
-      const balEl = document.getElementById("sumBalVal");
-      balEl.textContent = formatBRL(bal);
-      balEl.className = `sum-col-val ${bal >= 0 ? "pos" : "neg"}`;
-      document.getElementById("sumBalSub").textContent = `${filtered.length} reg.`;
-
       document.getElementById("filterCountPill").textContent =
         activeQuickFilter === "none" ? `Todos (${filtered.length})` : String(filtered.length);
 
@@ -3651,6 +4102,7 @@
               <div class="record-amount ${amtClass}">${sign} ${formatBRL(r.valor)}</div>
               <div class="record-actions">
                 <button type="button" class="btn-rec-action" onclick="openReceiptModal('${eid}')" title="Recibo" aria-label="Recibo">${ICON_SVG_RECEIPT}</button>
+                <button type="button" class="btn-rec-action" onclick="openGoogleCalendarEvent('${eid}')" title="Criar evento no Google Agenda" aria-label="Criar evento no Google Agenda">${ICON_SVG_CALENDAR}</button>
                 <button type="button" class="btn-rec-action" onclick="togglePaidStatus('${eid}')" title="${toggleLabel}" aria-label="${toggleLabel}">${toggleIcon}</button>
                 <button type="button" class="btn-rec-action" onclick="copyRecordToModal('${eid}')" title="Copiar" aria-label="Copiar">${ICON_SVG_COPY}</button>
                 <button type="button" class="btn-rec-action" onclick="openEditModal('${eid}')" title="Editar" aria-label="Editar">${ICON_SVG_EDIT}</button>
@@ -3660,6 +4112,300 @@
           </article>
         `;
       }).join("");
+    };
+
+    // ========================================================================
+    // GOOGLE CALENDAR EVENT CREATOR
+    // ========================================================================
+    window.openGoogleCalendarEvent = function (encId) {
+      const r = findRecordByEncodedId(encId);
+      if (!r) return;
+
+      const typeTag = r.nature === "receber" ? "A Receber" : "A Pagar";
+      const statusLabel = r.paid ? "Pago / Quitado" : "Pendente";
+      const eventTitle = `[${typeTag}] ${r.descricao} - ${formatBRL(r.valor)}`;
+
+      const [y, m, d] = normalizeDateISO(r.data).split("-").map(Number);
+      const startDt = new Date(y, m - 1, d);
+      const endDt = new Date(y, m - 1, d + 1);
+      const fmtCompact = (dt) =>
+        `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, "0")}${String(dt.getDate()).padStart(2, "0")}`;
+      const datesParam = `${fmtCompact(startDt)}/${fmtCompact(endDt)}`;
+
+      const detailLines = [
+        `Tipo: ${typeTag}`,
+        `Valor: ${formatBRL(r.valor)}`,
+        `Vencimento: ${formatDateBR(r.data, false)}`,
+        `Situação: ${statusLabel}`,
+        `Categoria: ${r.categoria || "Geral"}`,
+        `Conta / Forma: ${r.conta || "Não informado"}`
+      ];
+      if (r.observacao) {
+        detailLines.push(`Observação: ${r.observacao}`);
+      }
+      detailLines.push("", "Gerado pelo PagMemo");
+
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: eventTitle,
+        dates: datesParam,
+        details: detailLines.join("\n")
+      });
+
+      const calHost = "calendar.google.com";
+      const calUrl = `https://${calHost}/calendar/render?${params.toString()}`;
+      showToast("Abrindo Google Agenda...");
+      window.open(calUrl, "_blank", "noopener");
+    };
+
+    // ========================================================================
+    // DEDICATED RESUMO & GRÁFICOS SCREEN (REALIZED CASH + CHARTS)
+    // ========================================================================
+    function getOffsetMonthISO(baseMonthISO, deltaMonths) {
+      const [y, m] = baseMonthISO.split("-").map(Number);
+      const d = new Date(y, m - 1 + deltaMonths, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    window.setSummaryPeriod = function (mode) {
+      summaryPeriodMode = mode;
+      ["resChipMonth", "resChipPrevMonth", "resChipYear", "resChipAll"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("active");
+      });
+      const map = {
+        month: "resChipMonth",
+        prevMonth: "resChipPrevMonth",
+        year: "resChipYear",
+        all: "resChipAll"
+      };
+      if (map[mode]) document.getElementById(map[mode])?.classList.add("active");
+
+      const mInp = document.getElementById("summaryMonthInput");
+      if (mode === "month") mInp.value = getCurrentMonthISO();
+      else if (mode === "prevMonth") mInp.value = getOffsetMonthISO(getCurrentMonthISO(), -1);
+      else mInp.value = "";
+
+      renderSummaryScreen();
+    };
+
+    window.onSummaryMonthChange = function () {
+      const val = document.getElementById("summaryMonthInput").value;
+      ["resChipMonth", "resChipPrevMonth", "resChipYear", "resChipAll"].forEach((id) => {
+        document.getElementById(id)?.classList.remove("active");
+      });
+      summaryPeriodMode = val ? "customMonth" : "all";
+      if (!val) document.getElementById("resChipAll")?.classList.add("active");
+      renderSummaryScreen();
+    };
+
+    function drawSummaryTrendChart(monthlySeries) {
+      const canvas = document.getElementById("summaryTrendCanvas");
+      if (!canvas) return;
+      const box = canvas.parentElement;
+      const dpr = window.devicePixelRatio || 1;
+      const cssW = Math.max(280, box.clientWidth || 320);
+      const cssH = 210;
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      const isDark = document.body.classList.contains("theme-dark") || document.body.classList.contains("theme-grafite");
+      const gridColor = isDark ? "rgba(148,163,184,0.16)" : "rgba(100,116,139,0.14)";
+      const labelColor = isDark ? "#94a3b8" : "#64748b";
+
+      const padL = 12, padR = 12, padT = 22, padB = 28;
+      const plotW = cssW - padL - padR;
+      const plotH = cssH - padT - padB;
+
+      let maxVal = 100;
+      monthlySeries.forEach((m) => {
+        maxVal = Math.max(maxVal, m.paidRec, m.paidPay, Math.abs(m.net));
+      });
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH / 3) * i;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(cssW - padR, y);
+        ctx.stroke();
+      }
+
+      const n = monthlySeries.length;
+      const groupW = plotW / n;
+      const barW = Math.min(18, Math.max(8, groupW * 0.28));
+      const linePoints = [];
+
+      monthlySeries.forEach((item, idx) => {
+        const cx = padL + groupW * idx + groupW / 2;
+        const recH = (item.paidRec / maxVal) * plotH;
+        const payH = (item.paidPay / maxVal) * plotH;
+
+        ctx.fillStyle = "#10b981";
+        ctx.beginPath();
+        ctx.roundRect(cx - barW - 2, padT + plotH - recH, barW, recH, [4, 4, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.roundRect(cx + 2, padT + plotH - payH, barW, payH, [4, 4, 0, 0]);
+        ctx.fill();
+
+        const clampedNet = Math.max(0, item.net);
+        const netY = padT + plotH - (clampedNet / maxVal) * plotH;
+        linePoints.push({ x: cx, y: netY, net: item.net });
+
+        ctx.fillStyle = labelColor;
+        ctx.font = "700 10px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(item.shortLabel, cx, cssH - 9);
+      });
+
+      if (linePoints.length > 1) {
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        linePoints.forEach((pt, i) => {
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.stroke();
+
+        linePoints.forEach((pt) => {
+          ctx.fillStyle = pt.net >= 0 ? "#2563eb" : "#dc2626";
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    window.renderSummaryScreen = function () {
+      const curMonth = getCurrentMonthISO();
+      const selectedMonth = document.getElementById("summaryMonthInput").value || curMonth;
+      const curYear = curMonth.slice(0, 4);
+
+      const periodRecs = allRecords.filter((r) => {
+        if (summaryPeriodMode === "month" || summaryPeriodMode === "prevMonth" || summaryPeriodMode === "customMonth") {
+          return r.data.startsWith(selectedMonth);
+        }
+        if (summaryPeriodMode === "year") {
+          return r.data.startsWith(curYear);
+        }
+        return true;
+      });
+
+      let paidRec = 0, paidRecCnt = 0;
+      let paidPay = 0, paidPayCnt = 0;
+      let openRec = 0, openPay = 0;
+      const catPaidTotals = new Map();
+
+      periodRecs.forEach((r) => {
+        if (r.paid) {
+          if (r.nature === "receber") {
+            paidRec += r.valor;
+            paidRecCnt++;
+          } else {
+            paidPay += r.valor;
+            paidPayCnt++;
+            const cat = r.categoria || "Geral";
+            catPaidTotals.set(cat, (catPaidTotals.get(cat) || 0) + r.valor);
+          }
+        } else {
+          if (r.nature === "receber") openRec += r.valor;
+          else openPay += r.valor;
+        }
+      });
+
+      const realizedBal = paidRec - paidPay;
+      document.getElementById("summaryRealizedBal").textContent = formatBRL(realizedBal);
+      document.getElementById("summaryPaidRecVal").textContent = formatBRL(paidRec);
+      document.getElementById("summaryPaidRecSub").textContent = `${paidRecCnt} recebimento(s) efetuado(s)`;
+      document.getElementById("summaryPaidPayVal").textContent = formatBRL(paidPay);
+      document.getElementById("summaryPaidPaySub").textContent = `${paidPayCnt} pagamento(s) efetuado(s)`;
+      document.getElementById("summaryOpenRecVal").textContent = formatBRL(openRec);
+      document.getElementById("summaryOpenPayVal").textContent = formatBRL(openPay);
+
+      const compareTargetMonth = (summaryPeriodMode === "month" || summaryPeriodMode === "prevMonth" || summaryPeriodMode === "customMonth")
+        ? selectedMonth
+        : curMonth;
+      const prevM = getOffsetMonthISO(compareTargetMonth, -1);
+
+      let curMNet = 0, prevMNet = 0;
+      allRecords.forEach((r) => {
+        if (!r.paid) return;
+        const ym = r.data.slice(0, 7);
+        const signed = r.nature === "receber" ? r.valor : -r.valor;
+        if (ym === compareTargetMonth) curMNet += signed;
+        if (ym === prevM) prevMNet += signed;
+      });
+
+      const deltaPill = document.getElementById("summaryDeltaPill");
+      const diff = curMNet - prevMNet;
+      if (prevMNet === 0 && curMNet === 0) {
+        deltaPill.textContent = "Estável vs mês ant.";
+      } else if (prevMNet === 0) {
+        deltaPill.textContent = `${diff >= 0 ? "Alta" : "Queda"} ${formatBRL(Math.abs(diff))}`;
+      } else {
+        const pctDiff = ((diff / Math.abs(prevMNet)) * 100).toFixed(0);
+        deltaPill.textContent = `${diff >= 0 ? "+" : ""}${pctDiff}% vs mês ant.`;
+      }
+
+      const monthNames = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+      const series = [];
+      for (let i = -5; i <= 0; i++) {
+        const ym = getOffsetMonthISO(curMonth, i);
+        const [, mm] = ym.split("-");
+        let mRec = 0, mPay = 0;
+        allRecords.forEach((r) => {
+          if (!r.paid || !r.data.startsWith(ym)) return;
+          if (r.nature === "receber") mRec += r.valor;
+          else mPay += r.valor;
+        });
+        series.push({
+          ym,
+          shortLabel: monthNames[Number(mm) - 1],
+          paidRec: mRec,
+          paidPay: mPay,
+          net: mRec - mPay
+        });
+      }
+      drawSummaryTrendChart(series);
+
+      const catContainer = document.getElementById("summaryCategoryBars");
+      const sortedCats = Array.from(catPaidTotals.entries()).sort((a, b) => b[1] - a[1]);
+      if (!sortedCats.length) {
+        catContainer.innerHTML = `<div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:10px 0;">Nenhum pagamento efetuado neste período.</div>`;
+      } else {
+        catContainer.innerHTML = sortedCats.slice(0, 7).map(([cat, val]) => {
+          const pct = paidPay > 0 ? Math.round((val / paidPay) * 100) : 0;
+          return `
+            <div class="cat-bar-item">
+              <div class="cat-bar-top">
+                <span>${escapeHTML(cat)}</span>
+                <span>${formatBRL(val)} (${pct}%)</span>
+              </div>
+              <div class="cat-bar-track">
+                <div class="cat-bar-fill" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const commitPct = paidRec > 0 ? Math.round((paidPay / paidRec) * 100) : (paidPay > 0 ? 100 : 0);
+      const dailyAvg = paidPay / 30;
+      const totalItems = periodRecs.length;
+      const paidItems = paidRecCnt + paidPayCnt;
+      const paidRatio = totalItems > 0 ? Math.round((paidItems / totalItems) * 100) : 0;
+
+      document.getElementById("summaryCommitPct").textContent = `${commitPct}%`;
+      document.getElementById("summaryDailyAvg").textContent = formatBRL(dailyAvg);
+      document.getElementById("summaryPaidRatio").textContent = `${paidRatio}%`;
     };
 
     // ========================================================================
@@ -3969,7 +4715,7 @@
       ctx.font = "800 22px Inter, sans-serif";
       ctx.fillText(`PAGMEMO • ${isReceber ? "A RECEBER" : "A PAGAR"}`, 92, 100);
 
-      const statusText = rec.paid ? "✓ PAGO" : "⏳ PENDENTE";
+      const statusText = rec.paid ? "PAGO" : "PENDENTE";
       ctx.fillStyle = rec.paid ? accent : "#b45309";
       ctx.beginPath();
       ctx.roundRect(W - 280, 150, 212, 54, 16);
@@ -4179,7 +4925,11 @@
           document.getElementById("weatherTemp").textContent = `${temp}°C`;
           const isRain = code >= 51;
           const isClear = code === 0 || code === 1;
-          document.getElementById("weatherIcon").textContent = isRain ? "🌧️" : isClear ? "☀️" : "⛅";
+          document.getElementById("weatherIcon").innerHTML = isRain
+            ? '<svg class="line-svg lg" viewBox="0 0 24 24"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><line x1="16" y1="14" x2="16" y2="20"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="12" y1="16" x2="12" y2="22"/></svg>'
+            : isClear
+              ? '<svg class="line-svg lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+              : '<svg class="line-svg lg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>';
           document.getElementById("weatherDesc").textContent = isRain ? "Chuva na região" : isClear ? "Céu limpo" : "Parcialmente nublado";
         }
       } catch (_) {
@@ -4194,6 +4944,10 @@
     initWatermarkSettingsUI();
     updateNotificationPermissionUI();
     document.getElementById("filterMonth").value = getCurrentMonthISO();
+    document.getElementById("summaryMonthInput").value = getCurrentMonthISO();
+    window.addEventListener("resize", () => {
+      if (currentView === "summary") renderSummaryScreen();
+    });
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
