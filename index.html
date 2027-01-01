@@ -1222,13 +1222,13 @@
       top: calc(100% + 4px);
       left: 0;
       right: 0;
-      max-height: 190px;
+      max-height: 230px;
       overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 12px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
-      z-index: 70;
+      z-index: 60;
       display: flex;
       flex-direction: column;
       padding: 4px;
@@ -1236,16 +1236,26 @@
 
     .desc-dropdown-item {
       width: 100%;
+      min-height: 38px;
       text-align: left;
-      padding: 7px 9px;
+      padding: 9px 12px;
       border-radius: 8px;
+      border-bottom: 1px solid var(--border);
       background: transparent;
       color: var(--text);
-      font-size: 0.76rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+
+    .desc-dropdown-item:last-child {
+      border-bottom: none;
     }
 
     .desc-dropdown-item:hover {
@@ -2117,7 +2127,7 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v010120270004</span>
+          <span class="app-version-tag">v010120270005</span>
         </section>
 
         <!-- UNIFIED QUICK ALERT STRIP -->
@@ -2203,8 +2213,10 @@
               <div class="shortcut-icon">
                 <svg class="line-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </div>
-              <strong>Novidades (NEW) • v010120270004</strong>
+              <strong>Novidades (NEW) • v010120270005</strong>
             </div>
+            <p>Lista suspensa de descrição com leitura nítida sem cortes, agrupamento automático de parcelas repetidas e busca sem distinção de acentos.</p>
+          </div>
             <p>Filtro de descrição inteligente sem distinção de acentos/maiúsculas com seta de seleção rápida, lembretes 3d/1d/hoje e parcelamentos.</p>
           </div>
         </section>
@@ -2573,7 +2585,18 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 010120270004 • Busca sem acento/caixa e seleção rápida das descrições já cadastradas.</p>
+          <p>Versão 010120270005 • Lista suspensa de descrição aprimorada com espaçamento nítido e agrupamento de parcelas.</p>
+        </div>
+
+        <div class="changelog-item">
+          <div class="changelog-header">
+            <strong>Dropdown de Descrição Limpo e Agrupado</strong>
+            <span class="version-pill">010120270005</span>
+          </div>
+          <ul class="changelog-list">
+            <li><strong>Leitura sem Cortes:</strong> Itens da lista suspensa com altura confortável (<code>38px</code>), espaçamento adequado e divisor sutil.</li>
+            <li><strong>Sem Parcelas Duplicadas na Lista:</strong> Sufixos como <code>(parc 1/10)</code> ou <code>(1/12)</code> são agrupados em um único item base (ex.: <em>Banco Pan (Cart Crédito) (E)</em>), exibindo todas as parcelas ao selecionar.</li>
+          </ul>
         </div>
 
         <div class="changelog-item">
@@ -2861,7 +2884,7 @@
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    const APP_VERSION = "010120270004";
+    const APP_VERSION = "010120270005";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
@@ -3769,7 +3792,7 @@
       allRecords.forEach((r) => {
         const raw = String(r.descricao || "").trim();
         if (!raw) return;
-        const cleanTitle = raw.replace(/\s*\(\d+\/\d+\)\s*$/, "").trim() || raw;
+        const cleanTitle = raw.replace(/\s*\((?:parc\s*)?\d+\s*\/\s*\d+\)\s*$/i, "").trim() || raw;
         const norm = normalizeSearchText(cleanTitle);
         if (norm && !seen.has(norm)) {
           seen.set(norm, cleanTitle);
