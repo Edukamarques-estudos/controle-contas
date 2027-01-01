@@ -8,6 +8,54 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Dynamic Web App Manifest for Android WebAPK -->
+  <script>
+    (function setupWebAppManifest() {
+      try {
+        function buildIcon(size) {
+          const c = document.createElement("canvas");
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#2563eb";
+          ctx.beginPath();
+          ctx.roundRect(0, 0, size, size, size * 0.22);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = Math.max(4, Math.round(size * 0.055));
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          const s = size / 24;
+          ctx.strokeRect(5 * s, 11 * s, 14 * s, 10 * s);
+          ctx.beginPath();
+          ctx.arc(12 * s, 8 * s, 4 * s, Math.PI, 0);
+          ctx.stroke();
+          return c.toDataURL("image/png");
+        }
+        const baseUrl = window.location.href.split("?")[0].split("#")[0];
+        const manifestObj = {
+          name: "PagMemo • Controle Financeiro",
+          short_name: "PagMemo",
+          start_url: baseUrl,
+          scope: baseUrl.substring(0, baseUrl.lastIndexOf("/") + 1),
+          display: "standalone",
+          background_color: "#2563eb",
+          theme_color: "#2563eb",
+          icons: [
+            { src: buildIcon(192), sizes: "192x192", type: "image/png", purpose: "any maskable" },
+            { src: buildIcon(512), sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+    })();
+  </script>
+
   <style>
     :root {
       --bg: #f1f5f9;
@@ -127,12 +175,13 @@
     }
 
     button:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
     }
 
     button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
+      transform: none;
     }
 
     input, select, textarea {
@@ -142,7 +191,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
       width: 100%;
     }
@@ -152,29 +201,24 @@
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    .line-svg {
+    .line-icon {
       width: 18px;
       height: 18px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 1.9;
       stroke-linecap: round;
       stroke-linejoin: round;
-      pointer-events: none;
       flex-shrink: 0;
+      pointer-events: none;
     }
 
-    .line-svg.sm {
-      width: 15px;
-      height: 15px;
-    }
-
-    .line-svg.lg {
+    .line-icon.lg {
       width: 22px;
       height: 22px;
     }
 
-    /* Toast Notification */
+    /* Toast */
     #toastBox {
       position: fixed;
       bottom: 22px;
@@ -239,7 +283,6 @@
       height: 52px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -366,15 +409,41 @@
       background: var(--primary-hover);
     }
 
-    /* Full-Screen Views Isolation */
-    .full-view {
-      min-height: 100vh;
-      width: 100%;
-      background: var(--bg);
-      position: relative;
+    .btn-secondary {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    /* Home Header & Drawer */
+    /* Monochrome Outline Header Buttons */
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+    }
+
+    /* Home Header & Side Drawer */
     .home-header {
       position: sticky;
       top: 0;
@@ -400,24 +469,6 @@
       gap: 9px;
     }
 
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-2);
-    }
-
     .brand-title {
       display: flex;
       align-items: center;
@@ -431,19 +482,6 @@
       display: flex;
       align-items: center;
       gap: 7px;
-    }
-
-    .btn-install-pill {
-      padding: 7px 11px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary-text);
-      border: 1px solid rgba(37, 99, 235, 0.22);
-      font-size: 0.74rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
     .bell-badge {
@@ -464,7 +502,6 @@
       box-shadow: 0 2px 6px rgba(220, 38, 38, 0.35);
     }
 
-    /* Side Drawer */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -536,7 +573,7 @@
       color: var(--danger);
     }
 
-    /* Home Main Container */
+    /* Home Main */
     .home-main {
       max-width: 960px;
       margin: 0 auto;
@@ -684,9 +721,7 @@
     }
 
     .hero-box span {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: block;
       font-size: 0.72rem;
       color: var(--hero-muted);
       font-weight: 600;
@@ -747,7 +782,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     /* Shortcuts 2-col */
@@ -785,6 +820,7 @@
       height: 34px;
       border-radius: 10px;
       border: 1px solid var(--border);
+      background: transparent;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -810,7 +846,7 @@
       gap: 5px;
     }
 
-    /* Section Title & Market Indicators */
+    /* Market Indicators */
     .section-header-row {
       display: flex;
       align-items: center;
@@ -841,7 +877,7 @@
     .btn-mini-refresh {
       padding: 5px 10px;
       border-radius: 999px;
-      background: var(--surface);
+      background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
       font-size: 0.72rem;
@@ -909,7 +945,7 @@
       color: var(--muted);
     }
 
-    /* Weather Card (Bottom of Home) */
+    /* Weather Card at Bottom */
     .weather-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -928,15 +964,15 @@
       gap: 10px;
     }
 
-    .weather-icon {
+    .weather-icon-wrap {
       width: 38px;
       height: 38px;
       border-radius: 11px;
       border: 1px solid var(--border);
-      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
+      color: var(--text);
       flex-shrink: 0;
     }
 
@@ -959,7 +995,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Subpages Sticky Header (Thin-Line Icons Only) */
+    /* Subpage & Sticky Top Bars */
     .subpage-wrap {
       min-height: 100vh;
       max-width: 960px;
@@ -998,26 +1034,8 @@
     .nav-right-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-shrink: 0;
-    }
-
-    .btn-line-nav {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 10px;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .btn-line-nav:hover {
-      background: var(--surface-2);
     }
 
     .page-title-text {
@@ -1028,7 +1046,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Filters Card (3-Row Structured Layout) */
+    /* 3-Row Filters Box in Movimentações */
     .filters-box {
       width: 100%;
       background: var(--surface);
@@ -1063,17 +1081,65 @@
       color: var(--primary-text);
       font-size: 0.7rem;
       font-weight: 800;
-      cursor: pointer;
     }
 
-    .chip-btn {
-      padding: 5px 9px;
-      border-radius: 999px;
+    .filter-row-weeks {
+      display: grid;
+      grid-template-columns: auto repeat(5, minmax(0, 1fr));
+      align-items: center;
+      gap: 5px;
+    }
+
+    .filter-row-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding-right: 2px;
+      white-space: nowrap;
+    }
+
+    .week-num-btn {
+      padding: 6px 4px;
+      border-radius: 9px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .week-num-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .filter-row-quick {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(108px, 1.25fr);
+      gap: 5px;
+      align-items: center;
+    }
+
+    @media (max-width: 400px) {
+      .filter-row-quick {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .filter-row-quick input[type="month"] {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .chip-btn {
+      padding: 6px 6px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.73rem;
       font-weight: 700;
+      text-align: center;
       white-space: nowrap;
     }
 
@@ -1083,117 +1149,59 @@
       color: #ffffff;
     }
 
-    .filter-row-weeks {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .week-btns-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .week-btn {
-      width: 31px;
-      height: 29px;
-      padding: 0;
-      border-radius: 9px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.76rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .week-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .week-range-hint {
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .filter-row-date-chips {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-
-    .filter-row-date-chips input[type="month"] {
-      flex: 1;
-      min-width: 122px;
-      padding: 5px 8px;
+    .filter-row-quick input[type="month"] {
+      padding: 5px 7px;
       font-size: 0.74rem;
-      border-radius: 10px;
+      border-radius: 9px;
+      min-width: 0;
     }
 
-    .filters-grid {
+    .filters-row-3 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
     }
 
-    .filters-grid input,
-    .filters-grid select {
-      padding: 7px 9px;
-      font-size: 0.78rem;
-      border-radius: 10px;
-    }
-
-    .period-pair {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .period-field {
+    .date-labeled-box {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      min-width: 0;
     }
 
-    .period-field span {
-      font-size: 0.64rem;
+    .date-labeled-box span {
+      font-size: 0.65rem;
       font-weight: 700;
       color: var(--muted);
       padding-left: 2px;
     }
 
-    .filters-grid .full-span {
-      grid-column: 1 / -1;
+    .filters-row-3 input,
+    .filters-row-3 select {
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      border-radius: 9px;
     }
 
     .btn-clear-all {
-      grid-column: 1 / -1;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--danger-bg);
-      border: 1px solid rgba(220, 38, 38, 0.24);
+      padding: 7px 10px;
+      border-radius: 9px;
+      background: transparent;
+      border: 1px solid var(--border);
       color: var(--danger);
       font-size: 0.76rem;
       font-weight: 800;
-      text-align: center;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
     }
 
-    /* Records List */
+    .btn-clear-all:hover {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    /* Records List & Monochrome Outline Card Buttons */
     .records-container {
       padding: 12px 12px 96px;
       display: flex;
@@ -1282,7 +1290,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      padding-top: 4px;
+      padding-top: 6px;
       border-top: 1px dashed var(--border);
     }
 
@@ -1299,62 +1307,25 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
     }
 
-    /* Monochrome Thin-Line Icon-Only Action Buttons */
-    .btn-rec-action {
+    .btn-rec-icon {
       width: 34px;
       height: 34px;
-      padding: 0;
-      border-radius: 10px;
+      border-radius: 9px;
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      padding: 0;
     }
 
-    .btn-rec-action:hover {
+    .btn-rec-icon:hover {
       background: var(--surface-2);
       border-color: var(--muted);
-    }
-
-    .btn-rec-action svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      pointer-events: none;
-    }
-
-    .notif-item-actions .btn-rec-action,
-    .notif-btn-row .btn-rec-action {
-      width: auto;
-      height: auto;
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      font-size: 0.74rem;
-      font-weight: 700;
-      gap: 5px;
-    }
-
-    .notif-item-actions .btn-rec-action.pay {
-      background: var(--success-bg);
-      color: var(--success);
-      border-color: rgba(5, 150, 105, 0.2);
-    }
-
-    .notif-btn-row .btn-rec-action.receipt {
-      background: var(--primary-soft);
-      color: var(--primary-text);
-      border-color: rgba(37, 99, 235, 0.2);
     }
 
     .empty-state-box {
@@ -1367,7 +1338,6 @@
       font-size: 0.86rem;
     }
 
-    /* Floating Action Button */
     .fab-add {
       position: fixed;
       right: 18px;
@@ -1376,7 +1346,7 @@
       height: 52px;
       border-radius: 50%;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -1386,211 +1356,121 @@
     }
 
     /* Dedicated Resumo & Gráficos Screen */
-    .resumo-period-bar {
+    .subpage-body {
+      padding: 14px 14px 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .analytics-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 14px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 10px;
     }
 
-    .resumo-chips-row {
+    .analytics-card-head {
       display: flex;
       align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .resumo-chips-row input[type="month"] {
-      flex: 1;
-      min-width: 124px;
-      padding: 5px 8px;
-      font-size: 0.74rem;
-      border-radius: 10px;
+    .analytics-card-head h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
     }
 
-    .resumo-kpi-grid {
+    .trend-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .trend-pill.down {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .trend-pill.neutral {
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .kpi-grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 9px;
     }
 
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-
-    .kpi-card.highlight {
-      grid-column: 1 / -1;
-      background: var(--hero-bg);
-      color: var(--hero-text);
-      border: none;
-    }
-
-    .kpi-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .kpi-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-      color: var(--muted);
-    }
-
-    .kpi-card.highlight .kpi-label {
-      color: var(--hero-muted);
-    }
-
-    .kpi-val {
-      font-size: clamp(1rem, 3.8vw, 1.28rem);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .kpi-card.highlight .kpi-val {
-      font-size: clamp(1.35rem, 5vw, 1.75rem);
-    }
-
-    .kpi-val.rec { color: var(--success); }
-    .kpi-val.pay { color: var(--danger); }
-
-    .kpi-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .kpi-card.highlight .kpi-sub {
-      color: var(--hero-muted);
-    }
-
-    .delta-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      white-space: nowrap;
-    }
-
-    .forecast-strip {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .forecast-title {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .forecast-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .forecast-item {
+    .kpi-box {
       background: var(--surface-2);
-      border-radius: 10px;
-      padding: 7px 9px;
-      font-size: 0.74rem;
-    }
-
-    .forecast-item strong {
-      display: block;
-      font-size: 0.88rem;
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-
-    .chart-card {
-      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 13px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      border-radius: 13px;
+      padding: 11px;
     }
 
-    .chart-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .chart-header h3 {
-      font-size: 0.88rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chart-legend {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.68rem;
+    .kpi-box span {
+      display: block;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
-      flex-wrap: wrap;
     }
 
-    .legend-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-      margin-right: 4px;
+    .kpi-box strong {
+      display: block;
+      font-size: clamp(0.95rem, 3.8vw, 1.18rem);
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-box small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .chart-canvas-box {
       width: 100%;
-      height: 210px;
       position: relative;
+      height: 220px;
     }
 
-    #summaryTrendCanvas {
+    #cashflowChartCanvas {
       width: 100%;
       height: 100%;
       display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
     }
 
     .cat-bar-list {
@@ -1607,15 +1487,13 @@
 
     .cat-bar-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      gap: 8px;
     }
 
     .cat-bar-track {
-      height: 7px;
+      height: 8px;
       border-radius: 999px;
       background: var(--surface-2);
       overflow: hidden;
@@ -1625,45 +1503,9 @@
       height: 100%;
       border-radius: 999px;
       background: var(--primary);
-      transition: width 0.3s ease;
     }
 
-    .health-metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 7px;
-      text-align: center;
-    }
-
-    .health-box {
-      background: var(--surface-2);
-      border-radius: 11px;
-      padding: 8px 5px;
-    }
-
-    .health-box span {
-      display: block;
-      font-size: 0.64rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .health-box strong {
-      display: block;
-      font-size: 0.86rem;
-      font-weight: 800;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ADM & Novidades Content */
-    .subpage-body {
-      padding: 14px 14px 90px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    /* ADM & Novidades */
     .adm-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1678,9 +1520,6 @@
     .adm-card h3 {
       font-size: 0.94rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 7px;
     }
 
     .adm-card p {
@@ -1704,9 +1543,6 @@
       font-size: 0.8rem;
       font-weight: 700;
       text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 7px;
     }
 
     .theme-choice-btn.active {
@@ -1826,9 +1662,6 @@
     .modal-top h3 {
       font-size: 1.02rem;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 7px;
     }
 
     .modal-grid-2 {
@@ -1864,6 +1697,16 @@
       font-weight: 800;
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    .installment-preview-pill {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
     .select-wrapper {
@@ -1912,21 +1755,7 @@
       margin-top: 4px;
     }
 
-    .btn-secondary {
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    /* Notifications Bell Center Styles */
+    /* Bell Center */
     .notif-device-card {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -1972,6 +1801,19 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+    }
+
+    .btn-chip-outline {
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .notif-section-group {
@@ -2055,21 +1897,6 @@
       height: auto;
       display: block;
     }
-
-    /* Installment Generator Preview Pill */
-    .installment-preview-pill {
-      padding: 8px 11px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      border: 1px solid rgba(37, 99, 235, 0.22);
-      color: var(--primary-text);
-      font-size: 0.76rem;
-      font-weight: 700;
-      line-height: 1.35;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
   </style>
 </head>
 <body>
@@ -2080,7 +1907,7 @@
     <div class="login-card">
       <div class="login-hero">
         <div class="login-logo-badge">
-          <svg class="line-svg lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <svg class="line-icon lg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h1>PagMemo</h1>
         <p>Controle financeiro pessoal &amp; empresarial sincronizado</p>
@@ -2103,7 +1930,7 @@
               <div class="password-wrap">
                 <input type="password" id="authPass" placeholder="••••••••" required autocomplete="current-password" />
                 <button type="button" class="pwd-eye-btn" data-target="authPass" aria-label="Mostrar ou ocultar senha">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="line-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
             </div>
@@ -2113,7 +1940,7 @@
               <div class="password-wrap">
                 <input type="password" id="authPassConfirm" placeholder="••••••••" autocomplete="new-password" />
                 <button type="button" class="pwd-eye-btn" data-target="authPassConfirm" aria-label="Mostrar ou ocultar senha">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="line-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
             </div>
@@ -2127,7 +1954,7 @@
     </div>
   </section>
 
-  <!-- MAIN APP WRAPPER -->
+  <!-- MAIN APP SHELL -->
   <div id="appShell" class="hidden">
     <!-- SIDE DRAWER -->
     <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="closeDrawer()"></div>
@@ -2138,69 +1965,68 @@
           <span id="drawerUserRole">Conta Sincronizada</span>
         </div>
         <button type="button" class="drawer-item" onclick="navigateTo('home'); closeDrawer();">
-          <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Início (Dashboard)</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Início (Dashboard)
         </button>
         <button type="button" class="drawer-item" onclick="navigateTo('mov'); closeDrawer();">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          <span>Movimentações</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Movimentações
         </button>
         <button type="button" class="drawer-item" onclick="navigateTo('summary'); closeDrawer();">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span>Resumo &amp; Gráficos</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Resumo &amp; Gráficos
         </button>
         <button type="button" class="drawer-item" onclick="openBellCenter(); closeDrawer();">
-          <svg class="line-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span>Central de Notificações</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Central de Notificações
         </button>
         <button type="button" class="drawer-item" onclick="openNewModal(); closeDrawer();">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Novo Lançamento</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Novo Lançamento
         </button>
         <button type="button" class="drawer-item" onclick="navigateTo('adm'); closeDrawer();">
-          <svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>ADM &amp; Configurações</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          ADM &amp; Configurações
         </button>
         <button type="button" class="drawer-item" onclick="navigateTo('new'); closeDrawer();">
-          <svg class="line-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span>Novidades (NEW)</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Novidades (NEW)
         </button>
         <button type="button" class="drawer-item" onclick="cycleTheme()">
-          <svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-          <span>Tema: <span id="drawerThemeLabel">Claro</span></span>
+          <svg class="line-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          Tema: <span id="drawerThemeLabel">Claro</span>
         </button>
       </div>
       <div>
         <button type="button" class="drawer-item danger" onclick="handleLogout()">
-          <svg class="line-svg" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span>Sair da Conta</span>
+          <svg class="line-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sair da Conta
         </button>
       </div>
     </aside>
 
     <!-- HOME VIEW -->
-    <div id="viewHome" class="full-view">
+    <div id="viewHome">
       <header class="home-header">
         <div class="header-inner">
           <div class="brand-group">
             <button type="button" class="icon-btn" onclick="openDrawer()" aria-label="Menu">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+              <svg class="line-icon" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
             <div class="brand-title">
-              <svg class="line-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg class="line-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
               <span>PagMemo</span>
             </div>
           </div>
           <div class="header-actions">
-            <button type="button" class="btn-install-pill hidden" id="btnInstallPwa" onclick="triggerInstallPwa()">
-              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Instalar</span>
+            <button type="button" class="icon-btn hidden" id="btnInstallPwa" onclick="triggerInstallPwa()" title="Instalar Aplicativo">
+              <svg class="line-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             </button>
             <button type="button" class="icon-btn" id="btnThemeCycle" onclick="cycleTheme()" title="Alternar tema">
-              <svg class="line-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              <svg class="line-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
             </button>
             <button type="button" class="icon-btn" id="btnBellHeader" onclick="openBellCenter()" title="Central de Notificações">
-              <svg class="line-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <svg class="line-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
               <span class="bell-badge hidden" id="bellAlertCount">0</span>
             </button>
           </div>
@@ -2213,13 +2039,13 @@
             <h2 id="greetingTitle">Olá!</h2>
             <div class="sync-pill" id="syncStatusPill">● Conectando ao banco de dados...</div>
           </div>
-          <span class="app-version-tag">v010120270002</span>
+          <span class="app-version-tag">v010120270003</span>
         </section>
 
         <!-- UNIFIED QUICK ALERT STRIP -->
         <div class="quick-alert-strip" onclick="openBellCenter()">
           <div class="quick-alert-left">
-            <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <svg class="line-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span id="quickAlertText">Verificando vencimentos próximos...</span>
           </div>
           <span class="quick-alert-badge" id="quickAlertBadge">0 alertas</span>
@@ -2229,7 +2055,7 @@
         <section class="hero-card">
           <div class="hero-top">
             <div>
-              <div class="hero-label">Saldo Realizado do Mês (Efetuado)</div>
+              <div class="hero-label">Saldo Efetivado do Mês (Pago)</div>
               <div class="hero-balance" id="heroMonthBalance">R$ 0,00</div>
             </div>
             <span class="hero-month-pill" id="heroMonthLabel">Mês Atual</span>
@@ -2237,18 +2063,12 @@
 
           <div class="hero-grid">
             <div class="hero-box" onclick="openFilteredMov('receber')">
-              <span>
-                <span>A Receber</span>
-                <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-              </span>
+              <span>A Receber ↗</span>
               <strong id="heroReceiveTotal">R$ 0,00</strong>
               <small id="heroReceiveCount">0 lançamento(s)</small>
             </div>
             <div class="hero-box" onclick="openFilteredMov('pagar')">
-              <span>
-                <span>A Pagar</span>
-                <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="7" y1="7" x2="17" y2="17"/><polyline points="17 7 17 17 7 17"/></svg>
-              </span>
+              <span>A Pagar ↘</span>
               <strong id="heroPayTotal">R$ 0,00</strong>
               <small id="heroPayCount">0 lançamento(s)</small>
             </div>
@@ -2265,8 +2085,8 @@
           </div>
 
           <button type="button" class="btn-hero-cta" onclick="openNewModal()">
-            <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>Novo Lançamento</span>
+            <svg class="line-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Novo Lançamento
           </button>
         </section>
 
@@ -2275,11 +2095,11 @@
           <div class="shortcut-card" onclick="navigateTo('mov')">
             <div class="shortcut-head">
               <div class="shortcut-icon">
-                <svg class="line-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <svg class="line-icon" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
               </div>
               <strong>Movimentações</strong>
             </div>
-            <p>Contas a pagar, receber, semanas do mês, cópia rápida e recibo.</p>
+            <p>Contas a pagar, receber, filtro por semanas, agenda e recibo.</p>
             <div class="shortcut-pill-row">
               <span class="app-version-tag" id="shortcutMonthCount">0 no mês</span>
               <span class="app-version-tag" id="shortcutAllCount">0 total</span>
@@ -2289,15 +2109,25 @@
           <div class="shortcut-card" onclick="navigateTo('summary')">
             <div class="shortcut-head">
               <div class="shortcut-icon">
-                <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
               </div>
               <strong>Resumo &amp; Gráficos</strong>
             </div>
-            <p>Caixa efetivado, evolução mensal de altas/quedas e categorias.</p>
+            <p>Evolução mensal, altas, quedas, caixa realizado e categorias.</p>
             <div class="shortcut-pill-row">
               <span class="app-version-tag">Caixa Real</span>
               <span class="app-version-tag">Gráficos</span>
             </div>
+          </div>
+
+          <div class="shortcut-card" style="grid-column: 1 / -1;" onclick="navigateTo('new')">
+            <div class="shortcut-head">
+              <div class="shortcut-icon">
+                <svg class="line-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <strong>Novidades (NEW) • v010120270003</strong>
+            </div>
+            <p>Lembretes automáticos 3 dias antes, 1 dia antes e no dia do vencimento, parcelamentos, Google Agenda e Resumo com gráficos.</p>
           </div>
         </section>
 
@@ -2305,8 +2135,8 @@
         <div class="section-header-row">
           <div class="section-title"><span class="live-dot"></span> INDICADORES EM TEMPO REAL</div>
           <button type="button" class="btn-mini-refresh" onclick="fetchMarketIndicators(true)">
-            <svg class="line-svg sm" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            <span>Atualizar</span>
+            <svg class="line-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            Atualizar
           </button>
         </div>
 
@@ -2360,8 +2190,8 @@
         <!-- LOCAL WEATHER AT BOTTOM -->
         <section class="weather-card">
           <div class="weather-left">
-            <div class="weather-icon" id="weatherIcon">
-              <svg class="line-svg lg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <div class="weather-icon-wrap" id="weatherIconWrap">
+              <svg class="line-icon lg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             </div>
             <div class="weather-info">
               <strong id="weatherCity">Tatuí - SP</strong>
@@ -2374,93 +2204,84 @@
     </div>
 
     <!-- MOVIMENTAÇÕES VIEW -->
-    <div id="viewMov" class="subpage-wrap full-view hidden">
+    <div id="viewMov" class="subpage-wrap hidden">
       <header class="frozen-header" id="movFrozenHeader">
-        <!-- Row 1: Thin-Line Icon Navigation Only -->
         <div class="nav-bar-row">
           <div class="nav-left-group">
-            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <button type="button" class="icon-btn" onclick="goBackNavigation()" aria-label="Voltar" title="Voltar">
+              <svg class="line-icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
             </button>
-            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
-              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <button type="button" class="icon-btn" onclick="navigateTo('home')" aria-label="Início" title="Início">
+              <svg class="line-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </button>
             <span class="page-title-text">Movimentações</span>
           </div>
           <div class="nav-right-group">
-            <button type="button" class="btn-line-nav" onclick="navigateTo('summary')" title="Resumo e Gráficos" aria-label="Resumo e Gráficos">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <button type="button" class="icon-btn" onclick="navigateTo('summary')" aria-label="Resumo e Gráficos" title="Resumo e Gráficos">
+              <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             </button>
-            <button type="button" class="btn-line-nav" onclick="openNewModal()" title="Novo lançamento" aria-label="Novo lançamento">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <button type="button" class="icon-btn" onclick="openNewModal()" aria-label="Novo Lançamento" title="Novo Lançamento">
+              <svg class="line-icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </button>
           </div>
         </div>
 
-        <!-- Row 2: 3-Row Collapsible Filters (No Histórico, No Summary Box) -->
+        <!-- 3-ROW FILTERS BOX -->
         <div class="filters-box">
           <div class="filters-head">
             <div class="filters-title-group">
-              <svg class="line-svg sm" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              <svg class="line-icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
               <span>Filtros</span>
               <span class="filter-count-pill" id="filterCountPill">0</span>
-              <span class="filter-count-pill hidden" id="activeNatureBadge" onclick="clearNatureFilter()" title="Toque para mostrar Pagar e Receber"></span>
             </div>
-            <button type="button" class="chip-btn" id="btnToggleFilters" onclick="toggleFiltersBody()">Ocultar ▴</button>
+            <button type="button" class="icon-btn" style="width:30px;height:30px;border-radius:8px;" id="btnToggleFilters" onclick="toggleFiltersBody()" title="Ocultar ou mostrar filtros">
+              <svg class="line-icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
           </div>
 
-          <div id="filtersCollapsibleArea" style="display:flex;flex-direction:column;gap:7px;">
-            <!-- Linha 1: Semanas do mês (1 2 3 4 5) -->
+          <div id="filtersCollapsibleWrap" style="display:flex;flex-direction:column;gap:7px;">
+            <!-- Row 1: Semanas 1..5 do mês -->
             <div class="filter-row-weeks">
-              <div class="week-btns-group">
-                <span style="font-size:0.7rem;font-weight:800;color:var(--muted);">Sem.:</span>
-                <button type="button" class="week-btn" id="weekBtn1" onclick="toggleWeekFilter(1)">1</button>
-                <button type="button" class="week-btn" id="weekBtn2" onclick="toggleWeekFilter(2)">2</button>
-                <button type="button" class="week-btn" id="weekBtn3" onclick="toggleWeekFilter(3)">3</button>
-                <button type="button" class="week-btn" id="weekBtn4" onclick="toggleWeekFilter(4)">4</button>
-                <button type="button" class="week-btn" id="weekBtn5" onclick="toggleWeekFilter(5)">5</button>
-              </div>
-              <span class="week-range-hint" id="weekRangeHint">Semanas do mês</span>
+              <span class="filter-row-label">Sem.:</span>
+              <button type="button" class="week-num-btn" id="weekBtn1" onclick="selectMonthWeek(1)">1</button>
+              <button type="button" class="week-num-btn" id="weekBtn2" onclick="selectMonthWeek(2)">2</button>
+              <button type="button" class="week-num-btn" id="weekBtn3" onclick="selectMonthWeek(3)">3</button>
+              <button type="button" class="week-num-btn" id="weekBtn4" onclick="selectMonthWeek(4)">4</button>
+              <button type="button" class="week-num-btn" id="weekBtn5" onclick="selectMonthWeek(5)">5</button>
             </div>
 
-            <!-- Linha 2: Ontem, Hoje, Amanhã, Mês -->
-            <div class="filter-row-date-chips">
+            <!-- Row 2: Ontem, Hoje, Amanhã, Mês + Seletor de Mês -->
+            <div class="filter-row-quick">
               <button type="button" class="chip-btn" id="chipYesterday" onclick="applyQuickFilter('yesterday')">Ontem</button>
               <button type="button" class="chip-btn" id="chipToday" onclick="applyQuickFilter('today')">Hoje</button>
               <button type="button" class="chip-btn" id="chipTomorrow" onclick="applyQuickFilter('tomorrow')">Amanhã</button>
               <button type="button" class="chip-btn active" id="chipMonth" onclick="applyQuickFilter('month')">Mês</button>
-              <input type="month" id="filterMonth" onchange="onMonthInputChange()" aria-label="Selecionar mês" />
+              <input type="month" id="filterMonth" onchange="onMonthInputChange()" title="Selecionar Mês" />
             </div>
 
-            <!-- Linha 3: Período (Início/Fim), Situação, Categoria, Descrição e Limpar Filtros -->
-            <div class="filters-grid" id="filtersGridBody">
-              <div class="period-pair">
-                <label class="period-field">
-                  <span>Período • Início</span>
-                  <input type="date" id="filterDateStart" onchange="onPeriodDateChange()" />
-                </label>
-                <label class="period-field">
-                  <span>Período • Fim</span>
-                  <input type="date" id="filterDateEnd" onchange="onPeriodDateChange()" />
-                </label>
+            <!-- Row 3: Período (Início/Fim), Situação, Categoria, Descrição e Limpar Filtros -->
+            <div class="filters-row-3">
+              <div class="date-labeled-box">
+                <span>Período • Início</span>
+                <input type="date" id="filterStartDate" onchange="onPeriodDateChange()" />
               </div>
-
+              <div class="date-labeled-box">
+                <span>Período • Fim</span>
+                <input type="date" id="filterEndDate" onchange="onPeriodDateChange()" />
+              </div>
               <select id="filterStatus" onchange="renderRecords()">
-                <option value="all">Todas situações</option>
+                <option value="all">Situação: Todas</option>
                 <option value="pending">Pendentes</option>
                 <option value="overdue">Atrasados</option>
                 <option value="paid">Pagos / Quitados</option>
               </select>
-
               <select id="filterCategory" onchange="renderRecords()">
-                <option value="all">Todas categorias</option>
+                <option value="all">Categoria: Todas</option>
               </select>
-
-              <input type="text" id="filterSearch" class="full-span" placeholder="Descrição, categoria ou observação..." oninput="renderRecords()" />
-
-              <button type="button" class="btn-clear-all" id="btnClearAllFilters" onclick="resetFilters()">
-                <svg class="line-svg sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                <span>Limpar Filtros</span>
+              <input type="text" id="filterSearch" placeholder="Descrição..." oninput="renderRecords()" />
+              <button type="button" class="btn-clear-all" onclick="resetFilters()">
+                <svg class="line-icon" style="width:14px;height:14px;" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                Limpar Filtros
               </button>
             </div>
           </div>
@@ -2470,137 +2291,96 @@
       <main class="records-container" id="recordsListContainer"></main>
 
       <button type="button" class="fab-add" onclick="openNewModal()" title="Novo lançamento" aria-label="Novo lançamento">
-        <svg class="line-svg lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <svg class="line-icon lg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
 
-    <!-- RESUMO & GRÁFICOS VIEW (DEDICATED ANALYTICS SCREEN) -->
-    <div id="viewSummary" class="subpage-wrap full-view hidden">
+    <!-- DEDICATED RESUMO & GRÁFICOS VIEW -->
+    <div id="viewSummary" class="subpage-wrap hidden">
       <header class="frozen-header">
         <div class="nav-bar-row">
           <div class="nav-left-group">
-            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <button type="button" class="icon-btn" onclick="goBackNavigation()" aria-label="Voltar" title="Voltar">
+              <svg class="line-icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
             </button>
-            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
-              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <button type="button" class="icon-btn" onclick="navigateTo('home')" aria-label="Início" title="Início">
+              <svg class="line-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </button>
             <span class="page-title-text">Resumo &amp; Gráficos</span>
           </div>
           <div class="nav-right-group">
-            <button type="button" class="btn-line-nav" onclick="navigateTo('mov')" title="Movimentações" aria-label="Movimentações">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-            </button>
+            <select id="summaryPeriodSelect" onchange="renderSummaryScreen()" style="padding:6px 10px;font-size:0.78rem;border-radius:10px;width:auto;">
+              <option value="currentMonth">Mês atual</option>
+              <option value="prevMonth">Mês anterior</option>
+              <option value="currentYear">Ano atual</option>
+              <option value="allTime">Todo o histórico</option>
+            </select>
           </div>
         </div>
       </header>
 
       <div class="subpage-body">
-        <div class="resumo-period-bar">
-          <div class="resumo-chips-row">
-            <button type="button" class="chip-btn active" id="resChipMonth" onclick="setSummaryPeriod('month')">Mês Atual</button>
-            <button type="button" class="chip-btn" id="resChipPrevMonth" onclick="setSummaryPeriod('prevMonth')">Mês Anterior</button>
-            <button type="button" class="chip-btn" id="resChipYear" onclick="setSummaryPeriod('year')">Ano</button>
-            <button type="button" class="chip-btn" id="resChipAll" onclick="setSummaryPeriod('all')">Tudo</button>
+        <!-- Realized Cash Flow Card -->
+        <div class="analytics-card">
+          <div class="analytics-card-head">
+            <h3>Saldo Realizado (Caixa Efetivo)</h3>
+            <span class="trend-pill neutral" id="summaryMomBadge">0% vs mês ant.</span>
           </div>
-          <div class="resumo-chips-row">
-            <span style="font-size:0.72rem;font-weight:700;color:var(--muted);">Mês específico:</span>
-            <input type="month" id="summaryMonthInput" onchange="onSummaryMonthChange()" />
-          </div>
-        </div>
+          <div style="font-size:1.65rem;font-weight:800;font-variant-numeric:tabular-nums;" id="summaryRealizedBalance">R$ 0,00</div>
+          <p style="font-size:0.74rem;color:var(--muted);">Calculado exclusivamente com lançamentos marcados como <strong>Pago / Efetuado</strong>.</p>
 
-        <div class="resumo-kpi-grid">
-          <div class="kpi-card highlight">
-            <div class="kpi-head">
-              <span class="kpi-label">Saldo Realizado (Somente Efetuados)</span>
-              <span class="delta-pill" id="summaryDeltaPill">-- vs mês ant.</span>
+          <div class="kpi-grid-2">
+            <div class="kpi-box">
+              <span>Entradas Recebidas (+)</span>
+              <strong style="color:var(--success);" id="summaryRealizedRec">R$ 0,00</strong>
+              <small id="summaryPendingRec">Em aberto: R$ 0,00</small>
             </div>
-            <div class="kpi-val" id="summaryRealizedBal">R$ 0,00</div>
-            <div class="kpi-sub">Soma e subtrai apenas lançamentos marcados como pagos ou recebidos</div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Entradas Recebidas</span>
-              <svg class="line-svg sm" style="color:var(--success);" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            </div>
-            <div class="kpi-val rec" id="summaryPaidRecVal">R$ 0,00</div>
-            <div class="kpi-sub" id="summaryPaidRecSub">0 recebimento(s) efetuado(s)</div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-head">
-              <span class="kpi-label">Saídas Pagas</span>
-              <svg class="line-svg sm" style="color:var(--danger);" viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
-            </div>
-            <div class="kpi-val pay" id="summaryPaidPayVal">R$ 0,00</div>
-            <div class="kpi-sub" id="summaryPaidPaySub">0 pagamento(s) efetuado(s)</div>
-          </div>
-        </div>
-
-        <div class="forecast-strip">
-          <div class="forecast-title">
-            <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Em Aberto no Período (Não somado ao caixa acima)</span>
-          </div>
-          <div class="forecast-cols">
-            <div class="forecast-item">
-              <span style="color:var(--muted);font-weight:700;">A Receber (Pendente)</span>
-              <strong style="color:var(--primary);" id="summaryOpenRecVal">R$ 0,00</strong>
-            </div>
-            <div class="forecast-item">
-              <span style="color:var(--muted);font-weight:700;">A Pagar (Pendente)</span>
-              <strong style="color:var(--warning);" id="summaryOpenPayVal">R$ 0,00</strong>
+            <div class="kpi-box">
+              <span>Saídas Pagas (-)</span>
+              <strong style="color:var(--danger);" id="summaryRealizedPay">R$ 0,00</strong>
+              <small id="summaryPendingPay">Em aberto: R$ 0,00</small>
             </div>
           </div>
         </div>
 
-        <div class="chart-card">
-          <div class="chart-header">
-            <h3>
-              <svg class="line-svg sm" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              <span>Evolução Mensal (Altas e Quedas)</span>
-            </h3>
+        <!-- 6-Month Evolution Chart -->
+        <div class="analytics-card">
+          <div class="analytics-card-head">
+            <h3>Evolução dos Últimos 6 Meses (Pagos)</h3>
           </div>
           <div class="chart-legend">
-            <span><i class="legend-dot" style="background:#10b981;"></i>Recebido</span>
-            <span><i class="legend-dot" style="background:#ef4444;"></i>Pago</span>
-            <span><i class="legend-dot" style="background:#2563eb;"></i>Saldo Realizado</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Recebido</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Pago</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#2563eb;border-radius:50%;"></span> Saldo Realizado</span>
           </div>
           <div class="chart-canvas-box">
-            <canvas id="summaryTrendCanvas"></canvas>
+            <canvas id="cashflowChartCanvas"></canvas>
           </div>
         </div>
 
-        <div class="chart-card">
-          <div class="chart-header">
-            <h3>
-              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-              <span>Saídas Efetuadas por Categoria</span>
-            </h3>
+        <!-- Paid Expenses by Category -->
+        <div class="analytics-card">
+          <div class="analytics-card-head">
+            <h3>Saídas Efetuadas por Categoria</h3>
           </div>
           <div class="cat-bar-list" id="summaryCategoryBars"></div>
         </div>
 
-        <div class="chart-card">
-          <div class="chart-header">
-            <h3>
-              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span>Indicadores de Efetivação</span>
-            </h3>
+        <!-- Efficiency & Commitment Metrics -->
+        <div class="analytics-card">
+          <div class="analytics-card-head">
+            <h3>Indicadores de Execução</h3>
           </div>
-          <div class="health-metrics-grid">
-            <div class="health-box">
-              <span>Comprometido</span>
-              <strong id="summaryCommitPct">0%</strong>
+          <div class="kpi-grid-2">
+            <div class="kpi-box">
+              <span>Taxa de Quitação (Saídas)</span>
+              <strong id="summaryPayExecutionRate">0%</strong>
+              <small id="summaryPayExecutionSub">0 de 0 pagas</small>
             </div>
-            <div class="health-box">
-              <span>Média / Dia Pago</span>
-              <strong id="summaryDailyAvg">R$ 0,00</strong>
-            </div>
-            <div class="health-box">
-              <span>Taxa Quitação</span>
-              <strong id="summaryPaidRatio">0%</strong>
+            <div class="kpi-box">
+              <span>Comprometimento da Renda</span>
+              <strong id="summaryCommitmentRate">0%</strong>
+              <small>Saídas pagas / Entradas</small>
             </div>
           </div>
         </div>
@@ -2608,15 +2388,15 @@
     </div>
 
     <!-- ADM VIEW -->
-    <div id="viewAdm" class="subpage-wrap full-view hidden">
+    <div id="viewAdm" class="subpage-wrap hidden">
       <header class="frozen-header">
         <div class="nav-bar-row">
           <div class="nav-left-group">
-            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <button type="button" class="icon-btn" onclick="goBackNavigation()" aria-label="Voltar" title="Voltar">
+              <svg class="line-icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
             </button>
-            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
-              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <button type="button" class="icon-btn" onclick="navigateTo('home')" aria-label="Início" title="Início">
+              <svg class="line-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </button>
             <span class="page-title-text">ADM &amp; Configurações</span>
           </div>
@@ -2625,53 +2405,29 @@
 
       <div class="subpage-body">
         <div class="adm-card">
-          <h3>
-            <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <span>Aparência &amp; Temas</span>
-          </h3>
+          <h3>Aparência &amp; Temas</h3>
           <p>Escolha o tema visual do PagMemo:</p>
           <div class="theme-selector-grid">
-            <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">
-              <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/></svg>
-              <span>Claro</span>
-            </button>
-            <button type="button" class="theme-choice-btn" id="themeBtn-dark" onclick="setTheme('dark')">
-              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              <span>Escuro</span>
-            </button>
-            <button type="button" class="theme-choice-btn" id="themeBtn-grafite" onclick="setTheme('grafite')">
-              <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg>
-              <span>Grafite</span>
-            </button>
-            <button type="button" class="theme-choice-btn" id="themeBtn-saas" onclick="setTheme('saas')">
-              <svg class="line-svg sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-              <span>SaaS Claro</span>
-            </button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-light" onclick="setTheme('light')">Claro</button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-dark" onclick="setTheme('dark')">Escuro</button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-grafite" onclick="setTheme('grafite')">Grafite</button>
+            <button type="button" class="theme-choice-btn" id="themeBtn-saas" onclick="setTheme('saas')">SaaS Claro</button>
           </div>
         </div>
 
         <div class="adm-card">
-          <h3>
-            <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span>Notificações e Alertas</span>
-          </h3>
-          <p id="admNotifStatusText">Configure os alertas de vencimento na barra de notificações do aparelho e o toque sonoro.</p>
+          <h3>Lembretes de Vencimento (3d, 1d e Hoje)</h3>
+          <p id="admNotifStatusText">Receba notificações no celular 3 dias antes, 1 dia antes e no dia do vencimento de cada lançamento em aberto.</p>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="btn-primary" onclick="requestDeviceNotificationPermission()">
-              <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-              <span>Ativar no Celular</span>
-            </button>
-            <button type="button" class="btn-secondary" onclick="triggerTestNotification()">Testar Alerta</button>
+            <button type="button" class="btn-primary" onclick="requestDeviceNotificationPermission()">Ativar no Celular</button>
+            <button type="button" class="btn-secondary" onclick="triggerTestNotification()">Testar Lembretes</button>
             <button type="button" class="btn-secondary" id="btnAdmToggleSound" onclick="toggleNotificationSound()">Som: Ativado</button>
-            <button type="button" class="btn-secondary" onclick="openBellCenter()">Abrir Sino</button>
+            <button type="button" class="btn-secondary" onclick="openBellCenter()">Central do Sino</button>
           </div>
         </div>
 
         <div class="adm-card">
-          <h3>
-            <svg class="line-svg sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            <span>Marca d'água do Comprovante</span>
-          </h3>
+          <h3>Marca d'água do Comprovante</h3>
           <p>Personalize a imagem suave no comprovante estilo cédula (padrão: ./pantera.jpg).</p>
           <input type="file" id="wmFileInput" accept="image/*" onchange="handleWatermarkUpload(event)" />
           <div class="field-group">
@@ -2687,35 +2443,29 @@
         </div>
 
         <div class="adm-card">
-          <h3>
-            <svg class="line-svg sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span>Segurança da Conta</span>
-          </h3>
+          <h3>Segurança da Conta</h3>
           <p>Altere a senha de acesso do seu login atual no PagMemo.</p>
           <button type="button" class="btn-primary" onclick="openChangePassModal()">Mudar Senha</button>
         </div>
 
         <div class="adm-card">
-          <h3>
-            <svg class="line-svg sm" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            <span>Diagnóstico do Banco de Dados</span>
-          </h3>
+          <h3>Diagnóstico do Banco de Dados</h3>
           <p id="dbDiagText">Sincronizando nós do Realtime Database...</p>
           <button type="button" class="btn-secondary" onclick="reloadAllFromFirebase()">Forçar Ressincronização</button>
         </div>
       </div>
     </div>
 
-    <!-- NOVIDADES VIEW (ISOLATED FULL SCREEN WITH FROZEN HEADER) -->
-    <div id="viewNew" class="subpage-wrap full-view hidden">
+    <!-- NOVIDADES VIEW (100% ISOLATED FULL PAGE) -->
+    <div id="viewNew" class="subpage-wrap hidden">
       <header class="frozen-header">
         <div class="nav-bar-row">
           <div class="nav-left-group">
-            <button type="button" class="btn-line-nav" onclick="goBackNavigation()" title="Voltar" aria-label="Voltar">
-              <svg class="line-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <button type="button" class="icon-btn" onclick="goBackNavigation()" aria-label="Voltar" title="Voltar">
+              <svg class="line-icon" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
             </button>
-            <button type="button" class="btn-line-nav" onclick="navigateTo('home')" title="Início" aria-label="Início">
-              <svg class="line-svg" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <button type="button" class="icon-btn" onclick="navigateTo('home')" aria-label="Início" title="Início">
+              <svg class="line-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </button>
             <span class="page-title-text">Novidades</span>
           </div>
@@ -2725,29 +2475,28 @@
       <div class="subpage-body">
         <div class="new-hero">
           <h2>PagMemo • Novidades</h2>
-          <p>Versão 010120270002 • Lançamentos parcelados automáticos (1x a 60x) com divisão exata em centavos.</p>
+          <p>Versão 010120270003 • Lembretes de vencimento por notificação (3 dias antes, 1 dia antes e no dia).</p>
         </div>
 
         <div class="changelog-item">
           <div class="changelog-header">
-            <strong>Gerador de Lançamentos Parcelados</strong>
-            <span class="version-pill">010120270002</span>
+            <strong>Lembretes Automáticos (3d, 1d e Hoje)</strong>
+            <span class="version-pill">010120270003</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Parcelamento Automático (1x a 60x):</strong> Escolha a quantidade de parcelas ao criar ou copiar um lançamento, definindo se o valor digitado é o <em>Valor de cada parcela</em> ou o <em>Valor total a dividir</em>.</li>
-            <li><strong>Prévia Instantânea &amp; Divisão Exata:</strong> Exibe quantos lançamentos serão gerados e o valor exato de cada um antes de salvar, ajustando diferenças de centavos na última parcela.</li>
-            <li><strong>Numeração &amp; Datas Mensais:</strong> Cria todas as parcelas de uma só vez no banco já numeradas (ex.: <em>Descrição (1/12)</em>) avançando mês a mês no mesmo dia de vencimento.</li>
+            <li><strong>Notificações nos 3 Marcos Exatos:</strong> Dispara alertas nativos no Android WebAPK <strong>3 dias antes</strong>, <strong>1 dia antes (amanhã)</strong> e <strong>no dia do vencimento (hoje)</strong> para lançamentos em aberto.</li>
+            <li><strong>Sem Repetição Indevida:</strong> Controla cada alerta enviado por lançamento e marco, mantendo a Central do Sino organizada por urgência.</li>
           </ul>
         </div>
 
         <div class="changelog-item">
           <div class="changelog-header">
-            <strong>Criar Evento no Google Agenda em Cada Lançamento</strong>
-            <span class="version-pill">010120270001</span>
+            <strong>Parcelamentos &amp; Google Agenda</strong>
+            <span class="version-pill">010120270002</span>
           </div>
           <ul class="changelog-list">
-            <li><strong>Botão Google Agenda nos Cartões:</strong> Ícone monocromático em linha fina de calendário em todos os lançamentos para agendar o vencimento com 1 toque.</li>
-            <li><strong>Preenchimento Automático:</strong> Abre o Google Agenda já com título, data exata do vencimento e detalhes completos (categoria, conta/forma, situação e observação).</li>
+            <li><strong>Gerador de Parcelas (1x a 60x):</strong> Permite dividir o valor total ou repetir o valor da parcela mês a mês automaticamente.</li>
+            <li><strong>Google Agenda &amp; Resumo com Gráficos:</strong> Ícone de calendário em linha fina em cada lançamento e tela dedicada de análise de caixa realizado.</li>
           </ul>
         </div>
       </div>
@@ -2760,22 +2509,19 @@
       <div class="modal-top">
         <h3 id="bellModalTitle">Central de Notificações (0)</h3>
         <button type="button" class="icon-btn" onclick="closeModalById('bellCenterModal')" aria-label="Fechar">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <div class="notif-device-card">
         <div class="notif-status-row">
-          <span>Notificações no Aparelho</span>
+          <span>Lembretes (3d • 1d • Hoje)</span>
           <span class="notif-perm-pill default" id="notifPermBadge">Desativadas</span>
         </div>
         <div class="notif-btn-row">
-          <button type="button" class="btn-rec-action receipt" onclick="requestDeviceNotificationPermission()">
-            <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span>Ativar no Celular</span>
-          </button>
-          <button type="button" class="btn-rec-action" onclick="triggerTestNotification()">Testar Alerta</button>
-          <button type="button" class="btn-rec-action" id="btnModalToggleSound" onclick="toggleNotificationSound()">Som: Ativado</button>
+          <button type="button" class="btn-chip-outline" onclick="requestDeviceNotificationPermission()">Ativar no Celular</button>
+          <button type="button" class="btn-chip-outline" onclick="triggerTestNotification()">Testar Alertas</button>
+          <button type="button" class="btn-chip-outline" id="btnModalToggleSound" onclick="toggleNotificationSound()">Som: Ativado</button>
         </div>
       </div>
 
@@ -2789,7 +2535,7 @@
       <div class="modal-top">
         <h3 id="recordModalTitle">Novo Lançamento</h3>
         <button type="button" class="icon-btn" onclick="closeModalById('recordModal')" aria-label="Fechar">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
@@ -2807,7 +2553,7 @@
               </select>
             </div>
             <div class="field-group">
-              <label for="recStatus">Situação</label>
+              <label for="recStatus">Situação (1ª parcela)</label>
               <select id="recStatus">
                 <option value="pending">Pendente</option>
                 <option value="paid">Pago / Quitado</option>
@@ -2826,7 +2572,7 @@
               <input type="text" id="recAmount" inputmode="decimal" placeholder="0,00" oninput="updateInstallmentPreview()" required />
             </div>
             <div class="field-group">
-              <label for="recDate">Vencimento *</label>
+              <label for="recDate">Vencimento (1ª) *</label>
               <div class="date-with-btn">
                 <input type="date" id="recDate" required />
                 <button type="button" class="btn-plus-month" onclick="addOneMonthToModalDate()" title="Avançar 1 mês">+1 Mês</button>
@@ -2834,8 +2580,8 @@
             </div>
           </div>
 
-          <!-- INSTALLMENT ("PARCELAMENTO") CONTROLS -->
-          <div class="modal-grid-2" id="installmentControlsRow">
+          <!-- INSTALLMENT CONTROLS -->
+          <div class="modal-grid-2" id="installmentRowBox">
             <div class="field-group">
               <label for="recInstallments">Parcelas</label>
               <div class="select-wrapper">
@@ -2843,17 +2589,16 @@
               </div>
             </div>
             <div class="field-group hidden" id="recInstallmentModeGroup">
-              <label for="recInstallmentMode">Modo do Valor</label>
+              <label for="recInstallmentMode">Cálculo do Valor</label>
               <div class="select-wrapper">
                 <select id="recInstallmentMode" onchange="updateInstallmentPreview()">
-                  <option value="parcela">Valor de cada parcela</option>
-                  <option value="total">Valor total a dividir</option>
+                  <option value="per_installment">Valor de cada parcela</option>
+                  <option value="total_split">Valor total a dividir</option>
                 </select>
               </div>
             </div>
           </div>
-
-          <div class="installment-preview-pill hidden" id="installmentPreviewPill"></div>
+          <div class="installment-preview-pill hidden" id="installmentPreviewBox"></div>
 
           <div class="modal-grid-2">
             <div class="field-group">
@@ -2898,21 +2643,15 @@
       <div class="modal-top">
         <h3>Comprovante PagMemo</h3>
         <button type="button" class="icon-btn" onclick="closeModalById('receiptModal')" aria-label="Fechar">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="receipt-canvas-wrap">
         <canvas id="receiptCanvas" width="1200" height="675"></canvas>
       </div>
       <div class="modal-actions" style="flex-wrap:wrap;">
-        <button type="button" class="btn-secondary" onclick="downloadReceiptImage()">
-          <svg class="line-svg sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>Baixar PNG</span>
-        </button>
-        <button type="button" class="btn-primary" onclick="shareReceiptWhatsApp()">
-          <svg class="line-svg sm" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          <span>Enviar no WhatsApp</span>
-        </button>
+        <button type="button" class="btn-secondary" onclick="downloadReceiptImage()">Baixar PNG</button>
+        <button type="button" class="btn-primary" onclick="shareReceiptWhatsApp()">Enviar no WhatsApp</button>
       </div>
     </div>
   </div>
@@ -2923,7 +2662,7 @@
       <div class="modal-top">
         <h3>Mudar Senha</h3>
         <button type="button" class="icon-btn" onclick="closeModalById('changePassModal')" aria-label="Fechar">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <form onsubmit="submitChangePassword(event)">
@@ -2933,7 +2672,7 @@
             <div class="password-wrap">
               <input type="password" id="curPassInput" required />
               <button type="button" class="pwd-eye-btn" data-target="curPassInput" aria-label="Mostrar ou ocultar senha">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="line-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -2942,7 +2681,7 @@
             <div class="password-wrap">
               <input type="password" id="newPassInput" minlength="6" required />
               <button type="button" class="pwd-eye-btn" data-target="newPassInput" aria-label="Mostrar ou ocultar senha">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="line-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -2951,7 +2690,7 @@
             <div class="password-wrap">
               <input type="password" id="confNewPassInput" minlength="6" required />
               <button type="button" class="pwd-eye-btn" data-target="confNewPassInput" aria-label="Mostrar ou ocultar senha">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="line-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </button>
             </div>
           </div>
@@ -2970,7 +2709,7 @@
       <div class="modal-top">
         <h3>Excluir Lançamento</h3>
         <button type="button" class="icon-btn" onclick="closeModalById('deleteConfirmModal')" aria-label="Fechar">
-          <svg class="line-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <svg class="line-icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <p id="deleteConfirmText" style="font-size:0.86rem;color:var(--muted);">Deseja realmente excluir este lançamento?</p>
@@ -2981,11 +2720,11 @@
     </div>
   </div>
 
-  <!-- STANDALONE PASSWORD EYE TOGGLE SCRIPT -->
+  <!-- PASSWORD EYE TOGGLE -->
   <script>
     (function () {
-      const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
-      const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+      const EYE_OPEN_SVG = '<svg class="line-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+      const EYE_OFF_SVG = '<svg class="line-icon" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
       document.addEventListener("click", function (ev) {
         const btn = ev.target.closest(".pwd-eye-btn");
@@ -3002,7 +2741,7 @@
     })();
   </script>
 
-  <!-- FIREBASE & APP LOGIC -->
+  <!-- FIREBASE & APPLICATION MODULE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -3023,23 +2762,15 @@
       remove,
       onValue
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    const APP_VERSION = "010120270002";
+
+    const APP_VERSION = "010120270003";
     const WATERMARK_STORAGE_KEY = "pagmemo_watermark_img";
     const WATERMARK_OPACITY_KEY = "pagmemo_watermark_opacity";
     const DEFAULT_WATERMARK_OPACITY = 0.14;
     const NOTIF_SOUND_KEY = "pagmemo_notif_sound";
-    const LAST_NOTIF_DATE_KEY = "pagmemo_last_notif_date";
+    const SENT_MILESTONES_KEY = "pagmemo_sent_milestones";
     const PROJECT_ID = "controle-contas-6fa7e";
     const OWNER_EMAIL = "estudo.esm@gmail.com";
-
-    // Minimalist monochrome thin-line SVG icons (stroke only, zero colors)
-    const ICON_SVG_RECEIPT = '<svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>';
-    const ICON_SVG_CALENDAR = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>';
-    const ICON_SVG_CHECK = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>';
-    const ICON_SVG_REOPEN = '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>';
-    const ICON_SVG_COPY = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-    const ICON_SVG_EDIT = '<svg viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>';
-    const ICON_SVG_TRASH = '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>';
 
     const DEFAULT_CATEGORIES = [
       "Alimentação",
@@ -3081,9 +2812,7 @@
     let authMode = "login";
     let currentView = "home";
     let activeQuickFilter = "month";
-    let activeWeek = null;
-    let activeNatureFilter = "all";
-    let summaryPeriodMode = "month";
+    let selectedWeekNumber = null;
     let filtersExpanded = true;
     let allRecords = [];
     let pathBuckets = {};
@@ -3098,12 +2827,6 @@
       dark: "Escuro",
       grafite: "Grafite",
       saas: "SaaS Claro"
-    };
-    const THEME_ICONS = {
-      light: '<svg class="line-svg" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
-      dark: '<svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
-      grafite: '<svg class="line-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z"/></svg>',
-      saas: '<svg class="line-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
     };
 
     // ========================================================================
@@ -3152,6 +2875,14 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function addMonthsClamped(baseISO, monthsToAdd) {
+      const [y, m, d] = normalizeDateISO(baseISO).split("-").map(Number);
+      const targetFirst = new Date(y, (m - 1) + monthsToAdd, 1);
+      const lastDay = new Date(targetFirst.getFullYear(), targetFirst.getMonth() + 1, 0).getDate();
+      const clampedDay = Math.min(d, lastDay);
+      return `${targetFirst.getFullYear()}-${String(targetFirst.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
+    }
+
     function normalizeDateISO(raw) {
       if (!raw) return getTodayISO();
       if (typeof raw === "number") {
@@ -3181,6 +2912,14 @@
       return `${d}/${m}/${y}${wd}`;
     }
 
+    function diffDaysFromToday(targetISO) {
+      const [ty, tm, td] = getTodayISO().split("-").map(Number);
+      const [ry, rm, rd] = normalizeDateISO(targetISO).split("-").map(Number);
+      const tUtc = Date.UTC(ty, tm - 1, td);
+      const rUtc = Date.UTC(ry, rm - 1, rd);
+      return Math.round((rUtc - tUtc) / 86400000);
+    }
+
     function escapeHTML(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -3199,25 +2938,31 @@
     }
 
     // ========================================================================
-    // UNIFIED BELL ALERTS ENGINE & DEVICE NOTIFICATIONS
+    // 3-MILESTONE DUE DATE NOTIFICATIONS (3 DAYS, 1 DAY, TODAY) & BELL CENTER
     // ========================================================================
     function getPendingAlertsData() {
       const today = getTodayISO();
+      const tomorrow = offsetDaysISO(1);
+      const plus2 = offsetDaysISO(2);
       const plus3 = offsetDaysISO(3);
 
       const unpaid = allRecords
         .filter((r) => !r.paid)
         .sort((a, b) => a.data.localeCompare(b.data));
 
-      const overdue = unpaid.filter((r) => r.data < today);
       const dueToday = unpaid.filter((r) => r.data === today);
-      const upcoming3Days = unpaid.filter((r) => r.data > today && r.data <= plus3);
-      const allAlerts = [...overdue, ...dueToday, ...upcoming3Days];
+      const dueTomorrow = unpaid.filter((r) => r.data === tomorrow);
+      const dueIn2To3Days = unpaid.filter((r) => r.data === plus2 || r.data === plus3);
+      const dueExact3Days = unpaid.filter((r) => r.data === plus3);
+      const overdue = unpaid.filter((r) => r.data < today);
+      const allAlerts = [...dueToday, ...dueTomorrow, ...dueIn2To3Days, ...overdue];
 
       return {
-        overdue,
         dueToday,
-        upcoming3Days,
+        dueTomorrow,
+        dueIn2To3Days,
+        dueExact3Days,
+        overdue,
         allAlerts,
         totalCount: allAlerts.length
       };
@@ -3247,27 +2992,87 @@
       } catch (_) {}
     }
 
-    async function sendSystemNotification(title, body) {
+    async function sendSystemNotification(title, body, tag = "pagmemo-alerts") {
       if (!("Notification" in window) || Notification.permission !== "granted") return false;
       try {
         if ("serviceWorker" in navigator) {
           const reg = await navigator.serviceWorker.getRegistration();
           if (reg && typeof reg.showNotification === "function") {
-            await reg.showNotification(title, {
-              body,
-              tag: "pagmemo-alerts",
-              renotify: true
-            });
+            await reg.showNotification(title, { body, tag, renotify: true });
             return true;
           }
         }
       } catch (_) {}
       try {
-        new Notification(title, { body, tag: "pagmemo-alerts" });
+        new Notification(title, { body, tag });
         return true;
       } catch (_) {
         return false;
       }
+    }
+
+    function getSentMilestonesMap() {
+      try {
+        const raw = localStorage.getItem(SENT_MILESTONES_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function saveSentMilestonesMap(mapObj) {
+      try {
+        const entries = Object.entries(mapObj);
+        const trimmed = entries.length > 600 ? Object.fromEntries(entries.slice(-450)) : mapObj;
+        localStorage.setItem(SENT_MILESTONES_KEY, JSON.stringify(trimmed));
+      } catch (_) {}
+    }
+
+    async function checkDueDateReminders() {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+
+      const sentMap = getSentMilestonesMap();
+      let changed = false;
+      let fired = 0;
+
+      const unpaid = allRecords
+        .filter((r) => !r.paid)
+        .sort((a, b) => a.data.localeCompare(b.data));
+
+      for (const r of unpaid) {
+        const diff = diffDaysFromToday(r.data);
+        if (diff !== 3 && diff !== 1 && diff !== 0) continue;
+
+        const key = `${r.firebaseKey}_${r.data}_D${diff}`;
+        if (sentMap[key]) continue;
+
+        const valTxt = formatBRL(r.valor);
+        const dateTxt = formatDateBR(r.data, false);
+        let title = "";
+        let body = "";
+
+        if (diff === 3) {
+          title = "PagMemo • Vence em 3 dias";
+          body = `${r.descricao} (${valTxt}) vence em 3 dias (${dateTxt}).`;
+        } else if (diff === 1) {
+          title = "PagMemo • Vence AMANHÃ (1 dia)";
+          body = `${r.descricao} (${valTxt}) vence amanhã (${dateTxt}).`;
+        } else {
+          title = "PagMemo • Vence HOJE!";
+          body = `${r.descricao} (${valTxt}) vence hoje (${dateTxt}).`;
+        }
+
+        const ok = await sendSystemNotification(title, body, `pagmemo-due-${key}`);
+        if (ok) {
+          sentMap[key] = Date.now();
+          changed = true;
+          fired++;
+        }
+      }
+
+      if (changed) saveSentMilestonesMap(sentMap);
+      if (fired > 0) playAlertChime();
     }
 
     function updateNotificationPermissionUI() {
@@ -3279,7 +3084,7 @@
       if (badge) {
         badge.classList.remove("granted", "denied", "default");
         if (perm === "granted") {
-          badge.textContent = "Ativadas no aparelho";
+          badge.textContent = "Ativadas (3d • 1d • Hoje)";
           badge.classList.add("granted");
         } else if (perm === "denied") {
           badge.textContent = "Bloqueadas no navegador";
@@ -3295,11 +3100,11 @@
 
       if (admText) {
         if (perm === "granted") {
-          admText.textContent = "Alertas do celular ativados. Você receberá avisos de contas vencendo hoje ou atrasadas.";
+          admText.textContent = "Alertas do celular ativados: você será notificado 3 dias antes, 1 dia antes e no dia do vencimento.";
         } else if (perm === "denied") {
-          admText.textContent = "As notificações estão bloqueadas nas permissões do navegador/site. Libere no cadeado da barra de endereço.";
+          admText.textContent = "As notificações estão bloqueadas nas permissões do navegador/site. Libere nas configurações do aplicativo.";
         } else {
-          admText.textContent = "Ative as notificações para receber alertas de vencimentos na barra superior do celular.";
+          admText.textContent = "Receba notificações no celular 3 dias antes, 1 dia antes e no dia do vencimento de cada lançamento em aberto.";
         }
       }
 
@@ -3325,54 +3130,46 @@
       }
       if (Notification.permission === "denied") {
         updateNotificationPermissionUI();
-        showToast("Permissão bloqueada. Libere nas configurações do navegador.");
+        showToast("Permissão bloqueada. Libere nas informações do aplicativo.");
         return;
       }
       const res = await Notification.requestPermission();
       updateNotificationPermissionUI();
       if (res === "granted") {
-        const { overdue, dueToday, totalCount } = getPendingAlertsData();
+        const { dueToday, dueTomorrow, dueExact3Days, totalCount } = getPendingAlertsData();
         playAlertChime();
         await sendSystemNotification(
-          "PagMemo • Alertas Ativados!",
+          "PagMemo • Lembretes Ativados!",
           totalCount > 0
-            ? `Você tem ${overdue.length} atrasada(s) e ${dueToday.length} vencendo hoje.`
-            : "Tudo em dia! Avisaremos quando houver contas próximas."
+            ? `Hoje: ${dueToday.length} • Amanhã (1d): ${dueTomorrow.length} • Em 3 dias: ${dueExact3Days.length}.`
+            : "Lembretes configurados para 3 dias antes, 1 dia antes e no dia do vencimento.",
+          "pagmemo-welcome"
         );
-        showToast("Notificações ativadas no aparelho!");
+        await checkDueDateReminders();
+        showToast("Lembretes ativados (3 dias, 1 dia e no dia)!");
       } else {
         showToast("Permissão de notificação não concedida.");
       }
     };
 
     window.triggerTestNotification = async function () {
-      const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
+      const { dueToday, dueTomorrow, dueExact3Days, overdue, totalCount } = getPendingAlertsData();
       playAlertChime();
       const summaryMsg = totalCount > 0
-        ? `${overdue.length} atrasada(s) • ${dueToday.length} vence(m) hoje • ${upcoming3Days.length} nos próximos 3 dias.`
-        : "Nenhuma pendência urgente nos próximos 3 dias.";
+        ? `Hoje: ${dueToday.length} • Amanhã (1d): ${dueTomorrow.length} • Em 3d: ${dueExact3Days.length} • Atrasadas: ${overdue.length}.`
+        : "Exemplo: Conta de Luz (R$ 150,00) vence em 3 dias / amanhã / hoje.";
 
-      const sentNative = await sendSystemNotification("PagMemo • Teste de Alerta", summaryMsg);
+      const sentNative = await sendSystemNotification(
+        "PagMemo • Lembretes (3d / 1d / Hoje)",
+        summaryMsg,
+        `pagmemo-test-${Date.now()}`
+      );
       showToast(sentNative ? `Notificação enviada: ${summaryMsg}` : `Alerta: ${summaryMsg}`);
     };
 
-    function maybeSendDailyAutomaticNotification() {
-      if (!("Notification" in window) || Notification.permission !== "granted") return;
-      const today = getTodayISO();
-      if (localStorage.getItem(LAST_NOTIF_DATE_KEY) === today) return;
-
-      const { overdue, dueToday } = getPendingAlertsData();
-      if (overdue.length === 0 && dueToday.length === 0) return;
-
-      localStorage.setItem(LAST_NOTIF_DATE_KEY, today);
-      sendSystemNotification(
-        "PagMemo • Lembrete de Vencimentos",
-        `Você possui ${overdue.length} conta(s) atrasada(s) e ${dueToday.length} vencendo hoje.`
-      );
-    }
-
     function renderBellCenterModal() {
-      const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
+      const { dueToday, dueTomorrow, dueIn2To3Days, overdue, totalCount } = getPendingAlertsData();
+      const plus3 = offsetDaysISO(3);
       document.getElementById("bellModalTitle").textContent = `Central de Notificações (${totalCount})`;
       updateNotificationPermissionUI();
 
@@ -3382,24 +3179,25 @@
         return;
       }
 
-      const renderGroup = (title, cssClass, items) => {
+      const renderGroup = (title, cssClass, items, mark3d = false) => {
         if (!items.length) return "";
         const rows = items.map((r) => {
           const eid = encodeId(r.firebaseKey);
           const typeLabel = r.nature === "receber" ? "A Receber (+)" : "A Pagar (-)";
           const valColor = r.nature === "receber" ? "var(--success)" : "var(--danger)";
+          const tag3d = mark3d && r.data === plus3 ? " • <strong>Lembrete 3 dias</strong>" : "";
           return `
             <div class="notif-item-row">
               <div class="notif-item-info">
                 <div class="notif-item-title">${escapeHTML(r.descricao)}</div>
                 <div class="notif-item-sub">
-                  ${typeLabel} • Venc.: <strong>${formatDateBR(r.data, false)}</strong> •
+                  ${typeLabel} • Venc.: <strong>${formatDateBR(r.data, false)}</strong>${tag3d} •
                   <strong style="color:${valColor};">${formatBRL(r.valor)}</strong>
                 </div>
               </div>
               <div class="notif-item-actions">
-                <button type="button" class="btn-rec-action pay" onclick="quickPayFromBell('${eid}')">Quitar</button>
-                <button type="button" class="btn-rec-action" onclick="openRecordFromBell('${eid}')">Abrir</button>
+                <button type="button" class="btn-chip-outline" style="color:var(--success);" onclick="quickPayFromBell('${eid}')">Quitar</button>
+                <button type="button" class="btn-chip-outline" onclick="openRecordFromBell('${eid}')">Abrir</button>
               </div>
             </div>
           `;
@@ -3417,9 +3215,10 @@
       };
 
       container.innerHTML =
-        renderGroup(`Atrasados (${overdue.length})`, "overdue", overdue) +
-        renderGroup(`Vencem Hoje (${dueToday.length})`, "today", dueToday) +
-        renderGroup(`Próximos 3 Dias (${upcoming3Days.length})`, "upcoming", upcoming3Days);
+        renderGroup(`Vencem Hoje • No dia (${dueToday.length})`, "today", dueToday) +
+        renderGroup(`Vencem Amanhã • 1 dia antes (${dueTomorrow.length})`, "upcoming", dueTomorrow) +
+        renderGroup(`Vencem em até 3 dias (${dueIn2To3Days.length})`, "upcoming", dueIn2To3Days, true) +
+        renderGroup(`Atrasados (${overdue.length})`, "overdue", overdue);
     }
 
     window.openBellCenter = function () {
@@ -3437,9 +3236,53 @@
       closeModalById("bellCenterModal");
       navigateTo("mov");
       resetFilters();
-      document.getElementById("filterSearch").value = r ? r.descricao : "";
-      renderRecords();
+      if (r) {
+        document.getElementById("filterMonth").value = "";
+        activeQuickFilter = "none";
+        document.getElementById("chipMonth").classList.remove("active");
+        document.getElementById("filterSearch").value = r.descricao;
+        renderRecords();
+      }
     };
+
+    // ========================================================================
+    // GOOGLE CALENDAR EVENT CREATOR
+    // ========================================================================
+    window.openGoogleCalendarEvent = function (encId) {
+      const r = findRecordByEncodedId(encId);
+      if (!r) return;
+
+      const dateCompact = normalizeDateISO(r.data).replace(/-/g, "");
+      const nextDayCompact = addDaysISO(r.data, 1).replace(/-/g, "");
+      const natureText = r.nature === "receber" ? "A Receber" : "A Pagar";
+      const statusText = r.paid ? "Pago / Quitado" : "Pendente";
+
+      const eventTitle = `[${natureText}] ${r.descricao} - ${formatBRL(r.valor)}`;
+      const detailsLines = [
+        `Lançamento PagMemo (${natureText})`,
+        `Valor: ${formatBRL(r.valor)}`,
+        `Situação: ${statusText}`,
+        `Categoria: ${r.categoria}`,
+        `Conta / Forma: ${r.conta}`
+      ];
+      if (r.observacao) detailsLines.push(`Observação: ${r.observacao}`);
+
+      const calBase = "https://calendar.google.com/calendar/render";
+      const query = new URLSearchParams({
+        action: "TEMPLATE",
+        text: eventTitle,
+        dates: `${dateCompact}/${nextDayCompact}`,
+        details: detailsLines.join("\n")
+      });
+
+      window.open(`${calBase}?${query.toString()}`, "_blank");
+    };
+
+    function addDaysISO(baseISO, daysToAdd) {
+      const [y, m, d] = normalizeDateISO(baseISO).split("-").map(Number);
+      const dt = new Date(y, m - 1, d + daysToAdd);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+    }
 
     // ========================================================================
     // THEMES & PWA INSTALL
@@ -3452,8 +3295,6 @@
       if (t === "saas") document.body.classList.add("theme-saas");
       localStorage.setItem("pagmemo_theme", t);
 
-      const cycleBtn = document.getElementById("btnThemeCycle");
-      if (cycleBtn) cycleBtn.innerHTML = THEME_ICONS[t];
       const drawerLbl = document.getElementById("drawerThemeLabel");
       if (drawerLbl) drawerLbl.textContent = THEME_LABELS[t];
 
@@ -3461,6 +3302,8 @@
         const el = document.getElementById(`themeBtn-${item}`);
         if (el) el.classList.toggle("active", item === t);
       });
+
+      if (currentView === "summary") renderSummaryScreen();
     };
 
     window.cycleTheme = function () {
@@ -3486,7 +3329,7 @@
     };
 
     // ========================================================================
-    // NAVIGATION & MOBILE BACK BUTTON HANDLING
+    // NAVIGATION & MOBILE BACK BUTTON
     // ========================================================================
     function pushHistoryState(stateObj) {
       try {
@@ -3503,12 +3346,13 @@
       document.getElementById("viewNew").classList.toggle("hidden", view !== "new");
       window.scrollTo({ top: 0, behavior: "instant" });
 
-      if (view === "mov") renderRecords();
+      if (view === "mov") {
+        updateWeekButtonsAvailability();
+        renderRecords();
+      }
       if (view === "summary") renderSummaryScreen();
       if (view === "adm") updateNotificationPermissionUI();
-      if (!skipPush && view !== "home") {
-        pushHistoryState({ view });
-      }
+      if (!skipPush && view !== "home") pushHistoryState({ view });
     };
 
     window.goBackNavigation = function () {
@@ -3560,7 +3404,7 @@
     };
 
     // ========================================================================
-    // AUTHENTICATION HANDLERS
+    // AUTHENTICATION
     // ========================================================================
     function switchAuthTab(mode) {
       authMode = mode;
@@ -3602,9 +3446,7 @@
       try {
         if (authMode === "register") {
           const conf = document.getElementById("authPassConfirm").value;
-          if (pass !== conf) {
-            throw new Error("As senhas não coincidem.");
-          }
+          if (pass !== conf) throw new Error("As senhas não coincidem.");
           await createUserWithEmailAndPassword(auth, email, pass);
           showToast("Conta criada com sucesso!");
         } else {
@@ -3617,10 +3459,10 @@
         else if (err.code === "auth/email-already-in-use") msg = "Este e-mail já está cadastrado.";
         else if (err.code === "auth/weak-password") msg = "A senha deve ter pelo menos 6 caracteres.";
         else if (err.code === "auth/invalid-email") msg = "E-mail inválido.";
-        else if (err.code === "auth/too-many-requests") msg = "Muitas tentativas. Aguarde alguns instantes e tente novamente.";
-        else if (err.code === "auth/network-request-failed") msg = "Sem conexão com a internet para autenticar.";
+        else if (err.code === "auth/too-many-requests") msg = "Muitas tentativas. Aguarde alguns instantes.";
+        else if (err.code === "auth/network-request-failed") msg = "Sem conexão com a internet.";
         else if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password" || err.code === "auth/user-not-found") {
-          msg = "E-mail ou senha incorretos. Use o ícone de olho para conferir a senha digitada.";
+          msg = "E-mail ou senha incorretos. Use o ícone de olho para conferir a senha.";
         }
         errBox.textContent = msg;
         errBox.classList.remove("hidden");
@@ -3662,13 +3504,13 @@
         await updatePassword(currentUser, nw);
         closeModalById("changePassModal");
         showToast("Senha atualizada com sucesso!");
-      } catch (err) {
+      } catch (_) {
         showToast("Erro ao alterar senha. Verifique sua senha atual.");
       }
     };
 
     // ========================================================================
-    // UNIFIED MULTI-PATH REALTIME DATABASE SYNC & LEGACY RECOVERY
+    // REALTIME DATABASE MULTI-PATH SYNC & LEGACY RECOVERY
     // ========================================================================
     function extractLegacyTitle(raw, category, obs) {
       const titleKeys = [
@@ -3677,9 +3519,7 @@
         "servico", "referencia", "assunto", "label", "texto"
       ];
       for (const k of titleKeys) {
-        if (raw[k] && String(raw[k]).trim()) {
-          return String(raw[k]).trim();
-        }
+        if (raw[k] && String(raw[k]).trim()) return String(raw[k]).trim();
       }
       const skipKeys = new Set([
         "id", "key", "uid", "userId", "data", "date", "vencimento", "dueDate",
@@ -3739,9 +3579,7 @@
         pathCounts.push(`${path}: ${items.length}`);
         items.forEach((rec) => {
           const dedupKey = `${rec.firebaseKey}__${rec.data}__${rec.valor}`;
-          if (!map.has(dedupKey)) {
-            map.set(dedupKey, rec);
-          }
+          if (!map.has(dedupKey)) map.set(dedupKey, rec);
         });
       });
 
@@ -3758,12 +3596,10 @@
       updateCategoryFilterOptions();
       populateModalDropdowns();
       updateHomeDashboard();
-      if (!document.getElementById("bellCenterModal").classList.contains("hidden")) {
-        renderBellCenterModal();
-      }
+      if (!document.getElementById("bellCenterModal").classList.contains("hidden")) renderBellCenterModal();
       if (currentView === "mov") renderRecords();
       if (currentView === "summary") renderSummaryScreen();
-      maybeSendDailyAutomaticNotification();
+      checkDueDateReminders();
     }
 
     window.reloadAllFromFirebase = function () {
@@ -3787,7 +3623,8 @@
         "2023",
         "2024",
         "2025",
-        "2026"
+        "2026",
+        "2027"
       ];
 
       const pill = document.getElementById("syncStatusPill");
@@ -3817,7 +3654,7 @@
     };
 
     // ========================================================================
-    // HOME DASHBOARD, 3-ROW FILTERS & RENDERING
+    // HOME DASHBOARD & 3-ROW FILTERS
     // ========================================================================
     const ptCollator = new Intl.Collator("pt-BR", { sensitivity: "base", numeric: true });
 
@@ -3843,7 +3680,7 @@
       const realizedBalance = recPaid - payPaid;
       document.getElementById("heroMonthBalance").textContent = formatBRL(realizedBalance);
       document.getElementById("heroReceiveTotal").textContent = formatBRL(recTotal);
-      document.getElementById("heroReceiveCount").textContent = `${recCount} lançamento(s) • Rec.: ${formatBRL(recPaid)}`;
+      document.getElementById("heroReceiveCount").textContent = `${recCount} lançamento(s)`;
       document.getElementById("heroPayTotal").textContent = formatBRL(payTotal);
       document.getElementById("heroPayCount").textContent = `${payCount} lançamento(s)`;
 
@@ -3859,7 +3696,7 @@
       document.getElementById("shortcutMonthCount").textContent = `${monthRecs.length} no mês`;
       document.getElementById("shortcutAllCount").textContent = `${allRecords.length} total`;
 
-      const { overdue, dueToday, upcoming3Days, totalCount } = getPendingAlertsData();
+      const { dueToday, dueTomorrow, dueIn2To3Days, overdue, totalCount } = getPendingAlertsData();
 
       const bell = document.getElementById("bellAlertCount");
       if (bell) {
@@ -3870,7 +3707,7 @@
       const qText = document.getElementById("quickAlertText");
       const qBadge = document.getElementById("quickAlertBadge");
       if (totalCount > 0) {
-        qText.textContent = `${overdue.length} atrasada(s) • ${dueToday.length} vence(m) hoje • ${upcoming3Days.length} próxima(s)`;
+        qText.textContent = `Hoje: ${dueToday.length} • Amanhã (1d): ${dueTomorrow.length} • Até 3d: ${dueIn2To3Days.length} • Atrasadas: ${overdue.length}`;
         qBadge.textContent = `${totalCount} alerta(s)`;
         qBadge.classList.toggle("has-due", overdue.length > 0 || dueToday.length > 0);
       } else {
@@ -3882,80 +3719,10 @@
 
     window.openFilteredMov = function (nature) {
       navigateTo("mov");
-      activeWeek = null;
-      activeNatureFilter = nature || "all";
-      document.getElementById("filterDateStart").value = "";
-      document.getElementById("filterDateEnd").value = "";
-      document.getElementById("filterStatus").value = "all";
-      document.getElementById("filterCategory").value = "all";
-      document.getElementById("filterSearch").value = "";
       applyQuickFilter("month");
-    };
-
-    window.clearNatureFilter = function () {
-      activeNatureFilter = "all";
-      renderRecords();
-    };
-
-    function getMonthWeekRange(monthISO, weekNum) {
-      const baseMonth = monthISO || getCurrentMonthISO();
-      const [y, m] = baseMonth.split("-").map(Number);
-      const lastDay = new Date(y, m, 0).getDate();
-      const startDay = (weekNum - 1) * 7 + 1;
-      if (startDay > lastDay) return null;
-      const endDay = weekNum === 5 ? lastDay : Math.min(weekNum * 7, lastDay);
-      const pad = (n) => String(n).padStart(2, "0");
-      return {
-        startISO: `${y}-${pad(m)}-${pad(startDay)}`,
-        endISO: `${y}-${pad(m)}-${pad(endDay)}`,
-        label: `Sem. ${weekNum}: ${pad(startDay)}/${pad(m)} a ${pad(endDay)}/${pad(m)}`
-      };
-    }
-
-    function syncWeekButtonsUI() {
-      const monthInp = document.getElementById("filterMonth");
-      const baseMonth = (monthInp && monthInp.value) || getCurrentMonthISO();
-      const [y, m] = baseMonth.split("-").map(Number);
-      const lastDay = new Date(y, m, 0).getDate();
-
-      if (activeWeek === 5 && lastDay < 29) {
-        activeWeek = null;
-      }
-
-      for (let w = 1; w <= 5; w++) {
-        const btn = document.getElementById(`weekBtn${w}`);
-        if (!btn) continue;
-        const disabled = w === 5 && lastDay < 29;
-        btn.disabled = disabled;
-        btn.classList.toggle("active", !disabled && activeWeek === w);
-      }
-
-      const hint = document.getElementById("weekRangeHint");
-      if (hint) {
-        if (activeWeek) {
-          const info = getMonthWeekRange(baseMonth, activeWeek);
-          hint.textContent = info ? info.label : "Semanas do mês";
-        } else {
-          hint.textContent = "Semanas do mês";
-        }
-      }
-    }
-
-    window.toggleWeekFilter = function (weekNum) {
-      const monthInp = document.getElementById("filterMonth");
-      if (!monthInp.value) {
-        monthInp.value = getCurrentMonthISO();
-      }
-      activeWeek = activeWeek === weekNum ? null : weekNum;
-      activeQuickFilter = activeWeek ? "weekOfMonth" : "month";
-      document.getElementById("filterDateStart").value = "";
-      document.getElementById("filterDateEnd").value = "";
-      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
-        document.getElementById(id)?.classList.remove("active");
-      });
-      if (!activeWeek) {
-        document.getElementById("chipMonth")?.classList.add("active");
-      }
+      document.getElementById("filterStatus").value = "all";
+      document.getElementById("filterSearch").value = "";
+      window._forcedNatureFilter = nature;
       renderRecords();
     };
 
@@ -3968,7 +3735,7 @@
         if (r.categoria) cats.add(r.categoria);
       });
       const sorted = Array.from(cats).sort((a, b) => ptCollator.compare(a, b));
-      sel.innerHTML = `<option value="all">Todas categorias</option>` +
+      sel.innerHTML = `<option value="all">Categoria: Todas</option>` +
         sorted.map((c) => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join("");
       if (Array.from(sel.options).some((o) => o.value === current)) {
         sel.value = current;
@@ -3977,19 +3744,81 @@
 
     window.toggleFiltersBody = function () {
       filtersExpanded = !filtersExpanded;
-      document.getElementById("filtersCollapsibleArea").classList.toggle("hidden", !filtersExpanded);
-      document.getElementById("btnToggleFilters").textContent = filtersExpanded ? "Ocultar ▴" : "Abrir ▾";
+      document.getElementById("filtersCollapsibleWrap").classList.toggle("hidden", !filtersExpanded);
+      const btn = document.getElementById("btnToggleFilters");
+      if (btn) {
+        btn.innerHTML = filtersExpanded
+          ? '<svg class="line-icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>'
+          : '<svg class="line-icon" style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+      }
     };
 
-    window.applyQuickFilter = function (mode) {
-      activeQuickFilter = mode;
-      activeWeek = null;
-      document.getElementById("filterDateStart").value = "";
-      document.getElementById("filterDateEnd").value = "";
+    function getDaysInSelectedMonth() {
+      const mVal = document.getElementById("filterMonth").value || getCurrentMonthISO();
+      const [y, m] = mVal.split("-").map(Number);
+      if (!y || !m) return 31;
+      return new Date(y, m, 0).getDate();
+    }
 
+    function updateWeekButtonsAvailability() {
+      const daysInMonth = getDaysInSelectedMonth();
+      const w5 = document.getElementById("weekBtn5");
+      if (w5) {
+        const hasWeek5 = daysInMonth > 28;
+        w5.disabled = !hasWeek5;
+        if (!hasWeek5 && selectedWeekNumber === 5) {
+          selectedWeekNumber = null;
+          w5.classList.remove("active");
+        }
+      }
+    }
+
+    function clearWeekButtonsUI() {
+      selectedWeekNumber = null;
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`weekBtn${i}`)?.classList.remove("active");
+      }
+    }
+
+    function clearQuickChipsUI() {
       ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
         document.getElementById(id)?.classList.remove("active");
       });
+    }
+
+    window.selectMonthWeek = function (weekNum) {
+      window._forcedNatureFilter = null;
+      if (selectedWeekNumber === weekNum) {
+        clearWeekButtonsUI();
+        renderRecords();
+        return;
+      }
+
+      if (!document.getElementById("filterMonth").value) {
+        document.getElementById("filterMonth").value = getCurrentMonthISO();
+      }
+      updateWeekButtonsAvailability();
+
+      selectedWeekNumber = weekNum;
+      activeQuickFilter = "weekOfMonth";
+      clearQuickChipsUI();
+      document.getElementById("filterStartDate").value = "";
+      document.getElementById("filterEndDate").value = "";
+
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById(`weekBtn${i}`)?.classList.toggle("active", i === weekNum);
+      }
+      renderRecords();
+    };
+
+    window.applyQuickFilter = function (mode) {
+      window._forcedNatureFilter = null;
+      activeQuickFilter = mode;
+      clearWeekButtonsUI();
+      clearQuickChipsUI();
+      document.getElementById("filterStartDate").value = "";
+      document.getElementById("filterEndDate").value = "";
+
       const map = {
         yesterday: "chipYesterday",
         today: "chipToday",
@@ -4004,86 +3833,71 @@
       } else {
         monthInp.value = "";
       }
+      updateWeekButtonsAvailability();
       renderRecords();
     };
 
     window.onMonthInputChange = function () {
-      const monthVal = document.getElementById("filterMonth").value;
-      document.getElementById("filterDateStart").value = "";
-      document.getElementById("filterDateEnd").value = "";
-      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
-        document.getElementById(id)?.classList.remove("active");
-      });
-      if (monthVal) {
-        activeQuickFilter = activeWeek ? "weekOfMonth" : "month";
-        if (!activeWeek) document.getElementById("chipMonth")?.classList.add("active");
+      window._forcedNatureFilter = null;
+      document.getElementById("filterStartDate").value = "";
+      document.getElementById("filterEndDate").value = "";
+      updateWeekButtonsAvailability();
+
+      if (selectedWeekNumber) {
+        activeQuickFilter = "weekOfMonth";
+        clearQuickChipsUI();
       } else {
-        activeWeek = null;
-        activeQuickFilter = "none";
+        activeQuickFilter = "month";
+        clearQuickChipsUI();
+        document.getElementById("chipMonth")?.classList.add("active");
       }
       renderRecords();
     };
 
     window.onPeriodDateChange = function () {
-      const startVal = document.getElementById("filterDateStart").value;
-      const endVal = document.getElementById("filterDateEnd").value;
-      activeWeek = null;
-      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
-        document.getElementById(id)?.classList.remove("active");
-      });
-      if (startVal || endVal) {
-        activeQuickFilter = "period";
-        document.getElementById("filterMonth").value = "";
-      } else {
-        activeQuickFilter = "none";
-      }
+      window._forcedNatureFilter = null;
+      activeQuickFilter = "periodRange";
+      clearWeekButtonsUI();
+      clearQuickChipsUI();
+      document.getElementById("filterMonth").value = "";
       renderRecords();
     };
 
     window.resetFilters = function () {
-      activeWeek = null;
+      window._forcedNatureFilter = null;
       activeQuickFilter = "none";
-      activeNatureFilter = "all";
+      clearWeekButtonsUI();
+      clearQuickChipsUI();
       document.getElementById("filterMonth").value = "";
-      document.getElementById("filterDateStart").value = "";
-      document.getElementById("filterDateEnd").value = "";
+      document.getElementById("filterStartDate").value = "";
+      document.getElementById("filterEndDate").value = "";
       document.getElementById("filterStatus").value = "all";
       document.getElementById("filterCategory").value = "all";
       document.getElementById("filterSearch").value = "";
-      ["chipYesterday", "chipToday", "chipTomorrow", "chipMonth"].forEach((id) => {
-        document.getElementById(id)?.classList.remove("active");
-      });
+      updateWeekButtonsAvailability();
       renderRecords();
-      showToast("Todos os filtros foram limpos!");
+      showToast("Todos os filtros foram limpos.");
     };
 
     window.renderRecords = function () {
-      syncWeekButtonsUI();
       const today = getTodayISO();
       const monthVal = document.getElementById("filterMonth").value;
-      const startVal = document.getElementById("filterDateStart").value;
-      const endVal = document.getElementById("filterDateEnd").value;
+      const startVal = document.getElementById("filterStartDate").value;
+      const endVal = document.getElementById("filterEndDate").value;
       const statusVal = document.getElementById("filterStatus").value;
       const catVal = document.getElementById("filterCategory").value;
       const searchVal = document.getElementById("filterSearch").value.trim().toLowerCase();
 
-      const natureBadge = document.getElementById("activeNatureBadge");
-      if (natureBadge) {
-        if (activeNatureFilter === "pagar") {
-          natureBadge.textContent = "A Pagar ✕";
-          natureBadge.classList.remove("hidden");
-        } else if (activeNatureFilter === "receber") {
-          natureBadge.textContent = "A Receber ✕";
-          natureBadge.classList.remove("hidden");
-        } else {
-          natureBadge.classList.add("hidden");
-        }
-      }
-
       const filtered = allRecords.filter((r) => {
-        if (activeWeek) {
-          const range = getMonthWeekRange(monthVal || getCurrentMonthISO(), activeWeek);
-          if (range && (r.data < range.startISO || r.data > range.endISO)) return false;
+        if (window._forcedNatureFilter && r.nature !== window._forcedNatureFilter) return false;
+
+        if (activeQuickFilter === "weekOfMonth" && selectedWeekNumber) {
+          const targetMonth = monthVal || getCurrentMonthISO();
+          if (!r.data.startsWith(targetMonth)) return false;
+          const dayNum = Number(r.data.slice(8, 10));
+          const minDay = (selectedWeekNumber - 1) * 7 + 1;
+          const maxDay = selectedWeekNumber === 5 ? 31 : selectedWeekNumber * 7;
+          if (dayNum < minDay || dayNum > maxDay) return false;
         } else if (activeQuickFilter === "month") {
           if (monthVal && !r.data.startsWith(monthVal)) return false;
         } else if (activeQuickFilter === "yesterday") {
@@ -4092,12 +3906,10 @@
           if (r.data !== today) return false;
         } else if (activeQuickFilter === "tomorrow") {
           if (r.data !== offsetDaysISO(1)) return false;
-        } else if (activeQuickFilter === "period") {
+        } else if (activeQuickFilter === "periodRange") {
           if (startVal && r.data < startVal) return false;
           if (endVal && r.data > endVal) return false;
         }
-
-        if (activeNatureFilter !== "all" && r.nature !== activeNatureFilter) return false;
 
         const isOverdue = !r.paid && r.data < today;
         if (statusVal === "paid" && !r.paid) return false;
@@ -4114,14 +3926,21 @@
         return true;
       });
 
-      document.getElementById("filterCountPill").textContent =
-        activeQuickFilter === "none" ? `Todos (${filtered.length})` : String(filtered.length);
+      document.getElementById("filterCountPill").textContent = String(filtered.length);
 
       const container = document.getElementById("recordsListContainer");
       if (!filtered.length) {
         container.innerHTML = `<div class="empty-state-box">Nenhuma movimentação encontrada para este filtro.</div>`;
         return;
       }
+
+      const ICON_RECEIPT = '<svg class="line-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+      const ICON_CALENDAR = '<svg class="line-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+      const ICON_CHECK = '<svg class="line-icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+      const ICON_REOPEN = '<svg class="line-icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
+      const ICON_COPY = '<svg class="line-icon" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const ICON_EDIT = '<svg class="line-icon" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+      const ICON_TRASH = '<svg class="line-icon" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
 
       container.innerHTML = filtered.map((r) => {
         const isOverdue = !r.paid && r.data < today;
@@ -4131,8 +3950,6 @@
         const sign = r.nature === "receber" ? "+" : "-";
         const amtClass = r.nature === "receber" ? "rec" : "pay";
         const eid = encodeId(r.firebaseKey);
-        const toggleLabel = r.paid ? "Reabrir" : "Quitar";
-        const toggleIcon = r.paid ? ICON_SVG_REOPEN : ICON_SVG_CHECK;
 
         return `
           <article class="record-card ${cardClass}">
@@ -4147,12 +3964,12 @@
             <div class="record-bottom-row">
               <div class="record-amount ${amtClass}">${sign} ${formatBRL(r.valor)}</div>
               <div class="record-actions">
-                <button type="button" class="btn-rec-action" onclick="openReceiptModal('${eid}')" title="Recibo" aria-label="Recibo">${ICON_SVG_RECEIPT}</button>
-                <button type="button" class="btn-rec-action" onclick="openGoogleCalendarEvent('${eid}')" title="Criar evento no Google Agenda" aria-label="Criar evento no Google Agenda">${ICON_SVG_CALENDAR}</button>
-                <button type="button" class="btn-rec-action" onclick="togglePaidStatus('${eid}')" title="${toggleLabel}" aria-label="${toggleLabel}">${toggleIcon}</button>
-                <button type="button" class="btn-rec-action" onclick="copyRecordToModal('${eid}')" title="Copiar" aria-label="Copiar">${ICON_SVG_COPY}</button>
-                <button type="button" class="btn-rec-action" onclick="openEditModal('${eid}')" title="Editar" aria-label="Editar">${ICON_SVG_EDIT}</button>
-                <button type="button" class="btn-rec-action" onclick="askDeleteRecord('${eid}')" title="Excluir" aria-label="Excluir">${ICON_SVG_TRASH}</button>
+                <button type="button" class="btn-rec-icon" onclick="openReceiptModal('${eid}')" title="Comprovante" aria-label="Comprovante">${ICON_RECEIPT}</button>
+                <button type="button" class="btn-rec-icon" onclick="openGoogleCalendarEvent('${eid}')" title="Criar evento no Google Agenda" aria-label="Google Agenda">${ICON_CALENDAR}</button>
+                <button type="button" class="btn-rec-icon" onclick="togglePaidStatus('${eid}')" title="${r.paid ? "Reabrir" : "Quitar"}" aria-label="${r.paid ? "Reabrir" : "Quitar"}">${r.paid ? ICON_REOPEN : ICON_CHECK}</button>
+                <button type="button" class="btn-rec-icon" onclick="copyRecordToModal('${eid}')" title="Copiar" aria-label="Copiar">${ICON_COPY}</button>
+                <button type="button" class="btn-rec-icon" onclick="openEditModal('${eid}')" title="Editar" aria-label="Editar">${ICON_EDIT}</button>
+                <button type="button" class="btn-rec-icon" onclick="askDeleteRecord('${eid}')" title="Excluir" aria-label="Excluir">${ICON_TRASH}</button>
               </div>
             </div>
           </article>
@@ -4161,278 +3978,117 @@
     };
 
     // ========================================================================
-    // GOOGLE CALENDAR EVENT CREATOR
+    // DEDICATED RESUMO & GRÁFICOS ENGINE
     // ========================================================================
-    window.openGoogleCalendarEvent = function (encId) {
-      const r = findRecordByEncodedId(encId);
-      if (!r) return;
+    function getMonthRangeBounds(mode) {
+      const today = getTodayISO();
+      const curMonth = today.slice(0, 7);
+      const [cy, cm] = curMonth.split("-").map(Number);
 
-      const typeTag = r.nature === "receber" ? "A Receber" : "A Pagar";
-      const statusLabel = r.paid ? "Pago / Quitado" : "Pendente";
-      const eventTitle = `[${typeTag}] ${r.descricao} - ${formatBRL(r.valor)}`;
-
-      const [y, m, d] = normalizeDateISO(r.data).split("-").map(Number);
-      const startDt = new Date(y, m - 1, d);
-      const endDt = new Date(y, m - 1, d + 1);
-      const fmtCompact = (dt) =>
-        `${dt.getFullYear()}${String(dt.getMonth() + 1).padStart(2, "0")}${String(dt.getDate()).padStart(2, "0")}`;
-      const datesParam = `${fmtCompact(startDt)}/${fmtCompact(endDt)}`;
-
-      const detailLines = [
-        `Tipo: ${typeTag}`,
-        `Valor: ${formatBRL(r.valor)}`,
-        `Vencimento: ${formatDateBR(r.data, false)}`,
-        `Situação: ${statusLabel}`,
-        `Categoria: ${r.categoria || "Geral"}`,
-        `Conta / Forma: ${r.conta || "Não informado"}`
-      ];
-      if (r.observacao) {
-        detailLines.push(`Observação: ${r.observacao}`);
+      if (mode === "currentMonth") {
+        return { prefix: curMonth, label: curMonth };
       }
-      detailLines.push("", "Gerado pelo PagMemo");
-
-      const params = new URLSearchParams({
-        action: "TEMPLATE",
-        text: eventTitle,
-        dates: datesParam,
-        details: detailLines.join("\n")
-      });
-
-      const calHost = "calendar.google.com";
-      const calUrl = `https://${calHost}/calendar/render?${params.toString()}`;
-      showToast("Abrindo Google Agenda...");
-      window.open(calUrl, "_blank", "noopener");
-    };
-
-    // ========================================================================
-    // DEDICATED RESUMO & GRÁFICOS SCREEN (REALIZED CASH + CHARTS)
-    // ========================================================================
-    function getOffsetMonthISO(baseMonthISO, deltaMonths) {
-      const [y, m] = baseMonthISO.split("-").map(Number);
-      const d = new Date(y, m - 1 + deltaMonths, 1);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    }
-
-    window.setSummaryPeriod = function (mode) {
-      summaryPeriodMode = mode;
-      ["resChipMonth", "resChipPrevMonth", "resChipYear", "resChipAll"].forEach((id) => {
-        document.getElementById(id)?.classList.remove("active");
-      });
-      const map = {
-        month: "resChipMonth",
-        prevMonth: "resChipPrevMonth",
-        year: "resChipYear",
-        all: "resChipAll"
-      };
-      if (map[mode]) document.getElementById(map[mode])?.classList.add("active");
-
-      const mInp = document.getElementById("summaryMonthInput");
-      if (mode === "month") mInp.value = getCurrentMonthISO();
-      else if (mode === "prevMonth") mInp.value = getOffsetMonthISO(getCurrentMonthISO(), -1);
-      else mInp.value = "";
-
-      renderSummaryScreen();
-    };
-
-    window.onSummaryMonthChange = function () {
-      const val = document.getElementById("summaryMonthInput").value;
-      ["resChipMonth", "resChipPrevMonth", "resChipYear", "resChipAll"].forEach((id) => {
-        document.getElementById(id)?.classList.remove("active");
-      });
-      summaryPeriodMode = val ? "customMonth" : "all";
-      if (!val) document.getElementById("resChipAll")?.classList.add("active");
-      renderSummaryScreen();
-    };
-
-    function drawSummaryTrendChart(monthlySeries) {
-      const canvas = document.getElementById("summaryTrendCanvas");
-      if (!canvas) return;
-      const box = canvas.parentElement;
-      const dpr = window.devicePixelRatio || 1;
-      const cssW = Math.max(280, box.clientWidth || 320);
-      const cssH = 210;
-      canvas.width = Math.round(cssW * dpr);
-      canvas.height = Math.round(cssH * dpr);
-
-      const ctx = canvas.getContext("2d");
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, cssW, cssH);
-
-      const isDark = document.body.classList.contains("theme-dark") || document.body.classList.contains("theme-grafite");
-      const gridColor = isDark ? "rgba(148,163,184,0.16)" : "rgba(100,116,139,0.14)";
-      const labelColor = isDark ? "#94a3b8" : "#64748b";
-
-      const padL = 12, padR = 12, padT = 22, padB = 28;
-      const plotW = cssW - padL - padR;
-      const plotH = cssH - padT - padB;
-
-      let maxVal = 100;
-      monthlySeries.forEach((m) => {
-        maxVal = Math.max(maxVal, m.paidRec, m.paidPay, Math.abs(m.net));
-      });
-
-      ctx.strokeStyle = gridColor;
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 3; i++) {
-        const y = padT + (plotH / 3) * i;
-        ctx.beginPath();
-        ctx.moveTo(padL, y);
-        ctx.lineTo(cssW - padR, y);
-        ctx.stroke();
+      if (mode === "prevMonth") {
+        const d = new Date(cy, cm - 2, 1);
+        const pm = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        return { prefix: pm, label: pm };
       }
-
-      const n = monthlySeries.length;
-      const groupW = plotW / n;
-      const barW = Math.min(18, Math.max(8, groupW * 0.28));
-      const linePoints = [];
-
-      monthlySeries.forEach((item, idx) => {
-        const cx = padL + groupW * idx + groupW / 2;
-        const recH = (item.paidRec / maxVal) * plotH;
-        const payH = (item.paidPay / maxVal) * plotH;
-
-        ctx.fillStyle = "#10b981";
-        ctx.beginPath();
-        ctx.roundRect(cx - barW - 2, padT + plotH - recH, barW, recH, [4, 4, 0, 0]);
-        ctx.fill();
-
-        ctx.fillStyle = "#ef4444";
-        ctx.beginPath();
-        ctx.roundRect(cx + 2, padT + plotH - payH, barW, payH, [4, 4, 0, 0]);
-        ctx.fill();
-
-        const clampedNet = Math.max(0, item.net);
-        const netY = padT + plotH - (clampedNet / maxVal) * plotH;
-        linePoints.push({ x: cx, y: netY, net: item.net });
-
-        ctx.fillStyle = labelColor;
-        ctx.font = "700 10px Inter, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(item.shortLabel, cx, cssH - 9);
-      });
-
-      if (linePoints.length > 1) {
-        ctx.strokeStyle = "#2563eb";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        linePoints.forEach((pt, i) => {
-          if (i === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        });
-        ctx.stroke();
-
-        linePoints.forEach((pt) => {
-          ctx.fillStyle = pt.net >= 0 ? "#2563eb" : "#dc2626";
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
-          ctx.fill();
-        });
+      if (mode === "currentYear") {
+        return { prefix: String(cy), label: String(cy) };
       }
+      return { prefix: "", label: "Todo o histórico" };
     }
 
     window.renderSummaryScreen = function () {
-      const curMonth = getCurrentMonthISO();
-      const selectedMonth = document.getElementById("summaryMonthInput").value || curMonth;
-      const curYear = curMonth.slice(0, 4);
+      const mode = document.getElementById("summaryPeriodSelect").value || "currentMonth";
+      const { prefix } = getMonthRangeBounds(mode);
 
-      const periodRecs = allRecords.filter((r) => {
-        if (summaryPeriodMode === "month" || summaryPeriodMode === "prevMonth" || summaryPeriodMode === "customMonth") {
-          return r.data.startsWith(selectedMonth);
-        }
-        if (summaryPeriodMode === "year") {
-          return r.data.startsWith(curYear);
-        }
-        return true;
-      });
+      const periodRecs = prefix
+        ? allRecords.filter((r) => r.data.startsWith(prefix))
+        : allRecords;
 
-      let paidRec = 0, paidRecCnt = 0;
-      let paidPay = 0, paidPayCnt = 0;
-      let openRec = 0, openPay = 0;
-      const catPaidTotals = new Map();
+      let paidRec = 0, pendingRec = 0;
+      let paidPay = 0, pendingPay = 0;
+      let totalPayCount = 0, paidPayCount = 0;
+      const catTotals = new Map();
 
       periodRecs.forEach((r) => {
-        if (r.paid) {
-          if (r.nature === "receber") {
-            paidRec += r.valor;
-            paidRecCnt++;
-          } else {
-            paidPay += r.valor;
-            paidPayCnt++;
-            const cat = r.categoria || "Geral";
-            catPaidTotals.set(cat, (catPaidTotals.get(cat) || 0) + r.valor);
-          }
+        if (r.nature === "receber") {
+          if (r.paid) paidRec += r.valor;
+          else pendingRec += r.valor;
         } else {
-          if (r.nature === "receber") openRec += r.valor;
-          else openPay += r.valor;
+          totalPayCount++;
+          if (r.paid) {
+            paidPay += r.valor;
+            paidPayCount++;
+            catTotals.set(r.categoria, (catTotals.get(r.categoria) || 0) + r.valor);
+          } else {
+            pendingPay += r.valor;
+          }
         }
       });
 
       const realizedBal = paidRec - paidPay;
-      document.getElementById("summaryRealizedBal").textContent = formatBRL(realizedBal);
-      document.getElementById("summaryPaidRecVal").textContent = formatBRL(paidRec);
-      document.getElementById("summaryPaidRecSub").textContent = `${paidRecCnt} recebimento(s) efetuado(s)`;
-      document.getElementById("summaryPaidPayVal").textContent = formatBRL(paidPay);
-      document.getElementById("summaryPaidPaySub").textContent = `${paidPayCnt} pagamento(s) efetuado(s)`;
-      document.getElementById("summaryOpenRecVal").textContent = formatBRL(openRec);
-      document.getElementById("summaryOpenPayVal").textContent = formatBRL(openPay);
+      const balEl = document.getElementById("summaryRealizedBalance");
+      balEl.textContent = formatBRL(realizedBal);
+      balEl.style.color = realizedBal >= 0 ? "var(--success)" : "var(--danger)";
 
-      const compareTargetMonth = (summaryPeriodMode === "month" || summaryPeriodMode === "prevMonth" || summaryPeriodMode === "customMonth")
-        ? selectedMonth
-        : curMonth;
-      const prevM = getOffsetMonthISO(compareTargetMonth, -1);
+      document.getElementById("summaryRealizedRec").textContent = formatBRL(paidRec);
+      document.getElementById("summaryPendingRec").textContent = `Em aberto: ${formatBRL(pendingRec)}`;
+      document.getElementById("summaryRealizedPay").textContent = formatBRL(paidPay);
+      document.getElementById("summaryPendingPay").textContent = `Em aberto: ${formatBRL(pendingPay)}`;
 
-      let curMNet = 0, prevMNet = 0;
-      allRecords.forEach((r) => {
-        if (!r.paid) return;
-        const ym = r.data.slice(0, 7);
-        const signed = r.nature === "receber" ? r.valor : -r.valor;
-        if (ym === compareTargetMonth) curMNet += signed;
-        if (ym === prevM) prevMNet += signed;
-      });
+      const momBadge = document.getElementById("summaryMomBadge");
+      const curM = getCurrentMonthISO();
+      const [cy, cm] = curM.split("-").map(Number);
+      const prevD = new Date(cy, cm - 2, 1);
+      const prevM = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, "0")}`;
 
-      const deltaPill = document.getElementById("summaryDeltaPill");
-      const diff = curMNet - prevMNet;
-      if (prevMNet === 0 && curMNet === 0) {
-        deltaPill.textContent = "Estável vs mês ant.";
-      } else if (prevMNet === 0) {
-        deltaPill.textContent = `${diff >= 0 ? "Alta" : "Queda"} ${formatBRL(Math.abs(diff))}`;
-      } else {
-        const pctDiff = ((diff / Math.abs(prevMNet)) * 100).toFixed(0);
-        deltaPill.textContent = `${diff >= 0 ? "+" : ""}${pctDiff}% vs mês ant.`;
-      }
-
-      const monthNames = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
-      const series = [];
-      for (let i = -5; i <= 0; i++) {
-        const ym = getOffsetMonthISO(curMonth, i);
-        const [, mm] = ym.split("-");
-        let mRec = 0, mPay = 0;
+      const calcMonthRealized = (mPrefix) => {
+        let rIn = 0, rOut = 0;
         allRecords.forEach((r) => {
-          if (!r.paid || !r.data.startsWith(ym)) return;
-          if (r.nature === "receber") mRec += r.valor;
-          else mPay += r.valor;
+          if (r.paid && r.data.startsWith(mPrefix)) {
+            if (r.nature === "receber") rIn += r.valor;
+            else rOut += r.valor;
+          }
         });
-        series.push({
-          ym,
-          shortLabel: monthNames[Number(mm) - 1],
-          paidRec: mRec,
-          paidPay: mPay,
-          net: mRec - mPay
-        });
+        return rIn - rOut;
+      };
+
+      const curReal = calcMonthRealized(curM);
+      const prevReal = calcMonthRealized(prevM);
+      const diff = curReal - prevReal;
+      momBadge.classList.remove("down", "neutral");
+      if (prevReal === 0 && curReal === 0) {
+        momBadge.textContent = "Sem variação vs mês ant.";
+        momBadge.classList.add("neutral");
+      } else if (diff >= 0) {
+        const pct = prevReal !== 0 ? Math.round((diff / Math.abs(prevReal)) * 100) : 100;
+        momBadge.textContent = `Alta +${pct}% (${formatBRL(diff)})`;
+      } else {
+        const pct = prevReal !== 0 ? Math.round((Math.abs(diff) / Math.abs(prevReal)) * 100) : 100;
+        momBadge.textContent = `Queda -${pct}% (${formatBRL(diff)})`;
+        momBadge.classList.add("down");
       }
-      drawSummaryTrendChart(series);
+
+      const execRate = totalPayCount > 0 ? Math.round((paidPayCount / totalPayCount) * 100) : 100;
+      document.getElementById("summaryPayExecutionRate").textContent = `${execRate}%`;
+      document.getElementById("summaryPayExecutionSub").textContent = `${paidPayCount} de ${totalPayCount} pagas`;
+
+      const commitRate = paidRec > 0 ? Math.round((paidPay / paidRec) * 100) : (paidPay > 0 ? 100 : 0);
+      document.getElementById("summaryCommitmentRate").textContent = `${commitRate}%`;
 
       const catContainer = document.getElementById("summaryCategoryBars");
-      const sortedCats = Array.from(catPaidTotals.entries()).sort((a, b) => b[1] - a[1]);
+      const sortedCats = Array.from(catTotals.entries()).sort((a, b) => b[1] - a[1]);
       if (!sortedCats.length) {
-        catContainer.innerHTML = `<div style="font-size:0.78rem;color:var(--muted);text-align:center;padding:10px 0;">Nenhum pagamento efetuado neste período.</div>`;
+        catContainer.innerHTML = `<div style="font-size:0.78rem;color:var(--muted);">Nenhuma saída paga registrada neste período.</div>`;
       } else {
-        catContainer.innerHTML = sortedCats.slice(0, 7).map(([cat, val]) => {
-          const pct = paidPay > 0 ? Math.round((val / paidPay) * 100) : 0;
+        catContainer.innerHTML = sortedCats.map(([catName, val]) => {
+          const pct = paidPay > 0 ? Math.max(4, Math.round((val / paidPay) * 100)) : 0;
           return `
             <div class="cat-bar-item">
               <div class="cat-bar-top">
-                <span>${escapeHTML(cat)}</span>
+                <span>${escapeHTML(catName)}</span>
                 <span>${formatBRL(val)} (${pct}%)</span>
               </div>
               <div class="cat-bar-track">
@@ -4443,20 +4099,152 @@
         }).join("");
       }
 
-      const commitPct = paidRec > 0 ? Math.round((paidPay / paidRec) * 100) : (paidPay > 0 ? 100 : 0);
-      const dailyAvg = paidPay / 30;
-      const totalItems = periodRecs.length;
-      const paidItems = paidRecCnt + paidPayCnt;
-      const paidRatio = totalItems > 0 ? Math.round((paidItems / totalItems) * 100) : 0;
-
-      document.getElementById("summaryCommitPct").textContent = `${commitPct}%`;
-      document.getElementById("summaryDailyAvg").textContent = formatBRL(dailyAvg);
-      document.getElementById("summaryPaidRatio").textContent = `${paidRatio}%`;
+      drawSixMonthCashflowChart();
     };
 
+    function drawSixMonthCashflowChart() {
+      const canvas = document.getElementById("cashflowChartCanvas");
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      const width = Math.max(280, rect.width || 320);
+      const height = 220;
+
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, width, height);
+
+      const isDark = document.body.classList.contains("theme-dark") || document.body.classList.contains("theme-grafite");
+      const gridColor = isDark ? "rgba(148,163,184,0.16)" : "rgba(100,116,139,0.16)";
+      const labelColor = isDark ? "#94a3b8" : "#64748b";
+
+      const curM = getCurrentMonthISO();
+      const [cy, cm] = curM.split("-").map(Number);
+      const monthNames = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
+      const series = [];
+      for (let i = 5; i >= 0; i--) {
+        const d = new Date(cy, (cm - 1) - i, 1);
+        const prefix = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        let rec = 0, pay = 0;
+        allRecords.forEach((r) => {
+          if (r.paid && r.data.startsWith(prefix)) {
+            if (r.nature === "receber") rec += r.valor;
+            else pay += r.valor;
+          }
+        });
+        series.push({
+          label: `${monthNames[d.getMonth()]}/${String(d.getFullYear()).slice(-2)}`,
+          rec,
+          pay,
+          bal: rec - pay
+        });
+      }
+
+      const maxVal = Math.max(100, ...series.map((s) => Math.max(s.rec, s.pay, Math.abs(s.bal))));
+      const padLeft = 12;
+      const padRight = 12;
+      const padTop = 18;
+      const padBottom = 28;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 3; g++) {
+        const y = padTop + (plotH / 3) * g;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(width - padRight, y);
+        ctx.stroke();
+      }
+
+      const groupW = plotW / series.length;
+      const barW = Math.min(18, groupW * 0.28);
+      const linePts = [];
+
+      series.forEach((s, idx) => {
+        const cx = padLeft + groupW * idx + groupW / 2;
+        const recH = (s.rec / maxVal) * plotH;
+        const payH = (s.pay / maxVal) * plotH;
+
+        ctx.fillStyle = "#10b981";
+        ctx.beginPath();
+        ctx.roundRect(cx - barW - 2, padTop + plotH - recH, barW, recH, [4, 4, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.roundRect(cx + 2, padTop + plotH - payH, barW, payH, [4, 4, 0, 0]);
+        ctx.fill();
+
+        const normBal = Math.max(0, Math.min(maxVal, Math.abs(s.bal)));
+        const balY = padTop + plotH - (normBal / maxVal) * plotH;
+        linePts.push({ x: cx, y: balY, bal: s.bal });
+
+        ctx.fillStyle = labelColor;
+        ctx.font = "600 10px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(s.label, cx, height - 9);
+      });
+
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      linePts.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+
+      linePts.forEach((pt) => {
+        ctx.fillStyle = pt.bal >= 0 ? "#2563eb" : "#dc2626";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
     // ========================================================================
-    // CRUD OPERATIONS, NATIVE DROPDOWNS & COPY / +1 MONTH SHORTCUT
+    // CRUD, DROPDOWNS & INSTALLMENT GENERATOR (1x TO 60x)
     // ========================================================================
+    function populateInstallmentSelect() {
+      const sel = document.getElementById("recInstallments");
+      if (!sel) return;
+      let html = `<option value="1">1x (À vista / Único)</option>`;
+      for (let i = 2; i <= 60; i++) {
+        html += `<option value="${i}">${i}x parcelas mensais</option>`;
+      }
+      sel.innerHTML = html;
+    }
+
+    window.onInstallmentsChange = function () {
+      const count = parseInt(document.getElementById("recInstallments").value || "1", 10);
+      const isMulti = count > 1;
+      document.getElementById("recInstallmentModeGroup").classList.toggle("hidden", !isMulti);
+      document.getElementById("installmentPreviewBox").classList.toggle("hidden", !isMulti);
+      updateInstallmentPreview();
+    };
+
+    window.updateInstallmentPreview = function () {
+      const count = parseInt(document.getElementById("recInstallments").value || "1", 10);
+      const box = document.getElementById("installmentPreviewBox");
+      if (!box || count <= 1) return;
+
+      const rawVal = parseAmount(document.getElementById("recAmount").value);
+      const mode = document.getElementById("recInstallmentMode").value;
+
+      if (mode === "total_split") {
+        const each = rawVal / count;
+        box.textContent = `Serão gerados ${count} lançamentos mensais de ${formatBRL(each)} (Total: ${formatBRL(rawVal)}).`;
+      } else {
+        const total = rawVal * count;
+        box.textContent = `Serão gerados ${count} lançamentos mensais de ${formatBRL(rawVal)} (Total: ${formatBRL(total)}).`;
+      }
+    };
+
     function populateModalDropdowns(selectedCat = "", selectedAcc = "") {
       const catSet = new Set(DEFAULT_CATEGORIES);
       const accSet = new Set(DEFAULT_ACCOUNTS);
@@ -4521,102 +4309,13 @@
       return selVal.trim() || fallback;
     }
 
-    function advanceDateByMonths(baseISO, monthsToAdd) {
-      const normalized = normalizeDateISO(baseISO || getTodayISO());
-      const [y, m, d] = normalized.split("-").map(Number);
-      if (!y || !m || !d) return getTodayISO();
-      const targetFirst = new Date(y, m - 1 + monthsToAdd, 1);
-      const lastDay = new Date(targetFirst.getFullYear(), targetFirst.getMonth() + 1, 0).getDate();
-      const clampedDay = Math.min(d, lastDay);
-      return `${targetFirst.getFullYear()}-${String(targetFirst.getMonth() + 1).padStart(2, "0")}-${String(clampedDay).padStart(2, "0")}`;
-    }
-
-    function populateInstallmentsDropdown() {
-      const sel = document.getElementById("recInstallments");
-      if (!sel || sel.options.length > 0) return;
-      const opts = [];
-      for (let i = 1; i <= 60; i++) {
-        opts.push(`<option value="${i}">${i === 1 ? "1x (À vista / Único)" : `${i}x parcelas mensais`}</option>`);
-      }
-      sel.innerHTML = opts.join("");
-    }
-
-    function computeInstallmentAmounts(rawAmount, count, mode) {
-      const totalOrUnitCents = Math.round((Number(rawAmount) || 0) * 100);
-      if (count <= 1) {
-        return {
-          amounts: [totalOrUnitCents / 100],
-          unitVal: totalOrUnitCents / 100,
-          lastVal: totalOrUnitCents / 100,
-          totalVal: totalOrUnitCents / 100
-        };
-      }
-      if (mode === "total") {
-        const baseCents = Math.floor(totalOrUnitCents / count);
-        const remainderCents = totalOrUnitCents - baseCents * count;
-        const amounts = [];
-        for (let i = 0; i < count; i++) {
-          const cents = i === count - 1 ? baseCents + remainderCents : baseCents;
-          amounts.push(cents / 100);
-        }
-        return {
-          amounts,
-          unitVal: baseCents / 100,
-          lastVal: (baseCents + remainderCents) / 100,
-          totalVal: totalOrUnitCents / 100
-        };
-      }
-      const unitVal = totalOrUnitCents / 100;
-      const amounts = Array.from({ length: count }, () => unitVal);
-      return {
-        amounts,
-        unitVal,
-        lastVal: unitVal,
-        totalVal: (totalOrUnitCents * count) / 100
-      };
-    }
-
-    window.onInstallmentsChange = function () {
-      const count = parseInt(document.getElementById("recInstallments")?.value || "1", 10) || 1;
-      const modeGroup = document.getElementById("recInstallmentModeGroup");
-      const previewPill = document.getElementById("installmentPreviewPill");
-      if (count > 1) {
-        modeGroup?.classList.remove("hidden");
-        previewPill?.classList.remove("hidden");
-        updateInstallmentPreview();
-      } else {
-        modeGroup?.classList.add("hidden");
-        previewPill?.classList.add("hidden");
-      }
-    };
-
-    window.updateInstallmentPreview = function () {
-      const count = parseInt(document.getElementById("recInstallments")?.value || "1", 10) || 1;
-      const previewPill = document.getElementById("installmentPreviewPill");
-      if (!previewPill) return;
-      if (count <= 1) {
-        previewPill.classList.add("hidden");
-        return;
-      }
-      const mode = document.getElementById("recInstallmentMode")?.value || "parcela";
-      const rawVal = parseAmount(document.getElementById("recAmount")?.value);
-      const calc = computeInstallmentAmounts(rawVal, count, mode);
-      const centDiffNote =
-        mode === "total" && Math.abs(calc.lastVal - calc.unitVal) >= 0.009
-          ? ` (última: ${formatBRL(calc.lastVal)})`
-          : "";
-      previewPill.innerHTML = `<svg class="line-svg sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Serão gerados <strong>${count} lançamentos mensais</strong> de <strong>${formatBRL(calc.unitVal)}</strong>${centDiffNote} (Total: <strong>${formatBRL(calc.totalVal)}</strong>)</span>`;
-      previewPill.classList.remove("hidden");
-    };
-
     window.addOneMonthToModalDate = function () {
       const dateEl = document.getElementById("recDate");
       if (!dateEl) return;
-      dateEl.value = advanceDateByMonths(dateEl.value || getTodayISO(), 1);
+      dateEl.value = addMonthsClamped(dateEl.value || getTodayISO(), 1);
     };
 
     window.openNewModal = function () {
-      populateInstallmentsDropdown();
       document.getElementById("recordModalTitle").textContent = "Novo Lançamento";
       document.getElementById("recId").value = "";
       document.getElementById("recDbPath").value = currentUser ? `users/${currentUser.uid}/lancamentos` : "lancamentos";
@@ -4625,9 +4324,8 @@
       document.getElementById("recDesc").value = "";
       document.getElementById("recAmount").value = "";
       document.getElementById("recDate").value = getTodayISO();
-      document.getElementById("installmentControlsRow").classList.remove("hidden");
+      document.getElementById("installmentRowBox").classList.remove("hidden");
       document.getElementById("recInstallments").value = "1";
-      document.getElementById("recInstallmentMode").value = "parcela";
       onInstallmentsChange();
       restoreDropdownSelect("recCategory");
       restoreDropdownSelect("recAccount");
@@ -4640,18 +4338,16 @@
     window.copyRecordToModal = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
-      populateInstallmentsDropdown();
       document.getElementById("recordModalTitle").textContent = "Copiar Lançamento";
       document.getElementById("recId").value = "";
       document.getElementById("recDbPath").value = currentUser ? `users/${currentUser.uid}/lancamentos` : "lancamentos";
       document.getElementById("recNature").value = r.nature;
       document.getElementById("recStatus").value = "pending";
-      document.getElementById("recDesc").value = r.descricao.replace(/\s*\(\d+\/\d+\)\s*$/, "").trim();
+      document.getElementById("recDesc").value = r.descricao;
       document.getElementById("recAmount").value = r.valor.toFixed(2).replace(".", ",");
       document.getElementById("recDate").value = getTodayISO();
-      document.getElementById("installmentControlsRow").classList.remove("hidden");
+      document.getElementById("installmentRowBox").classList.remove("hidden");
       document.getElementById("recInstallments").value = "1";
-      document.getElementById("recInstallmentMode").value = "parcela";
       onInstallmentsChange();
       restoreDropdownSelect("recCategory");
       restoreDropdownSelect("recAccount");
@@ -4664,7 +4360,6 @@
     window.openEditModal = function (encId) {
       const r = findRecordByEncodedId(encId);
       if (!r) return;
-      populateInstallmentsDropdown();
       document.getElementById("recordModalTitle").textContent = "Editar Lançamento";
       document.getElementById("recId").value = r.firebaseKey;
       document.getElementById("recDbPath").value = r._dbPath;
@@ -4673,10 +4368,9 @@
       document.getElementById("recDesc").value = r.descricao;
       document.getElementById("recAmount").value = r.valor.toFixed(2).replace(".", ",");
       document.getElementById("recDate").value = r.data;
-      document.getElementById("recInstallments").value = "1";
-      document.getElementById("installmentControlsRow").classList.add("hidden");
+      document.getElementById("installmentRowBox").classList.add("hidden");
       document.getElementById("recInstallmentModeGroup").classList.add("hidden");
-      document.getElementById("installmentPreviewPill").classList.add("hidden");
+      document.getElementById("installmentPreviewBox").classList.add("hidden");
       restoreDropdownSelect("recCategory");
       restoreDropdownSelect("recAccount");
       populateModalDropdowns(r.categoria || "Geral", r.conta || "Não informado");
@@ -4690,8 +4384,8 @@
       if (!currentUser) return;
 
       const descInput = document.getElementById("recDesc");
-      const descricao = descInput.value.trim();
-      if (!descricao) {
+      const baseDesc = descInput.value.trim();
+      if (!baseDesc) {
         showToast("Informe uma descrição/título para o lançamento.");
         descInput.focus();
         return;
@@ -4707,71 +4401,68 @@
       const conta = getFieldDropdownOrCustomValue("recAccount", "Não informado");
       const observacao = document.getElementById("recObs").value.trim();
 
-      const installmentsCount = existingKey
-        ? 1
-        : Math.min(60, Math.max(1, parseInt(document.getElementById("recInstallments")?.value || "1", 10) || 1));
+      const installments = existingKey ? 1 : Math.max(1, parseInt(document.getElementById("recInstallments").value || "1", 10));
+      const mode = document.getElementById("recInstallmentMode").value;
 
       try {
-        if (installmentsCount > 1) {
-          const mode = document.getElementById("recInstallmentMode")?.value || "parcela";
-          const calc = computeInstallmentAmounts(baseAmount, installmentsCount, mode);
-          const nowTs = Date.now();
-          const groupId = `grp_${nowTs}`;
-          const updatesObj = {};
-
-          for (let i = 1; i <= installmentsCount; i++) {
-            const key = `rec_${nowTs}_${i}_${Math.random().toString(36).slice(2, 6)}`;
-            const instTitle = `${descricao} (${i}/${installmentsCount})`;
-            const instPaid = i === 1 ? firstPaid : false;
-
-            updatesObj[`${targetPath}/${key}`] = {
-              id: key,
-              descricao: instTitle,
-              titulo: instTitle,
-              valor: calc.amounts[i - 1],
-              data: advanceDateByMonths(baseDate, i - 1),
-              nature,
-              tipo: nature,
-              pago: instPaid,
-              paid: instPaid,
-              status: instPaid ? "paid" : "pending",
-              categoria,
-              conta,
-              observacao,
-              parcelaAtual: i,
-              totalParcelas: installmentsCount,
-              grupoParcelamento: groupId,
-              updatedAt: nowTs
-            };
-          }
-
-          await update(ref(db), updatesObj);
-          closeModalById("recordModal");
-          showToast(`${installmentsCount} parcelas lançadas com sucesso!`);
-        } else {
+        if (installments <= 1) {
           const key = existingKey || `rec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
           const payload = {
             id: key,
-            descricao,
-            titulo: descricao,
+            descricao: baseDesc,
+            titulo: baseDesc,
             valor: baseAmount,
             data: baseDate,
             nature,
             tipo: nature,
             pago: firstPaid,
-            paid: firstPaid,
-            status: firstPaid ? "paid" : "pending",
             categoria,
             conta,
             observacao,
             updatedAt: Date.now()
           };
-
           await set(ref(db, `${targetPath}/${key}`), payload);
           closeModalById("recordModal");
           showToast(existingKey ? "Lançamento atualizado!" : "Lançamento salvo!");
+        } else {
+          const batchUpdates = {};
+          const nowTs = Date.now();
+          const randPrefix = Math.random().toString(36).slice(2, 6);
+          const totalCents = Math.round(baseAmount * 100);
+          const basePartCents = mode === "total_split" ? Math.floor(totalCents / installments) : totalCents;
+          const remainderCents = mode === "total_split" ? totalCents - basePartCents * installments : 0;
+
+          for (let i = 0; i < installments; i++) {
+            const idx = i + 1;
+            const key = `rec_${nowTs}_${randPrefix}_${String(idx).padStart(2, "0")}`;
+            const partCents = idx === installments ? basePartCents + remainderCents : basePartCents;
+            const partVal = Number((partCents / 100).toFixed(2));
+            const partTitle = `${baseDesc} (${idx}/${installments})`;
+            const partDate = addMonthsClamped(baseDate, i);
+
+            batchUpdates[`${targetPath}/${key}`] = {
+              id: key,
+              descricao: partTitle,
+              titulo: partTitle,
+              valor: partVal,
+              data: partDate,
+              nature,
+              tipo: nature,
+              pago: i === 0 ? firstPaid : false,
+              categoria,
+              conta,
+              observacao,
+              parcelaAtual: idx,
+              totalParcelas: installments,
+              updatedAt: nowTs
+            };
+          }
+
+          await update(ref(db), batchUpdates);
+          closeModalById("recordModal");
+          showToast(`${installments} parcelas lançadas com sucesso!`);
         }
-      } catch (err) {
+      } catch (_) {
         showToast("Erro ao salvar no banco de dados.");
       }
     };
@@ -4816,7 +4507,7 @@
     };
 
     // ========================================================================
-    // WHATSAPP BANKNOTE RECEIPT GENERATOR (NO "50" NUMERALS + SOFT WATERMARK)
+    // BANKNOTE RECEIPT GENERATOR
     // ========================================================================
     function loadImageElement(src) {
       return new Promise((resolve) => {
@@ -5046,7 +4737,7 @@
     }
 
     // ========================================================================
-    // REAL-TIME MARKET INDICATORS (60s POLLING) & WEATHER
+    // REAL-TIME MARKET INDICATORS & WEATHER
     // ========================================================================
     window.fetchMarketIndicators = async function (manual = false) {
       if (manual) showToast("Atualizando indicadores...");
@@ -5119,11 +4810,6 @@
           document.getElementById("weatherTemp").textContent = `${temp}°C`;
           const isRain = code >= 51;
           const isClear = code === 0 || code === 1;
-          document.getElementById("weatherIcon").innerHTML = isRain
-            ? '<svg class="line-svg lg" viewBox="0 0 24 24"><path d="M20 16.2A4.5 4.5 0 0 0 17.5 8h-1.8A7 7 0 1 0 4 14.9"/><line x1="16" y1="14" x2="16" y2="20"/><line x1="8" y1="14" x2="8" y2="20"/><line x1="12" y1="16" x2="12" y2="22"/></svg>'
-            : isClear
-              ? '<svg class="line-svg lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
-              : '<svg class="line-svg lg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>';
           document.getElementById("weatherDesc").textContent = isRain ? "Chuva na região" : isClear ? "Céu limpo" : "Parcialmente nublado";
         }
       } catch (_) {
@@ -5137,11 +4823,19 @@
     setTheme(localStorage.getItem("pagmemo_theme") || "light");
     initWatermarkSettingsUI();
     updateNotificationPermissionUI();
-    populateInstallmentsDropdown();
+    populateInstallmentSelect();
     document.getElementById("filterMonth").value = getCurrentMonthISO();
-    document.getElementById("summaryMonthInput").value = getCurrentMonthISO();
+    updateWeekButtonsAvailability();
+
     window.addEventListener("resize", () => {
       if (currentView === "summary") renderSummaryScreen();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && currentUser) {
+        updateHomeDashboard();
+        checkDueDateReminders();
+      }
     });
 
     onAuthStateChanged(auth, (user) => {
@@ -5158,10 +4852,16 @@
         fetchLocalWeather();
         clearInterval(window._marketPoll);
         window._marketPoll = setInterval(() => fetchMarketIndicators(false), 60000);
+        clearInterval(window._reminderPoll);
+        window._reminderPoll = setInterval(() => {
+          updateHomeDashboard();
+          checkDueDateReminders();
+        }, 900000);
       } else {
         document.getElementById("appShell").classList.add("hidden");
         document.getElementById("loginScreen").classList.remove("hidden");
         clearInterval(window._marketPoll);
+        clearInterval(window._reminderPoll);
       }
     });
   </script>
